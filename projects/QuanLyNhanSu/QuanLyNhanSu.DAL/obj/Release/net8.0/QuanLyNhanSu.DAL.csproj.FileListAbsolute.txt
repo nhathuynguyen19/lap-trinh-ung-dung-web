@@ -1,0 +1,16 @@
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\bin\Release\net8.0\QuanLyNhanSu.DAL.deps.json
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\bin\Release\net8.0\QuanLyNhanSu.DAL.dll
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\bin\Release\net8.0\QuanLyNhanSu.DAL.pdb
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\bin\Release\net8.0\QuanLyNhanSu.Models.dll
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\bin\Release\net8.0\QuanLyNhanSu.Models.pdb
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\obj\Release\net8.0\QuanLyNhanSu.DAL.csproj.AssemblyReference.cache
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\obj\Release\net8.0\QuanLyNhanSu.DAL.GeneratedMSBuildEditorConfig.editorconfig
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\obj\Release\net8.0\QuanLyNhanSu.DAL.AssemblyInfoInputs.cache
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\obj\Release\net8.0\QuanLyNhanSu.DAL.AssemblyInfo.cs
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\obj\Release\net8.0\QuanLyNhanSu.DAL.csproj.CoreCompileInputs.cache
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\obj\Release\net8.0\QuanLyNhanSu.DAL.sourcelink.json
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\obj\Release\net8.0\QuanLyNhanSu.DAL.csproj.CopyComplete
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\obj\Release\net8.0\QuanLyNhanSu.DAL.dll
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\obj\Release\net8.0\refint\QuanLyNhanSu.DAL.dll
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\obj\Release\net8.0\QuanLyNhanSu.DAL.pdb
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.DAL\obj\Release\net8.0\ref\QuanLyNhanSu.DAL.dll

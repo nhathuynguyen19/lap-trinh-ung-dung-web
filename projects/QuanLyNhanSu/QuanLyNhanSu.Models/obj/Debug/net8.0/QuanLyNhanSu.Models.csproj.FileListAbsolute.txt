@@ -1,0 +1,12 @@
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.Models\bin\Debug\net8.0\QuanLyNhanSu.Models.deps.json
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.Models\bin\Debug\net8.0\QuanLyNhanSu.Models.dll
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.Models\bin\Debug\net8.0\QuanLyNhanSu.Models.pdb
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.Models\obj\Debug\net8.0\QuanLyNhanSu.Models.GeneratedMSBuildEditorConfig.editorconfig
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.Models\obj\Debug\net8.0\QuanLyNhanSu.Models.AssemblyInfoInputs.cache
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.Models\obj\Debug\net8.0\QuanLyNhanSu.Models.AssemblyInfo.cs
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.Models\obj\Debug\net8.0\QuanLyNhanSu.Models.csproj.CoreCompileInputs.cache
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.Models\obj\Debug\net8.0\QuanLyNhanSu.Models.sourcelink.json
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.Models\obj\Debug\net8.0\QuanLyNhanSu.Models.dll
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.Models\obj\Debug\net8.0\refint\QuanLyNhanSu.Models.dll
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.Models\obj\Debug\net8.0\QuanLyNhanSu.Models.pdb
+D:\23t1080025\lap-trinh-ung-dung-web\projects\QuanLyNhanSu\QuanLyNhanSu.Models\obj\Debug\net8.0\ref\QuanLyNhanSu.Models.dll
