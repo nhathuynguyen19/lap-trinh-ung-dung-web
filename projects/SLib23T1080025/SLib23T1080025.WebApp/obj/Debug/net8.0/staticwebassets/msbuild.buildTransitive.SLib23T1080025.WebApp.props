@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../buildMultiTargeting/SLib23T1080025.WebApp.props" />
+</Project>

@@ -1,0 +1,30 @@
+@model SLib23T1080025.Models.Entities.Author
+
+@{
+    ViewData["Title"] = "Xác nhận xóa tác giả";
+}
+
+<form asp-controller="Author" asp-action="Delete" asp-route-id="@Model.AuthorId" method="post">
+    <p class="alert alert-warning">Bạn có muốn xác nhận xóa tác giả này không?</p>
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+
+    <dl class="row">
+        <dt class="col-sm-3">Mã tác giả</dt>
+        <dd class="col-sm-9">@Model.AuthorId</dd>
+        <dt class="col-sm-3">Tên tác giả</dt>
+        <dd class="col-sm-9 text-break">@Model.AuthorName</dd>
+        <dt class="col-sm-3">Tiểu sử</dt>
+        <dd class="col-sm-9 text-break">@(string.IsNullOrWhiteSpace(Model.Biography) ? "—" : Model.Biography)</dd>
+        <dt class="col-sm-3">Ngày sinh</dt>
+        <dd class="col-sm-9">@(Model.BirthDate?.ToString("dd/MM/yyyy") ?? "—")</dd>
+        <dt class="col-sm-3">Ngày mất</dt>
+        <dd class="col-sm-9">@(Model.DeathDate?.ToString("dd/MM/yyyy") ?? "—")</dd>
+        <dt class="col-sm-3">Đang hoạt động</dt>
+        <dd class="col-sm-9">@(Model.IsActive ? "true" : "false")</dd>
+    </dl>
+
+    <div class="d-flex justify-content-end gap-2 mt-3">
+        <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Trở lại</a>
+    </div>
+</form>

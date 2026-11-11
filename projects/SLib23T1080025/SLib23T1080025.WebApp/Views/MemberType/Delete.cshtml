@@ -1,0 +1,27 @@
+@model SLib23T1080025.Models.Entities.MemberType
+
+@{
+    ViewData["Title"] = "Xác nhận xóa loại độc giả";
+}
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<dl>
+    <dt>MemberTypeId</dt>
+    <dd>@Model.MemberTypeId</dd>
+    <dt>TypeName</dt>
+    <dd>@Model.TypeName</dd>
+    <dt>MaxActiveLoans</dt>
+    <dd>@Model.MaxActiveLoans</dd>
+    <dt>LoanPeriodDays</dt>
+    <dd>@Model.LoanPeriodDays</dd>
+    <dt>MaxRenewals</dt>
+    <dd>@Model.MaxRenewals</dd>
+    <dt>IsActive</dt>
+    <dd>@Model.IsActive</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.MemberTypeId" method="post">
+    <button class="btn btn-danger">Xóa</button>
+    <a asp-action="Index">Hủy</a>
+</form>

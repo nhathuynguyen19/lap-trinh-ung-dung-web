@@ -1,0 +1,12 @@
+/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.Models/bin/Release/net8.0/SLib23T1080025.Models.deps.json
+/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.Models/bin/Release/net8.0/SLib23T1080025.Models.dll
+/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.Models/bin/Release/net8.0/SLib23T1080025.Models.pdb
+/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.Models/obj/Release/net8.0/SLib23T1080025.Models.GeneratedMSBuildEditorConfig.editorconfig
+/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.Models/obj/Release/net8.0/SLib23T1080025.Models.AssemblyInfoInputs.cache
+/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.Models/obj/Release/net8.0/SLib23T1080025.Models.AssemblyInfo.cs
+/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.Models/obj/Release/net8.0/SLib23T1080025.Models.csproj.CoreCompileInputs.cache
+/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.Models/obj/Release/net8.0/SLib23T1080025.Models.sourcelink.json
+/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.Models/obj/Release/net8.0/SLib23T1080025.Models.dll
+/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.Models/obj/Release/net8.0/refint/SLib23T1080025.Models.dll
+/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.Models/obj/Release/net8.0/SLib23T1080025.Models.pdb
+/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.Models/obj/Release/net8.0/ref/SLib23T1080025.Models.dll

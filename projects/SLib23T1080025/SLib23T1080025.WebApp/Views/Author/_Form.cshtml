@@ -1,0 +1,35 @@
+@model SLib23T1080025.Models.Entities.Author
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<input asp-for="AuthorId" id="author" type="hidden" />
+
+<div class="mb-3">
+    <label asp-for="AuthorName" class="form-label">AuthorName</label>
+    <input asp-for="AuthorName" type="text" class="form-control" autofocus />
+    <span asp-validation-for="AuthorName" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Biography" class="form-label">Biography</label>
+    <input asp-for="Biography" type="text" class="form-control" />
+    <span asp-validation-for="Biography" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="BirthDate" class="form-label">BirthDate</label>
+    <input asp-for="BirthDate" type="date" class="form-control" />
+    <span asp-validation-for="BirthDate" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="DeathDate" class="form-label">DeathDate</label>
+    <input asp-for="DeathDate" type="date" class="form-control" />
+    <span asp-validation-for="DeathDate" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="IsActive" class="form-label">IsActive</label>
+    <input asp-for="IsActive" type="checkbox" class="form-check-input" />
+    <span asp-validation-for="IsActive" class="text-danger"></span>
+</div>

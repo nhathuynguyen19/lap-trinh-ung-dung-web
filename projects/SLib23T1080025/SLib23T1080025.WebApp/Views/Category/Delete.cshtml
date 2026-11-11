@@ -1,0 +1,25 @@
+@model SLib23T1080025.Models.Entities.Category
+
+@{
+    ViewData["Title"] = "Xác nhận xóa thể loại";
+}
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<dl>
+    <dt>CategoryId</dt>
+    <dd>@Model.CategoryId</dd>
+    <dt>CategoryName</dt>
+    <dd>@Model.CategoryName</dd>
+    <dt>ParentCategoryId</dt>
+    <dd>@Model.ParentCategoryId</dd>
+    <dt>Description</dt>
+    <dd>@Model.Description</dd>
+    <dt>IsActive</dt>
+    <dd>@Model.IsActive</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.CategoryId" method="post">
+    <button class="btn btn-danger">Xóa</button>
+    <a asp-action="Index">Hủy</a>
+</form>

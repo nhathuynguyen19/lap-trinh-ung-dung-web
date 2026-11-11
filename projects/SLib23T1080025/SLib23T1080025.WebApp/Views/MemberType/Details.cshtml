@@ -1,0 +1,22 @@
+@model SLib23T1080025.Models.Entities.MemberType
+
+@{
+    ViewData["Title"] = "Chi tiết loại độc giả";
+}
+
+<dl>
+    <dt>MemberTypeId</dt>
+    <dd>@Model.MemberTypeId</dd>
+    <dt>TypeName</dt>
+    <dd>@Model.TypeName</dd>
+    <dt>MaxActiveLoans</dt>
+    <dd>@Model.MaxActiveLoans</dd>
+    <dt>LoanPeriodDays</dt>
+    <dd>@Model.LoanPeriodDays</dd>
+    <dt>MaxRenewals</dt>
+    <dd>@Model.MaxRenewals</dd>
+    <dt>IsActive</dt>
+    <dd>@Model.IsActive</dd>
+</dl>
+
+<a asp-action="Index">Quay lại</a>

@@ -1,0 +1,41 @@
+@model SLib23T1080025.Models.Entities.Publisher
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<input asp-for="PublisherId" type="hidden" />
+
+<div class="mb-3">
+    <label asp-for="PublisherName" class="form-label">PublisherName</label>
+    <input asp-for="PublisherName" type="text" class="form-control" />
+    <span asp-validation-for="PublisherName" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Address" class="form-label">Address</label>
+    <input asp-for="Address" type="text" class="form-control" />
+    <span asp-validation-for="Address" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Phone" class="form-label">Phone</label>
+    <input asp-for="Phone" type="text" class="form-control" />
+    <span asp-validation-for="Phone" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Email" class="form-label">Email</label>
+    <input asp-for="Email" type="text" class="form-control" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Website" class="form-label">Website</label>
+    <input asp-for="Website" type="text" class="form-control" />
+    <span asp-validation-for="Website" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="IsActive" class="form-label">IsActive</label>
+    <input asp-for="IsActive" type="checkbox" class="form-check-input" />
+    <span asp-validation-for="IsActive" class="text-danger"></span>
+</div>

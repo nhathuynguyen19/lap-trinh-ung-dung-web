@@ -1,0 +1,11 @@
+@model SLib23T1080025.Models.Entities.Publisher
+
+@{
+    ViewData["Title"] = "Thêm nhà xuất bản";
+}
+
+<form asp-action="Create" method="post">
+    <partial name="_Form" model="Model" />
+    <button class="btn btn-primary">Lưu</button>
+    <a asp-action="Index">Quay lại</a>
+</form>

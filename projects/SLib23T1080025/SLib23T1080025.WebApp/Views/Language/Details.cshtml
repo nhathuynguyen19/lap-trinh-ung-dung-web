@@ -1,0 +1,18 @@
+@model SLib23T1080025.Models.Entities.Language
+
+@{
+    ViewData["Title"] = "Chi tiết ngôn ngữ";
+}
+
+<dl>
+    <dt>LanguageId</dt>
+    <dd>@Model.LanguageId</dd>
+    <dt>LanguageCode</dt>
+    <dd>@Model.LanguageCode</dd>
+    <dt>LanguageName</dt>
+    <dd>@Model.LanguageName</dd>
+    <dt>IsActive</dt>
+    <dd>@Model.IsActive</dd>
+</dl>
+
+<a asp-action="Index">Quay lại</a>

@@ -1,0 +1,20 @@
+@model SLib23T1080025.Models.Entities.Category
+
+@{
+    ViewData["Title"] = "Chi tiết thể loại";
+}
+
+<dl>
+    <dt>CategoryId</dt>
+    <dd>@Model.CategoryId</dd>
+    <dt>CategoryName</dt>
+    <dd>@Model.CategoryName</dd>
+    <dt>ParentCategoryId</dt>
+    <dd>@Model.ParentCategoryId</dd>
+    <dt>Description</dt>
+    <dd>@Model.Description</dd>
+    <dt>IsActive</dt>
+    <dd>@Model.IsActive</dd>
+</dl>
+
+<a asp-action="Index">Quay lại</a>

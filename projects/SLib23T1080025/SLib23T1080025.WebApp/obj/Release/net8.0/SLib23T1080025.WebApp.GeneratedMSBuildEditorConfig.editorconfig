@@ -1,0 +1,231 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = SLib23T1080025.WebApp
+build_property.RootNamespace = SLib23T1080025.WebApp
+build_property.ProjectDir = /home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = /home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp
+build_property._RazorSourceGeneratorDebug = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Author/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXV0aG9yL0NyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Author/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXV0aG9yL0RlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Author/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXV0aG9yL0RldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Author/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXV0aG9yL0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Author/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXV0aG9yL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Author/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXV0aG9yL19Gb3JtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Book/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQm9vay9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Borrowing/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQm9ycm93aW5nL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Category/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0ZWdvcnkvQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Category/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0ZWdvcnkvRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Category/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0ZWdvcnkvRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Category/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0ZWdvcnkvRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Category/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0ZWdvcnkvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Category/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2F0ZWdvcnkvX0Zvcm0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Employee/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRW1wbG95ZWUvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9Qcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Language/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTGFuZ3VhZ2UvQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Language/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTGFuZ3VhZ2UvRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Language/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTGFuZ3VhZ2UvRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Language/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTGFuZ3VhZ2UvRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Language/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTGFuZ3VhZ2UvSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Language/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTGFuZ3VhZ2UvX0Zvcm0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Location/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTG9jYXRpb24vQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Location/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTG9jYXRpb24vRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Location/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTG9jYXRpb24vRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Location/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTG9jYXRpb24vRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Location/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTG9jYXRpb24vSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Location/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTG9jYXRpb24vX0Zvcm0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/MemberType/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWVtYmVyVHlwZS9DcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/MemberType/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWVtYmVyVHlwZS9EZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/MemberType/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWVtYmVyVHlwZS9EZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/MemberType/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWVtYmVyVHlwZS9FZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/MemberType/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWVtYmVyVHlwZS9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/MemberType/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTWVtYmVyVHlwZS9fRm9ybS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Publisher/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHVibGlzaGVyL0NyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Publisher/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHVibGlzaGVyL0RlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Publisher/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHVibGlzaGVyL0RldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Publisher/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHVibGlzaGVyL0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Publisher/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHVibGlzaGVyL0luZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Publisher/_Form.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUHVibGlzaGVyL19Gb3JtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Returns/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmV0dXJucy9JbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Vycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Shared/_PartialCatalogToolbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19QYXJ0aWFsQ2F0YWxvZ1Rvb2xiYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Shared/_PartialFooter.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19QYXJ0aWFsRm9vdGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Shared/_PartialHeader.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19QYXJ0aWFsSGVhZGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Shared/_PartialScripts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19QYXJ0aWFsU2NyaXB0cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Shared/_PartialSidebar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19QYXJ0aWFsU2lkZWJhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Shared/_PartialStyles.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19QYXJ0aWFsU3R5bGVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-5ly3me58f1

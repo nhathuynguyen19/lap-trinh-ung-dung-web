@@ -1,0 +1,11 @@
+@model SLib23T1080025.Models.Entities.Language
+
+@{
+    ViewData["Title"] = "Thêm ngôn ngữ";
+}
+
+<form asp-action="Create" method="post">
+    <partial name="_Form" model="Model" />
+    <button class="btn btn-primary">Lưu</button>
+    <a asp-action="Index">Quay lại</a>
+</form>

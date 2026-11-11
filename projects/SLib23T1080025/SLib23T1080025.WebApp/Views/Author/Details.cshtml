@@ -1,0 +1,22 @@
+@model SLib23T1080025.Models.Entities.Author
+
+@{
+    ViewData["Title"] = "Chi tiết tác giả";
+}
+
+<dl>
+    <dt>AuthorId</dt>
+    <dd>@Model.AuthorId</dd>
+    <dt>AuthorName</dt>
+    <dd>@Model.AuthorName</dd>
+    <dt>Biography</dt>
+    <dd>@Model.Biography</dd>
+    <dt>BirthDate</dt>
+    <dd>@Model.BirthDate</dd>
+    <dt>DeathDate</dt>
+    <dd>@Model.DeathDate</dd>
+    <dt>IsActive</dt>
+    <dd>@Model.IsActive</dd>
+</dl>
+
+<a asp-action="Index">Quay lại</a>

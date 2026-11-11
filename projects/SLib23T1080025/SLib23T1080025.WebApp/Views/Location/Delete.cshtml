@@ -1,0 +1,31 @@
+@model SLib23T1080025.Models.Entities.Location
+
+@{
+    ViewData["Title"] = "Xác nhận xóa vị trí sách";
+}
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<dl>
+    <dt>LocationId</dt>
+    <dd>@Model.LocationId</dd>
+    <dt>LocationCode</dt>
+    <dd>@Model.LocationCode</dd>
+    <dt>LocationName</dt>
+    <dd>@Model.LocationName</dd>
+    <dt>Floor</dt>
+    <dd>@Model.Floor</dd>
+    <dt>Room</dt>
+    <dd>@Model.Room</dd>
+    <dt>Shelf</dt>
+    <dd>@Model.Shelf</dd>
+    <dt>Description</dt>
+    <dd>@Model.Description</dd>
+    <dt>IsActive</dt>
+    <dd>@Model.IsActive</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.LocationId" method="post">
+    <button class="btn btn-danger">Xóa</button>
+    <a asp-action="Index">Hủy</a>
+</form>

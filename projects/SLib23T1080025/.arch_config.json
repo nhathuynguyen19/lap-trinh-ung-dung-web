@@ -1,0 +1,12 @@
+{
+  "doc_file": "ARCHITECTURE.md",
+  "max_lines_default": 450,
+  "source_dirs": ["."],
+  "extensions": [".cs", ".cshtml", ".html", ".htm", ".css", ".js", ".sql", ".py"],
+  "exclude_dirs": [
+    ".git", ".idea", ".vscode", ".venv", "venv", "__pycache__",
+    "bin", "obj", "node_modules", "coverage"
+  ],
+  "exclude_paths": ["SLib23T1080025.WebApp/wwwroot/lib"],
+  "exceptions_max_lines": {}
+}

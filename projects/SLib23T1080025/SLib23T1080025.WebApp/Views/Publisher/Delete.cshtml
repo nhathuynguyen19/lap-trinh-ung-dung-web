@@ -1,0 +1,31 @@
+@model SLib23T1080025.Models.Entities.Publisher
+
+@{
+    ViewData["Title"] = "Xác nhận xóa nhà xuất bản";
+}
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<dl>
+    <dt>PublisherId</dt>
+    <dd>@Model.PublisherId</dd>
+    <dt>PublisherName</dt>
+    <dd>@Model.PublisherName</dd>
+    <dt>Address</dt>
+    <dd>@Model.Address</dd>
+    <dt>Phone</dt>
+    <dd>@Model.Phone</dd>
+    <dt>Email</dt>
+    <dd>@Model.Email</dd>
+    <dt>Website</dt>
+    <dd>@Model.Website</dd>
+    <dt>IsActive</dt>
+    <dd>@Model.IsActive</dd>
+    <dt>CreatedAt</dt>
+    <dd>@Model.CreatedAt</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.PublisherId" method="post">
+    <button class="btn btn-danger">Xóa</button>
+    <a asp-action="Index">Hủy</a>
+</form>

@@ -1,0 +1,90 @@
+{
+  "version": 3,
+  "targets": {
+    "net8.0": {
+      "SLib23T1080025.Models/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/SLib23T1080025.Models.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/SLib23T1080025.Models.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "SLib23T1080025.Models/1.0.0": {
+      "type": "project",
+      "path": "../SLib23T1080025.Models/SLib23T1080025.Models.csproj",
+      "msbuildProject": "../SLib23T1080025.Models/SLib23T1080025.Models.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net8.0": [
+      "SLib23T1080025.Models >= 1.0.0"
+    ]
+  },
+  "packageFolders": {
+    "/home/huy/.nuget/packages/": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.DataLayer.Interfaces/SLib23T1080025.DataLayer.Interfaces.csproj",
+      "projectName": "SLib23T1080025.DataLayer.Interfaces",
+      "projectPath": "/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.DataLayer.Interfaces/SLib23T1080025.DataLayer.Interfaces.csproj",
+      "packagesPath": "/home/huy/.nuget/packages/",
+      "outputPath": "/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.DataLayer.Interfaces/obj/",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "/home/huy/.nuget/NuGet/NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "net8.0"
+      ],
+      "sources": {
+        "/usr/lib/dotnet/library-packs": {},
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "projectReferences": {
+            "/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.Models/SLib23T1080025.Models.csproj": {
+              "projectPath": "/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.Models/SLib23T1080025.Models.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      }
+    },
+    "frameworks": {
+      "net8.0": {
+        "targetAlias": "net8.0",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          }
+        },
+        "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.131/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

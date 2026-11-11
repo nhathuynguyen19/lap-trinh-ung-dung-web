@@ -1,0 +1,66 @@
+@model IEnumerable<SLib23T1080025.Models.Entities.MemberType>
+
+@{
+    ViewData["Title"] = "Danh sách loại độc giả";
+}
+
+@{
+    await Html.RenderPartialAsync("_PartialCatalogToolbar");
+}
+
+@if (TempData["Success"] is string message)
+{
+    <div class="alert alert-success" role="status">@message</div>
+}
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <caption class="visually-hidden">Danh sách loại độc giả</caption>
+        <thead>
+            <tr>
+                <th scope="col">Mã loại độc giả</th>
+                <th scope="col">Tên loại độc giả</th>
+                <th scope="col">Số sách mượn tối đa</th>
+                <th scope="col">Thời hạn mượn (ngày)</th>
+                <th scope="col">Số lần gia hạn tối đa</th>
+                <th scope="col">Trạng thái</th>
+                <th scope="col">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">
+                        @(string.IsNullOrWhiteSpace(ViewData["Search"] as string)
+                            ? "Chưa có dữ liệu."
+                            : "Không tìm thấy dữ liệu phù hợp.")
+                    </td>
+                </tr>
+            }
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.MemberTypeId</td>
+                    <td class="text-break">@item.TypeName</td>
+                    <td>@item.MaxActiveLoans</td>
+                    <td>@item.LoanPeriodDays</td>
+                    <td>@item.MaxRenewals</td>
+                    <td class="text-nowrap">
+                        <span class="badge @(item.IsActive ? "text-bg-success" : "text-bg-secondary")">
+                            @(item.IsActive ? "Hoạt động" : "Ngừng hoạt động")
+                        </span>
+                    </td>
+                    <td class="text-nowrap">
+                        <a asp-action="Details" asp-route-id="@item.MemberTypeId"
+                           class="btn btn-sm btn-outline-secondary">Chi tiết</a>
+                        <a asp-action="Edit" asp-route-id="@item.MemberTypeId"
+                           class="btn btn-sm btn-outline-primary">Cập nhật</a>
+                        <a asp-action="Delete" asp-route-id="@item.MemberTypeId"
+                           class="btn btn-sm btn-outline-danger">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

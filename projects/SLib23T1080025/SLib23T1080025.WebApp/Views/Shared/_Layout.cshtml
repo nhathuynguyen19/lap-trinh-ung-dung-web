@@ -1,0 +1,70 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>@ViewData["Title"] - SLib23T1080025</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    @{
+        await Html.RenderPartialAsync("_PartialStyles");
+    }
+</head>
+
+<body class="layout-fixed fixed-header fixed-footer sidebar-expand-lg sidebar-open bg-body-tertiary">
+    <div class="app-wrapper">
+
+        @{
+            await Html.RenderPartialAsync("_PartialHeader");
+        }
+
+        @{
+            await Html.RenderPartialAsync("_PartialSidebar");
+        }
+
+        <!--begin::App Main-->
+        <main class="app-main">
+            <!--begin::App Content Header-->
+            <div class="app-content-header">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--end::App Content Header-->
+
+            <!--begin::App Content-->
+            <div class="app-content">
+                <div class="container-fluid">
+                    <div class="card">
+                        <div class="card-body">
+                            @RenderBody()
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--end::App Content-->
+
+        </main>
+        <!--end::App Main-->
+
+        @{
+            await Html.RenderPartialAsync("_PartialFooter");
+        }
+    </div>
+
+    @{
+        await Html.RenderPartialAsync("_PartialScripts");
+    }
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <div>
+        @{
+        	await RenderSectionAsync("TestSection", false);
+        }
+    </body>
+</div>
+
+</html>

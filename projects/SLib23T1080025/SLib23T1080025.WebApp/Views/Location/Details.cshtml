@@ -1,0 +1,26 @@
+@model SLib23T1080025.Models.Entities.Location
+
+@{
+    ViewData["Title"] = "Chi tiết vị trí sách";
+}
+
+<dl>
+    <dt>LocationId</dt>
+    <dd>@Model.LocationId</dd>
+    <dt>LocationCode</dt>
+    <dd>@Model.LocationCode</dd>
+    <dt>LocationName</dt>
+    <dd>@Model.LocationName</dd>
+    <dt>Floor</dt>
+    <dd>@Model.Floor</dd>
+    <dt>Room</dt>
+    <dd>@Model.Room</dd>
+    <dt>Shelf</dt>
+    <dd>@Model.Shelf</dd>
+    <dt>Description</dt>
+    <dd>@Model.Description</dd>
+    <dt>IsActive</dt>
+    <dd>@Model.IsActive</dd>
+</dl>
+
+<a asp-action="Index">Quay lại</a>

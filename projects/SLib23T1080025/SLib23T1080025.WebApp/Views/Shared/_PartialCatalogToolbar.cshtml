@@ -1,0 +1,20 @@
+@{
+    var search = ViewData["Search"] as string ?? string.Empty;
+}
+
+<div class="d-flex flex-wrap align-items-end gap-2 mb-3">
+    <form asp-action="Index" method="get" class="d-flex flex-wrap align-items-end gap-2 flex-grow-1">
+        <div class="flex-grow-1">
+            <label for="search" class="form-label">Tìm kiếm</label>
+            <input type="search" id="search" name="search" value="@search"
+                   class="form-control" placeholder="Nhập từ khóa cần tìm..." />
+        </div>
+        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+        @if (!string.IsNullOrWhiteSpace(search))
+        {
+            <a asp-action="Index" class="btn btn-outline-secondary">Xóa tìm kiếm</a>
+        }
+    </form>
+
+    <a asp-action="Create" class="btn btn-success">Thêm mới</a>
+</div>

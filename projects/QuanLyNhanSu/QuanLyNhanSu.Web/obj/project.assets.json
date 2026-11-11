@@ -1488,46 +1488,39 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\lab\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "/home/huy/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\23t1080025\\lap-trinh-ung-dung-web\\projects\\QuanLyNhanSu\\QuanLyNhanSu.Web\\QuanLyNhanSu.Web.csproj",
+      "projectUniqueName": "/home/huy/mygit/lap-trinh-ung-dung-web/projects/QuanLyNhanSu/QuanLyNhanSu.Web/QuanLyNhanSu.Web.csproj",
       "projectName": "QuanLyNhanSu.Web",
-      "projectPath": "D:\\23t1080025\\lap-trinh-ung-dung-web\\projects\\QuanLyNhanSu\\QuanLyNhanSu.Web\\QuanLyNhanSu.Web.csproj",
-      "packagesPath": "C:\\Users\\lab\\.nuget\\packages\\",
-      "outputPath": "D:\\23t1080025\\lap-trinh-ung-dung-web\\projects\\QuanLyNhanSu\\QuanLyNhanSu.Web\\obj\\",
+      "projectPath": "/home/huy/mygit/lap-trinh-ung-dung-web/projects/QuanLyNhanSu/QuanLyNhanSu.Web/QuanLyNhanSu.Web.csproj",
+      "packagesPath": "/home/huy/.nuget/packages/",
+      "outputPath": "/home/huy/mygit/lap-trinh-ung-dung-web/projects/QuanLyNhanSu/QuanLyNhanSu.Web/obj/",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-      ],
       "configFilePaths": [
-        "C:\\Users\\lab\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "/home/huy/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
+        "/usr/lib/dotnet/library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "D:\\23t1080025\\lap-trinh-ung-dung-web\\projects\\QuanLyNhanSu\\QuanLyNhanSu.BLL\\QuanLyNhanSu.BLL.csproj": {
-              "projectPath": "D:\\23t1080025\\lap-trinh-ung-dung-web\\projects\\QuanLyNhanSu\\QuanLyNhanSu.BLL\\QuanLyNhanSu.BLL.csproj"
+            "/home/huy/mygit/lap-trinh-ung-dung-web/projects/QuanLyNhanSu/QuanLyNhanSu.BLL/QuanLyNhanSu.BLL.csproj": {
+              "projectPath": "/home/huy/mygit/lap-trinh-ung-dung-web/projects/QuanLyNhanSu/QuanLyNhanSu.BLL/QuanLyNhanSu.BLL.csproj"
             },
-            "D:\\23t1080025\\lap-trinh-ung-dung-web\\projects\\QuanLyNhanSu\\QuanLyNhanSu.DAL\\QuanLyNhanSu.DAL.csproj": {
-              "projectPath": "D:\\23t1080025\\lap-trinh-ung-dung-web\\projects\\QuanLyNhanSu\\QuanLyNhanSu.DAL\\QuanLyNhanSu.DAL.csproj"
+            "/home/huy/mygit/lap-trinh-ung-dung-web/projects/QuanLyNhanSu/QuanLyNhanSu.DAL/QuanLyNhanSu.DAL.csproj": {
+              "projectPath": "/home/huy/mygit/lap-trinh-ung-dung-web/projects/QuanLyNhanSu/QuanLyNhanSu.DAL/QuanLyNhanSu.DAL.csproj"
             },
-            "D:\\23t1080025\\lap-trinh-ung-dung-web\\projects\\QuanLyNhanSu\\QuanLyNhanSu.Models\\QuanLyNhanSu.Models.csproj": {
-              "projectPath": "D:\\23t1080025\\lap-trinh-ung-dung-web\\projects\\QuanLyNhanSu\\QuanLyNhanSu.Models\\QuanLyNhanSu.Models.csproj"
+            "/home/huy/mygit/lap-trinh-ung-dung-web/projects/QuanLyNhanSu/QuanLyNhanSu.Models/QuanLyNhanSu.Models.csproj": {
+              "projectPath": "/home/huy/mygit/lap-trinh-ung-dung-web/projects/QuanLyNhanSu/QuanLyNhanSu.Models/QuanLyNhanSu.Models.csproj"
             }
           }
         }
@@ -1536,7 +1529,13 @@
         "warnAsError": [
           "NU1605"
         ]
-      }
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "10.0.100"
     },
     "frameworks": {
       "net8.0": {
@@ -1558,6 +1557,12 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
+        "downloadDependencies": [
+          {
+            "name": "Microsoft.NETCore.App.Host.linux-x64",
+            "version": "[8.0.31, 8.0.31]"
+          }
+        ],
         "frameworkReferences": {
           "Microsoft.AspNetCore.App": {
             "privateAssets": "none"
@@ -1566,7 +1571,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.101/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.112/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
