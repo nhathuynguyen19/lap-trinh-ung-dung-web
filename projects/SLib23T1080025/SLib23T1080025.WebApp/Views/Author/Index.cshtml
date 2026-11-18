@@ -2,60 +2,203 @@
 
 @{
     ViewData["Title"] = "Danh sách tác giả";
+    var authors = Model.ToList();
+    var total = authors.Count;
+    var activeCount = authors.Count(a => a.IsActive);
+    var inactiveCount = total - activeCount;
+    var search = ViewData["Search"] as string ?? string.Empty;
 }
 
-<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-    <form asp-controller="Author" asp-action="Index" method="get" role="search" class="flex-grow-1">
-        <label for="author-search" class="visually-hidden">Tìm kiếm tác giả</label>
-        <div class="input-group">
-            <input id="author-search" name="search" type="search" class="form-control"
-                   value="@ViewData["Search"]" placeholder="Nhập thông tin tác giả cần tìm..." />
-            <button type="submit" class="btn btn-primary">Search</button>
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+}
+
+<div class="au-page">
+    <form asp-controller="Author" asp-action="Index" method="get" role="search" class="au-toolbar">
+        <div class="au-search">
+            <label for="au-search" class="visually-hidden">Tìm kiếm tác giả</label>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input id="au-search" name="search" type="search" value="@search"
+                   placeholder="Tìm theo tên hoặc tiểu sử" autocomplete="off" />
         </div>
+        <span class="au-toolbar-spacer"></span>
+        <a asp-controller="Author" asp-action="Create" class="au-btn au-btn--primary">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            Bổ sung tác giả
+        </a>
     </form>
-    <a asp-controller="Author" asp-action="Create" class="btn btn-success">Bổ sung</a>
+
+    <div asp-validation-summary="All" class="au-validation" role="alert"></div>
+
+    <section class="au-panel" aria-label="Danh sách tác giả">
+        <div class="au-filters" role="group" aria-label="Lọc theo trạng thái">
+            <button type="button" class="au-stat" data-au-filter="all" aria-pressed="true">
+                <span class="au-stat-label">Tổng cộng</span>
+                <span class="au-stat-value">@total</span>
+            </button>
+            <button type="button" class="au-stat" data-au-filter="true" aria-pressed="false">
+                <span class="au-stat-label">Đang hoạt động</span>
+                <span class="au-stat-value">@activeCount</span>
+            </button>
+            <button type="button" class="au-stat" data-au-filter="false" aria-pressed="false">
+                <span class="au-stat-label">Ngừng hoạt động</span>
+                <span class="au-stat-value">@inactiveCount</span>
+            </button>
+        </div>
+
+        <div class="au-empty" data-au-empty="data" hidden="@(total != 0)">
+            <div class="au-empty-mark"><i class="bi bi-journal-plus" aria-hidden="true"></i></div>
+            <h2>Chưa có tác giả</h2>
+            <p>Danh mục tác giả đang trống. Bổ sung tác giả đầu tiên để bắt đầu.</p>
+            <a asp-action="Create" class="au-btn au-btn--primary">Bổ sung tác giả</a>
+        </div>
+
+        <div class="au-empty" data-au-empty="filter" hidden>
+            <div class="au-empty-mark"><i class="bi bi-funnel" aria-hidden="true"></i></div>
+            <h2>Không có kết quả</h2>
+            <p>Không có tác giả khớp từ khóa hoặc bộ lọc trạng thái.</p>
+            <button type="button" class="au-btn au-btn--ghost" data-au-reset>Xóa bộ lọc</button>
+        </div>
+
+        <div class="au-table-wrap">
+            <table class="au-table" id="au-table" hidden="@(total == 0)">
+                <caption class="visually-hidden">Danh sách tác giả</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Tác giả</th>
+                        <th scope="col">Tiểu sử</th>
+                        <th scope="col" class="au-num">Ngày sinh</th>
+                        <th scope="col" class="au-num">Ngày mất</th>
+                        <th scope="col">Trạng thái</th>
+                        <th scope="col" class="au-actions-col"><span class="visually-hidden">Thao tác</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in authors)
+                    {
+                        var initial = string.IsNullOrWhiteSpace(item.AuthorName)
+                            ? "?"
+                            : char.ToUpperInvariant(item.AuthorName.Trim()[0]).ToString();
+                        var bio = string.IsNullOrWhiteSpace(item.Biography) ? "—" : item.Biography;
+                        var bioClass = string.IsNullOrWhiteSpace(item.Biography)
+                            ? "au-cell-bio au-cell-bio--empty"
+                            : "au-cell-bio";
+                        <tr data-au-row data-name="@item.AuthorName" data-bio="@item.Biography"
+                            data-active="@(item.IsActive ? "true" : "false")">
+                            <td data-label="Tác giả" class="au-cell-author">
+                                <span class="au-avatar au-avatar--@(Math.Abs(item.AuthorId) % 5)" aria-hidden="true">@initial</span>
+                                <span class="au-cell-author-text">
+                                    <span class="au-name">@item.AuthorName</span>
+                                    <span class="au-id">#@item.AuthorId</span>
+                                </span>
+                            </td>
+                            <td data-label="Tiểu sử" class="@bioClass"><span class="au-bio-text">@bio</span></td>
+                            <td data-label="Ngày sinh" class="au-num">@(item.BirthDate?.ToString("dd/MM/yyyy") ?? "—")</td>
+                            <td data-label="Ngày mất" class="au-num">@(item.DeathDate?.ToString("dd/MM/yyyy") ?? "—")</td>
+                            <td data-label="Trạng thái">
+                                @if (item.IsActive)
+                                {
+                                    <span class="au-pill au-pill--on"><span class="au-pill__dot"></span>Đang hoạt động</span>
+                                }
+                                else
+                                {
+                                    <span class="au-pill au-pill--off"><span class="au-pill__dot"></span>Ngừng hoạt động</span>
+                                }
+                            </td>
+                            <td class="au-cell-actions">
+                                <div class="au-row-actions">
+                                    <a asp-action="Edit" asp-route-id="@item.AuthorId" class="au-icon-btn"
+                                       title="Sửa tác giả" aria-label="Sửa tác giả @item.AuthorName">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.AuthorId" class="au-icon-btn au-icon-btn--danger"
+                                       title="Xóa tác giả" aria-label="Xóa tác giả @item.AuthorName">
+                                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="au-panel-foot">
+            <span id="au-count" role="status">Hiển thị @total / @total</span>
+            <span>Danh mục tác giả dùng cho mục lục sách</span>
+        </div>
+    </section>
 </div>
 
-<div class="table-responsive">
-    <table class="table table-striped table-hover align-middle">
-        <caption class="visually-hidden">Danh sách tác giả</caption>
-        <thead>
-            <tr>
-                <th scope="col">Tên tác giả</th>
-                <th scope="col">Tiểu sử</th>
-                <th scope="col" class="text-nowrap">Ngày sinh</th>
-                <th scope="col" class="text-nowrap">Ngày mất</th>
-                <th scope="col" class="text-nowrap">Đang hoạt động</th>
-                <th scope="col">Thao tác</th>
-            </tr>
-        </thead>
-        <tbody>
-            @if (!Model.Any())
-            {
-                <tr>
-                    <td colspan="6" class="text-center text-muted py-4">
-                        @(string.IsNullOrWhiteSpace(ViewData["Search"] as string)
-                            ? "Chưa có tác giả."
-                            : "Không tìm thấy tác giả phù hợp.")
-                    </td>
-                </tr>
+@section Scripts {
+    <script>
+        (() => {
+            const page = document.querySelector('.au-page');
+            if (!page) return;
+
+            const input = document.getElementById('au-search');
+            const rows = Array.from(page.querySelectorAll('[data-au-row]'));
+            const filters = Array.from(page.querySelectorAll('[data-au-filter]'));
+            const count = document.getElementById('au-count');
+            const table = document.getElementById('au-table');
+            const emptyData = page.querySelector('[data-au-empty="data"]');
+            const emptyFilter = page.querySelector('[data-au-empty="filter"]');
+            const reset = page.querySelector('[data-au-reset]');
+            let status = 'all';
+
+            const fold = value => (value || '')
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+                .toLowerCase();
+
+            function apply() {
+                const query = fold(input ? input.value.trim() : '');
+                let shown = 0;
+
+                rows.forEach(row => {
+                    const matchText = !query
+                        || fold(row.dataset.name).includes(query)
+                        || fold(row.dataset.bio).includes(query);
+                    const matchStatus = status === 'all' || row.dataset.active === status;
+                    const visible = matchText && matchStatus;
+                    row.hidden = !visible;
+                    if (visible) shown++;
+                });
+
+                filters.forEach(button =>
+                    button.setAttribute('aria-pressed', String(button.dataset.auFilter === status)));
+
+                if (count) count.textContent = `Hiển thị ${shown} / ${rows.length}`;
+                if (emptyData) emptyData.hidden = rows.length !== 0;
+                if (emptyFilter) emptyFilter.hidden = rows.length === 0 || shown !== 0;
+                if (table) table.hidden = shown === 0;
             }
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td class="text-break">@item.AuthorName</td>
-                    <td class="text-break">@(string.IsNullOrWhiteSpace(item.Biography) ? "—" : item.Biography)</td>
-                    <td class="text-nowrap">@(item.BirthDate?.ToString("dd/MM/yyyy") ?? "—")</td>
-                    <td class="text-nowrap">@(item.DeathDate?.ToString("dd/MM/yyyy") ?? "—")</td>
-                    <td>@(item.IsActive ? "true" : "false")</td>
-                    <td class="text-nowrap">
-                        <a asp-controller="Author" asp-action="Edit" asp-route-id="@item.AuthorId"
-                           class="btn btn-sm btn-outline-primary" aria-label="Sửa tác giả @item.AuthorName">Edit</a>
-                        <a asp-controller="Author" asp-action="Delete" asp-route-id="@item.AuthorId"
-                           class="btn btn-sm btn-outline-danger" aria-label="Xóa tác giả @item.AuthorName">Delete</a>
-                    </td>
-                </tr>
+
+            filters.forEach(button => button.addEventListener('click', () => {
+                status = button.dataset.auFilter;
+                apply();
+            }));
+
+            if (input) {
+                input.addEventListener('input', apply);
+                if (input.form) {
+                    input.form.addEventListener('submit', event => {
+                        event.preventDefault();
+                        apply();
+                    });
+                }
             }
-        </tbody>
-    </table>
-</div>
+
+            if (reset) {
+                reset.addEventListener('click', () => {
+                    if (input) input.value = '';
+                    status = 'all';
+                    apply();
+                    if (input) input.focus();
+                });
+            }
+
+            apply();
+        })();
+    </script>
+}

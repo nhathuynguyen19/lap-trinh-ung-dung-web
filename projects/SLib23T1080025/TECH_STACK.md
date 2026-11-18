@@ -29,8 +29,8 @@ Tài liệu mô tả cấu hình và mã nguồn hiện có, không phải danh 
 **Cách hiểu phiên bản:**
 
 - Phiên bản NuGet lấy từ các file `.csproj`; phiên bản frontend lấy từ phần đầu các file CSS/JS đang được layout nạp.
-- `latestFeature` cho phép chọn SDK 8.0 mới hơn theo chính sách trong `global.json`, không tự chuyển sang SDK 9 hoặc 10.
-- Phiên bản package như Npgsql `10.0.3` không có nghĩa ứng dụng chạy trên .NET 10; target framework vẫn là `net8.0`.
+- `latestFeature` cho phép chọn SDK 8.0 mới hơn theo chính sách trong `global.json`, không tự chuyển sang SDK 9.
+- Phiên bản package (ví dụ Npgsql `10.0.3`) do NuGet quyết định, độc lập với target framework `net8.0` khai báo trong `.csproj`.
 - Mã nguồn chưa chốt phiên bản PostgreSQL server cụ thể. Không suy ra phiên bản server từ phiên bản Npgsql.
 - AdminLTE đang có CSS và JavaScript khác phiên bản tiền phát hành; không nên mô tả chúng là một bộ bản phát hành đồng nhất.
 
@@ -69,8 +69,8 @@ Kết quả → Controller → Razor View → HTML trả về trình duyệt
 Sử dụng **DI container tích hợp của ASP.NET Core**, đăng ký trong `SLib23T1080025.WebApp/Program.cs`:
 
 - `DbHelper`.
-- Các cặp interface/repository: tác giả, thể loại, ngôn ngữ, vị trí, loại thành viên và nhà xuất bản.
-- Các service nghiệp vụ tương ứng.
+- Các cặp interface/repository cho tác giả, thể loại, ngôn ngữ, vị trí, loại thành viên và nhà xuất bản; Member dùng `IMemberRepository`/`MemberRepository` riêng, không kế thừa `ICommonRepository`.
+- Các service nghiệp vụ tương ứng, gồm `MemberService` cho tìm kiếm phân trang, hồ sơ, trạng thái thẻ và gia hạn.
 
 Những dependency này dùng **`AddScoped`**: một instance trong mỗi scope, thông thường là một HTTP request của ứng dụng MVC. Controller nhận service qua constructor; service nhận repository thông qua interface.
 
@@ -173,4 +173,4 @@ Trong phạm vi thư mục dự án này chưa có cấu hình Docker/Compose, p
 | Phiên bản frontend | Header các file CSS/JS tương ứng trong `SLib23T1080025.WebApp/wwwroot/lib/` |
 | Database | `Database/LibraryManagementDB.Postgresql.sql` |
 
-Tham khảo khái niệm: [ASP.NET Core MVC](https://learn.microsoft.com/aspnet/core/mvc/overview?view=aspnetcore-8.0), [Dependency Injection](https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-8.0).
+Tham khảo khái niệm: [ASP.NET Core MVC](https://learn.microsoft.com/aspnet/core/mvc/overview?view=aspnetcore-10.0), [Dependency Injection](https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0).

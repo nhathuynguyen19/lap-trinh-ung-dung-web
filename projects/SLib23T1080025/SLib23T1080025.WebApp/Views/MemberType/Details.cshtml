@@ -4,19 +4,38 @@
     ViewData["Title"] = "Chi tiết loại độc giả";
 }
 
-<dl>
-    <dt>MemberTypeId</dt>
-    <dd>@Model.MemberTypeId</dd>
-    <dt>TypeName</dt>
-    <dd>@Model.TypeName</dd>
-    <dt>MaxActiveLoans</dt>
-    <dd>@Model.MaxActiveLoans</dd>
-    <dt>LoanPeriodDays</dt>
-    <dd>@Model.LoanPeriodDays</dd>
-    <dt>MaxRenewals</dt>
-    <dd>@Model.MaxRenewals</dd>
-    <dt>IsActive</dt>
-    <dd>@Model.IsActive</dd>
-</dl>
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+}
 
-<a asp-action="Index">Quay lại</a>
+<div class="au-page au-narrow">
+    <dl class="au-record-list">
+        <dt>Mã loại độc giả</dt>
+        <dd>#@Model.MemberTypeId</dd>
+        <dt>Tên loại độc giả</dt>
+        <dd>@Model.TypeName</dd>
+        <dt>Số sách mượn tối đa</dt>
+        <dd>@Model.MaxActiveLoans</dd>
+        <dt>Thời hạn mượn (ngày)</dt>
+        <dd>@Model.LoanPeriodDays</dd>
+        <dt>Số lần gia hạn tối đa</dt>
+        <dd>@Model.MaxRenewals</dd>
+        <dt>Trạng thái</dt>
+        <dd>
+            @if (Model.IsActive)
+            {
+                <span class="au-pill au-pill--on"><span class="au-pill__dot"></span>Đang hoạt động</span>
+            }
+            else
+            {
+                <span class="au-pill au-pill--off"><span class="au-pill__dot"></span>Ngừng hoạt động</span>
+            }
+        </dd>
+    </dl>
+
+    <div class="au-form-actions">
+        <span class="au-form-spacer"></span>
+        <a asp-action="Index" class="au-btn au-btn--ghost">Quay lại</a>
+        <a asp-action="Edit" asp-route-id="@Model.MemberTypeId" class="au-btn au-btn--primary">Sửa loại độc giả</a>
+    </div>
+</div>

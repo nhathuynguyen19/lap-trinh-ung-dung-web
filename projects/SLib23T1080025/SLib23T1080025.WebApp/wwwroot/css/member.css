@@ -1,0 +1,48 @@
+.member-toolbar { align-items: center; }
+.member-filter {
+  flex: 0 1 190px; min-width: 150px; height: 38px; padding: 0 30px 0 10px;
+  border-color: var(--au-line-2); border-radius: 6px; color: var(--au-ink); font-size: 13px;
+}
+.member-toolbar > .au-btn { flex: 0 0 auto; }
+.member-message { align-items: center; margin: 0 0 14px; }
+.member-message p { margin: 0; }
+.member-message--error { border-color: #edc9c9; background: var(--au-danger-bg); color: var(--au-danger); }
+.member-list-meta, .member-pagination {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 16px; color: var(--au-ink-3); font-size: 12px;
+}
+.member-list-meta { border-bottom: 1px solid var(--au-line); }
+.member-list-meta strong { color: var(--au-ink); font-weight: 600; }
+.member-table { min-width: 960px; }
+.member-contact { display: flex; flex-direction: column; gap: 3px; color: var(--au-ink); }
+.member-contact small { color: var(--au-ink-3); font-size: 12px; }
+.member-actions { display: flex; justify-content: flex-end; gap: 5px; }
+.member-actions form { display: contents; }
+.member-actions .au-icon-btn { flex: 0 0 30px; padding: 0; cursor: pointer; }
+.member-status--active { background: #eaf3ee; border-color: #d5e6dc; color: #174f32; }
+.member-status--suspended { background: #fdf3e5; border-color: #ead9ae; color: #684900; }
+.member-status--expired, .member-status--closed { background: var(--au-bg-2); border-color: var(--au-line); color: var(--au-ink-3); }
+.member-pagination { border-top: 1px solid var(--au-line); }
+.member-page-links { display: flex; align-items: center; gap: 5px; }
+.member-page-links .au-btn { min-width: 34px; height: 34px; padding: 0 9px; }
+.member-fields-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.member-required { color: var(--au-danger); }
+
+@media (max-width: 991.98px) {
+  .member-toolbar { flex-wrap: wrap; }
+  .member-toolbar .au-search { flex: 1 1 100%; max-width: none; }
+  .member-toolbar .member-filter { flex: 1 1 160px; }
+}
+
+@media (max-width: 767.98px) {
+  .member-toolbar .member-filter, .member-toolbar > .au-btn { flex: 1 1 100%; width: 100%; }
+  .member-list-meta { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .member-table { min-width: 0; }
+  .member-actions { margin-left: auto; }
+  .member-pagination { align-items: flex-start; flex-direction: column; }
+  .member-page-links { width: 100%; justify-content: flex-end; }
+}
+
+@media (max-width: 575.98px) {
+  .member-fields-grid { grid-template-columns: minmax(0, 1fr); }
+}

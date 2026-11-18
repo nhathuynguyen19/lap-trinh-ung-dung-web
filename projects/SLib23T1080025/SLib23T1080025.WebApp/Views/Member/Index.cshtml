@@ -1,0 +1,160 @@
+@model SLib23T1080025.Models.DTOs.MemberSearchResult
+
+@{
+    ViewData["Title"] = "Quản lý độc giả";
+    var memberTypes = ViewData["MemberTypes"] as IEnumerable<SLib23T1080025.Models.Entities.MemberType>
+        ?? Enumerable.Empty<SLib23T1080025.Models.Entities.MemberType>();
+    var name = ViewData["Name"] as string ?? string.Empty;
+    var selectedType = ViewData["MemberTypeId"] as int?;
+    var selectedStatus = ViewData["Status"] as string ?? string.Empty;
+    var firstItem = Model.TotalCount == 0 ? 0 : (Model.Page - 1) * Model.PageSize + 1;
+    var lastItem = Math.Min(Model.Page * Model.PageSize, Model.TotalCount);
+    var startPage = Math.Max(1, Model.Page - 2);
+    var endPage = Math.Min(Model.TotalPages, startPage + 4);
+    startPage = Math.Max(1, endPage - 4);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/member.css" asp-append-version="true" />
+}
+
+<div class="au-page">
+    <form asp-action="Index" method="get" role="search" class="au-toolbar member-toolbar">
+        <div class="au-search">
+            <label for="member-name" class="visually-hidden">Tìm theo tên độc giả</label>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input id="member-name" name="name" type="search" value="@name" placeholder="Tìm theo tên độc giả" />
+        </div>
+        <label class="visually-hidden" for="member-type">Loại độc giả</label>
+        <select id="member-type" name="memberTypeId" class="form-select member-filter">
+            <option value="">Tất cả loại độc giả</option>
+            @foreach (var type in memberTypes)
+            {
+                <option value="@type.MemberTypeId" selected="@(selectedType == type.MemberTypeId)">@type.TypeName</option>
+            }
+        </select>
+        <label class="visually-hidden" for="member-status">Trạng thái thẻ</label>
+        <select id="member-status" name="status" class="form-select member-filter">
+            <option value="">Mọi trạng thái</option>
+            <option value="Active" selected="@(selectedStatus == "Active")">Đang hoạt động</option>
+            <option value="Suspended" selected="@(selectedStatus == "Suspended")">Đang khóa</option>
+            <option value="Expired" selected="@(selectedStatus == "Expired")">Hết hạn</option>
+            <option value="Closed" selected="@(selectedStatus == "Closed")">Đã đóng</option>
+        </select>
+        <button type="submit" class="au-btn au-btn--ghost">Lọc</button>
+        <a asp-action="Create" class="au-btn au-btn--primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Thêm độc giả</a>
+    </form>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="au-alert member-message" role="status"><i class="bi bi-check-circle" aria-hidden="true"></i><p>@success</p></div>
+    }
+    @if (TempData["Error"] is string error)
+    {
+        <div class="au-alert member-message member-message--error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><p>@error</p></div>
+    }
+    <div asp-validation-summary="All" class="au-validation" role="alert"></div>
+
+    <section class="au-panel" aria-label="Danh sách độc giả">
+        @if (Model.TotalCount == 0)
+        {
+            <div class="au-empty">
+                <div class="au-empty-mark"><i class="bi bi-people" aria-hidden="true"></i></div>
+                <h2>Chưa tìm thấy độc giả</h2>
+                <p>@(string.IsNullOrWhiteSpace(name) && selectedType is null && string.IsNullOrWhiteSpace(selectedStatus)
+                    ? "Danh sách đang trống. Thêm độc giả đầu tiên để bắt đầu."
+                    : "Thử đổi từ khóa hoặc bộ lọc để tìm độc giả.")</p>
+                <a asp-action="Create" class="au-btn au-btn--primary">Thêm độc giả</a>
+            </div>
+        }
+        else
+        {
+            <div class="member-list-meta">
+                <span><strong>@Model.TotalCount</strong> độc giả</span>
+                <span>Đang hiển thị @firstItem–@lastItem</span>
+            </div>
+            <div class="au-table-wrap">
+                <table class="au-table member-table">
+                    <caption class="visually-hidden">Danh sách độc giả, trang @Model.Page trên @Model.TotalPages</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Độc giả</th>
+                            <th scope="col">Loại</th>
+                            <th scope="col">Liên hệ</th>
+                            <th scope="col" class="au-num">Hết hạn thẻ</th>
+                            <th scope="col">Trạng thái</th>
+                            <th scope="col" class="au-actions-col"><span class="visually-hidden">Thao tác</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var member in Model.Items)
+                    {
+                        var initial = string.IsNullOrWhiteSpace(member.FullName) ? "?" : char.ToUpperInvariant(member.FullName.Trim()[0]).ToString();
+                        var statusClass = member.MemberStatus switch
+                        {
+                            "Active" => "member-status--active",
+                            "Suspended" => "member-status--suspended",
+                            "Expired" => "member-status--expired",
+                            _ => "member-status--closed"
+                        };
+                        var statusText = member.MemberStatus switch
+                        {
+                            "Active" => "Đang hoạt động",
+                            "Suspended" => "Đang khóa",
+                            "Expired" => "Hết hạn",
+                            _ => "Đã đóng"
+                        };
+                        <tr>
+                            <td data-label="Độc giả" class="au-cell-author">
+                                <span class="au-avatar au-avatar--@(Math.Abs(member.MemberId) % 5)" aria-hidden="true">@initial</span>
+                                <span class="au-cell-author-text"><span class="au-name">@member.FullName</span><span class="au-id">@member.MemberCode · #@member.MemberId</span></span>
+                            </td>
+                            <td data-label="Loại">@member.MemberTypeName</td>
+                            <td data-label="Liên hệ"><span class="member-contact">@(member.Phone ?? "—")<small>@(member.Email ?? "—")</small></span></td>
+                            <td data-label="Hết hạn thẻ" class="au-num">@(member.ExpiredAt?.ToString("dd/MM/yyyy") ?? "—")</td>
+                            <td data-label="Trạng thái"><span class="au-pill @statusClass"><span class="au-pill__dot"></span>@statusText</span></td>
+                            <td class="au-cell-actions">
+                                <div class="member-actions">
+                                    <a asp-action="Edit" asp-route-id="@member.MemberId" class="au-icon-btn" title="Sửa thông tin" aria-label="Sửa @member.FullName"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                                    @if (member.MemberStatus == "Active")
+                                    {
+                                        <form asp-action="Lock" asp-route-id="@member.MemberId" method="post"><button class="au-icon-btn" type="submit" title="Khóa thẻ" aria-label="Khóa thẻ của @member.FullName"><i class="bi bi-lock" aria-hidden="true"></i></button></form>
+                                    }
+                                    @if (member.MemberStatus == "Suspended")
+                                    {
+                                        <form asp-action="Unlock" asp-route-id="@member.MemberId" method="post"><button class="au-icon-btn" type="submit" title="Mở khóa thẻ" aria-label="Mở khóa thẻ của @member.FullName"><i class="bi bi-unlock" aria-hidden="true"></i></button></form>
+                                    }
+                                    @if (member.MemberStatus != "Closed")
+                                    {
+                                        <form asp-action="RenewCard" asp-route-id="@member.MemberId" method="post"><button class="au-icon-btn" type="submit" title="Gia hạn thẻ" aria-label="Gia hạn thẻ của @member.FullName"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></button></form>
+                                    }
+                                    <a asp-action="Delete" asp-route-id="@member.MemberId" class="au-icon-btn au-icon-btn--danger" title="Xóa độc giả" aria-label="Xóa @member.FullName"><i class="bi bi-trash3" aria-hidden="true"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="member-pagination" aria-label="Phân trang">
+                <span>@firstItem–@lastItem / @Model.TotalCount</span>
+                <nav class="member-page-links">
+                    @if (Model.Page > 1)
+                    {
+                        <a asp-action="Index" asp-route-name="@name" asp-route-memberTypeId="@selectedType" asp-route-status="@selectedStatus" asp-route-page="@(Model.Page - 1)" class="au-btn au-btn--ghost" aria-label="Trang trước"><i class="bi bi-chevron-left" aria-hidden="true"></i></a>
+                    }
+                    @for (var pageNumber = startPage; pageNumber <= endPage; pageNumber++)
+                    {
+                        <a asp-action="Index" asp-route-name="@name" asp-route-memberTypeId="@selectedType" asp-route-status="@selectedStatus" asp-route-page="@pageNumber" class="au-btn @(pageNumber == Model.Page ? "au-btn--primary" : "au-btn--ghost")" aria-current="@(pageNumber == Model.Page ? "page" : null)">@pageNumber</a>
+                    }
+                    @if (Model.Page < Model.TotalPages)
+                    {
+                        <a asp-action="Index" asp-route-name="@name" asp-route-memberTypeId="@selectedType" asp-route-status="@selectedStatus" asp-route-page="@(Model.Page + 1)" class="au-btn au-btn--ghost" aria-label="Trang sau"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+                    }
+                </nav>
+            </div>
+        }
+    </section>
+</div>

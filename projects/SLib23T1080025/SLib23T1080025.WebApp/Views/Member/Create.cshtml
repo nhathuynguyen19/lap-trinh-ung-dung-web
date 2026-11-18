@@ -1,0 +1,20 @@
+@model SLib23T1080025.Models.Entities.Member
+
+@{
+    ViewData["Title"] = "Thêm độc giả";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/member.css" asp-append-version="true" />
+}
+
+<form asp-action="Create" method="post" class="au-page au-form">
+    <partial name="_Form" model="Model" />
+    <div class="au-form-actions">
+        <span class="au-form-note">Dấu <span class="member-required">*</span> là thông tin bắt buộc.</span>
+        <span class="au-form-spacer"></span>
+        <a asp-action="Index" class="au-btn au-btn--ghost">Hủy</a>
+        <button type="submit" class="au-btn au-btn--primary">Thêm độc giả</button>
+    </div>
+</form>

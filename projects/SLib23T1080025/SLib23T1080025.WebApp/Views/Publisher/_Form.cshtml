@@ -1,41 +1,75 @@
 @model SLib23T1080025.Models.Entities.Publisher
 
-<div asp-validation-summary="All" class="text-danger"></div>
+<div asp-validation-summary="All" class="au-validation" role="alert"></div>
+<div asp-validation-for="ModelOnly" class="au-validation"></div>
 
 <input asp-for="PublisherId" type="hidden" />
 
-<div class="mb-3">
-    <label asp-for="PublisherName" class="form-label">PublisherName</label>
-    <input asp-for="PublisherName" type="text" class="form-control" />
-    <span asp-validation-for="PublisherName" class="text-danger"></span>
-</div>
+<div class="au-form-grid">
+    <div>
+        <fieldset class="au-fieldset">
+            <legend>Thông tin nhà xuất bản</legend>
 
-<div class="mb-3">
-    <label asp-for="Address" class="form-label">Address</label>
-    <input asp-for="Address" type="text" class="form-control" />
-    <span asp-validation-for="Address" class="text-danger"></span>
-</div>
+            <div class="au-field">
+                <label asp-for="PublisherName">Tên nhà xuất bản <span class="au-req" aria-hidden="true">*</span></label>
+                <input asp-for="PublisherName" class="au-control" autocomplete="off"
+                       placeholder="Ví dụ: Nhà xuất bản Văn học" autofocus />
+                <span asp-validation-for="PublisherName" class="au-error"></span>
+            </div>
 
-<div class="mb-3">
-    <label asp-for="Phone" class="form-label">Phone</label>
-    <input asp-for="Phone" type="text" class="form-control" />
-    <span asp-validation-for="Phone" class="text-danger"></span>
-</div>
+            <div class="au-field">
+                <label asp-for="Address">Địa chỉ trụ sở</label>
+                <input asp-for="Address" class="au-control"
+                       placeholder="Số, tên đường, phường, quận, thành phố" />
+                <p class="au-hint">Tùy chọn. Tối đa 300 ký tự.</p>
+                <span asp-validation-for="Address" class="au-error"></span>
+            </div>
 
-<div class="mb-3">
-    <label asp-for="Email" class="form-label">Email</label>
-    <input asp-for="Email" type="text" class="form-control" />
-    <span asp-validation-for="Email" class="text-danger"></span>
-</div>
+            <div class="au-field-row">
+                <div class="au-field">
+                    <label asp-for="Phone">Điện thoại liên hệ</label>
+                    <input asp-for="Phone" class="au-control"
+                           placeholder="Số điện thoại" aria-describedby="phone-hint" />
+                    <p class="au-hint" id="phone-hint">Tùy chọn. Tối đa 20 ký tự.</p>
+                    <span asp-validation-for="Phone" class="au-error"></span>
+                </div>
 
-<div class="mb-3">
-    <label asp-for="Website" class="form-label">Website</label>
-    <input asp-for="Website" type="text" class="form-control" />
-    <span asp-validation-for="Website" class="text-danger"></span>
-</div>
+                <div class="au-field">
+                    <label asp-for="Email">Địa chỉ thư điện tử</label>
+                    <input asp-for="Email" type="email" class="au-control"
+                           placeholder="email@nxb.vn" aria-describedby="email-hint" />
+                    <p class="au-hint" id="email-hint">Tùy chọn. Phải là địa chỉ email hợp lệ.</p>
+                    <span asp-validation-for="Email" class="au-error"></span>
+                </div>
+            </div>
 
-<div class="mb-3">
-    <label asp-for="IsActive" class="form-label">IsActive</label>
-    <input asp-for="IsActive" type="checkbox" class="form-check-input" />
-    <span asp-validation-for="IsActive" class="text-danger"></span>
+            <div class="au-field">
+                <label asp-for="Website">Website chính thức</label>
+                <input asp-for="Website" type="url" class="au-control"
+                       placeholder="https://nxb.vn" aria-describedby="website-hint" />
+                <p class="au-hint" id="website-hint">Tùy chọn. Phải là URL hợp lệ.</p>
+                <span asp-validation-for="Website" class="au-error"></span>
+            </div>
+        </fieldset>
+    </div>
+
+    <aside>
+        <fieldset class="au-fieldset">
+            <legend>Trạng thái</legend>
+
+            <div class="au-switch">
+                <div class="form-check form-switch">
+                    <input asp-for="IsActive" class="form-check-input" role="switch" aria-describedby="active-hint" />
+                    <label asp-for="IsActive" class="form-check-label">Đang hoạt động</label>
+                </div>
+                <p class="au-hint" id="active-hint">Nhà xuất bản ngừng hoạt động vẫn được giữ trong danh mục.</p>
+                <span asp-validation-for="IsActive" class="au-error"></span>
+            </div>
+        </fieldset>
+
+        <div class="au-note">
+            <strong>Ghi chú</strong>
+            <p>Mã nhà xuất bản do hệ thống cấp khi lưu. Tên nhà xuất bản là thông tin bắt buộc.</p>
+        </div>
+    </aside>
 </div>

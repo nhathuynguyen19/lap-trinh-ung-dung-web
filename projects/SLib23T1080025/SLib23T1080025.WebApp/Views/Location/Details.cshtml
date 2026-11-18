@@ -4,23 +4,42 @@
     ViewData["Title"] = "Chi tiết vị trí sách";
 }
 
-<dl>
-    <dt>LocationId</dt>
-    <dd>@Model.LocationId</dd>
-    <dt>LocationCode</dt>
-    <dd>@Model.LocationCode</dd>
-    <dt>LocationName</dt>
-    <dd>@Model.LocationName</dd>
-    <dt>Floor</dt>
-    <dd>@Model.Floor</dd>
-    <dt>Room</dt>
-    <dd>@Model.Room</dd>
-    <dt>Shelf</dt>
-    <dd>@Model.Shelf</dd>
-    <dt>Description</dt>
-    <dd>@Model.Description</dd>
-    <dt>IsActive</dt>
-    <dd>@Model.IsActive</dd>
-</dl>
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+}
 
-<a asp-action="Index">Quay lại</a>
+<div class="au-page au-narrow">
+    <dl class="au-record-list">
+        <dt>Mã hệ thống</dt>
+        <dd>#@Model.LocationId</dd>
+        <dt>Mã vị trí</dt>
+        <dd>@Model.LocationCode</dd>
+        <dt>Tên vị trí</dt>
+        <dd>@Model.LocationName</dd>
+        <dt>Tầng</dt>
+        <dd>@(string.IsNullOrWhiteSpace(Model.Floor) ? "—" : Model.Floor)</dd>
+        <dt>Phòng</dt>
+        <dd>@(string.IsNullOrWhiteSpace(Model.Room) ? "—" : Model.Room)</dd>
+        <dt>Kệ / Giá sách</dt>
+        <dd>@(string.IsNullOrWhiteSpace(Model.Shelf) ? "—" : Model.Shelf)</dd>
+        <dt>Mô tả</dt>
+        <dd>@(string.IsNullOrWhiteSpace(Model.Description) ? "—" : Model.Description)</dd>
+        <dt>Trạng thái</dt>
+        <dd>
+            @if (Model.IsActive)
+            {
+                <span class="au-pill au-pill--on"><span class="au-pill__dot"></span>Đang hoạt động</span>
+            }
+            else
+            {
+                <span class="au-pill au-pill--off"><span class="au-pill__dot"></span>Ngừng hoạt động</span>
+            }
+        </dd>
+    </dl>
+
+    <div class="au-form-actions">
+        <span class="au-form-spacer"></span>
+        <a asp-action="Index" class="au-btn au-btn--ghost">Quay lại</a>
+        <a asp-action="Edit" asp-route-id="@Model.LocationId" class="au-btn au-btn--primary">Sửa vị trí</a>
+    </div>
+</div>

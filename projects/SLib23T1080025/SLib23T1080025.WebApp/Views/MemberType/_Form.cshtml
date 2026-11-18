@@ -1,35 +1,64 @@
 @model SLib23T1080025.Models.Entities.MemberType
 
-<div asp-validation-summary="All" class="text-danger"></div>
+<div asp-validation-summary="All" class="au-validation" role="alert"></div>
+<div asp-validation-for="ModelOnly" class="au-validation"></div>
 
 <input asp-for="MemberTypeId" type="hidden" />
 
-<div class="mb-3">
-    <label asp-for="TypeName" class="form-label">TypeName</label>
-    <input asp-for="TypeName" type="text" class="form-control" />
-    <span asp-validation-for="TypeName" class="text-danger"></span>
-</div>
+<div class="au-form-grid">
+    <div>
+        <fieldset class="au-fieldset">
+            <legend>Thông tin loại độc giả</legend>
 
-<div class="mb-3">
-    <label asp-for="MaxActiveLoans" class="form-label">MaxActiveLoans</label>
-    <input asp-for="MaxActiveLoans" type="number" class="form-control" />
-    <span asp-validation-for="MaxActiveLoans" class="text-danger"></span>
-</div>
+            <div class="au-field">
+                <label asp-for="TypeName">Tên loại độc giả <span class="au-req" aria-hidden="true">*</span></label>
+                <input asp-for="TypeName" class="au-control" autocomplete="off"
+                       placeholder="Ví dụ: Sinh viên" autofocus />
+                <span asp-validation-for="TypeName" class="au-error"></span>
+            </div>
 
-<div class="mb-3">
-    <label asp-for="LoanPeriodDays" class="form-label">LoanPeriodDays</label>
-    <input asp-for="LoanPeriodDays" type="number" class="form-control" />
-    <span asp-validation-for="LoanPeriodDays" class="text-danger"></span>
-</div>
+            <div class="au-field-row">
+                <div class="au-field">
+                    <label asp-for="MaxActiveLoans">Số sách mượn tối đa</label>
+                    <input asp-for="MaxActiveLoans" type="number" class="au-control" />
+                    <p class="au-hint">Số sách được mượn cùng lúc, tối thiểu 0.</p>
+                    <span asp-validation-for="MaxActiveLoans" class="au-error"></span>
+                </div>
 
-<div class="mb-3">
-    <label asp-for="MaxRenewals" class="form-label">MaxRenewals</label>
-    <input asp-for="MaxRenewals" type="number" class="form-control" />
-    <span asp-validation-for="MaxRenewals" class="text-danger"></span>
-</div>
+                <div class="au-field">
+                    <label asp-for="LoanPeriodDays">Thời hạn mượn (ngày)</label>
+                    <input asp-for="LoanPeriodDays" type="number" class="au-control" />
+                    <p class="au-hint">Số ngày cho mỗi lần mượn, lớn hơn 0.</p>
+                    <span asp-validation-for="LoanPeriodDays" class="au-error"></span>
+                </div>
+            </div>
 
-<div class="mb-3">
-    <label asp-for="IsActive" class="form-label">IsActive</label>
-    <input asp-for="IsActive" type="checkbox" class="form-check-input" />
-    <span asp-validation-for="IsActive" class="text-danger"></span>
+            <div class="au-field">
+                <label asp-for="MaxRenewals">Số lần gia hạn tối đa</label>
+                <input asp-for="MaxRenewals" type="number" class="au-control" />
+                <p class="au-hint">Số lần được gia hạn một lượt mượn, tối thiểu 0.</p>
+                <span asp-validation-for="MaxRenewals" class="au-error"></span>
+            </div>
+        </fieldset>
+    </div>
+
+    <aside>
+        <fieldset class="au-fieldset">
+            <legend>Trạng thái</legend>
+
+            <div class="au-switch">
+                <div class="form-check form-switch">
+                    <input asp-for="IsActive" class="form-check-input" role="switch" aria-describedby="active-hint" />
+                    <label asp-for="IsActive" class="form-check-label">Đang hoạt động</label>
+                </div>
+                <p class="au-hint" id="active-hint">Loại độc giả ngừng hoạt động vẫn được giữ trong danh mục.</p>
+                <span asp-validation-for="IsActive" class="au-error"></span>
+            </div>
+        </fieldset>
+
+        <div class="au-note">
+            <strong>Ghi chú</strong>
+            <p>Mã loại độc giả do hệ thống cấp khi lưu. Tên loại độc giả là thông tin bắt buộc.</p>
+        </div>
+    </aside>
 </div>

@@ -1,23 +1,50 @@
 @model SLib23T1080025.Models.Entities.Language
 
-<div asp-validation-summary="All" class="text-danger"></div>
+<div asp-validation-summary="All" class="au-validation" role="alert"></div>
+<div asp-validation-for="ModelOnly" class="au-validation"></div>
 
 <input asp-for="LanguageId" type="hidden" />
 
-<div class="mb-3">
-    <label asp-for="LanguageCode" class="form-label">LanguageCode</label>
-    <input asp-for="LanguageCode" type="text" class="form-control" />
-    <span asp-validation-for="LanguageCode" class="text-danger"></span>
-</div>
+<div class="au-form-grid">
+    <div>
+        <fieldset class="au-fieldset">
+            <legend>Thông tin ngôn ngữ</legend>
 
-<div class="mb-3">
-    <label asp-for="LanguageName" class="form-label">LanguageName</label>
-    <input asp-for="LanguageName" type="text" class="form-control" />
-    <span asp-validation-for="LanguageName" class="text-danger"></span>
-</div>
+            <div class="au-field">
+                <label asp-for="LanguageCode">Mã ngôn ngữ <span class="au-req" aria-hidden="true">*</span></label>
+                <input asp-for="LanguageCode" class="au-control" autocomplete="off"
+                       placeholder="Ví dụ: vi, en, fr" autofocus />
+                <p class="au-hint">Mã ngắn theo chuẩn, tối đa 10 ký tự, không trùng nhau.</p>
+                <span asp-validation-for="LanguageCode" class="au-error"></span>
+            </div>
 
-<div class="mb-3">
-    <label asp-for="IsActive" class="form-label">IsActive</label>
-    <input asp-for="IsActive" type="checkbox" class="form-check-input" />
-    <span asp-validation-for="IsActive" class="text-danger"></span>
+            <div class="au-field">
+                <label asp-for="LanguageName">Tên ngôn ngữ <span class="au-req" aria-hidden="true">*</span></label>
+                <input asp-for="LanguageName" class="au-control" autocomplete="off"
+                       placeholder="Ví dụ: Tiếng Việt" />
+                <p class="au-hint">Tối đa 100 ký tự.</p>
+                <span asp-validation-for="LanguageName" class="au-error"></span>
+            </div>
+        </fieldset>
+    </div>
+
+    <aside>
+        <fieldset class="au-fieldset">
+            <legend>Trạng thái</legend>
+
+            <div class="au-switch">
+                <div class="form-check form-switch">
+                    <input asp-for="IsActive" class="form-check-input" role="switch" aria-describedby="active-hint" />
+                    <label asp-for="IsActive" class="form-check-label">Đang hoạt động</label>
+                </div>
+                <p class="au-hint" id="active-hint">Ngôn ngữ ngừng hoạt động vẫn được giữ trong danh mục.</p>
+                <span asp-validation-for="IsActive" class="au-error"></span>
+            </div>
+        </fieldset>
+
+        <div class="au-note">
+            <strong>Ghi chú</strong>
+            <p>Mã ngôn ngữ dùng để phân loại sách. Tên ngôn ngữ là thông tin bắt buộc.</p>
+        </div>
+    </aside>
 </div>

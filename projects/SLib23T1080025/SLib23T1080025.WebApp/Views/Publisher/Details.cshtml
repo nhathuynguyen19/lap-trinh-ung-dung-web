@@ -4,23 +4,42 @@
     ViewData["Title"] = "Chi tiết nhà xuất bản";
 }
 
-<dl>
-    <dt>PublisherId</dt>
-    <dd>@Model.PublisherId</dd>
-    <dt>PublisherName</dt>
-    <dd>@Model.PublisherName</dd>
-    <dt>Address</dt>
-    <dd>@Model.Address</dd>
-    <dt>Phone</dt>
-    <dd>@Model.Phone</dd>
-    <dt>Email</dt>
-    <dd>@Model.Email</dd>
-    <dt>Website</dt>
-    <dd>@Model.Website</dd>
-    <dt>IsActive</dt>
-    <dd>@Model.IsActive</dd>
-    <dt>CreatedAt</dt>
-    <dd>@Model.CreatedAt</dd>
-</dl>
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+}
 
-<a asp-action="Index">Quay lại</a>
+<div class="au-page au-narrow">
+    <dl class="au-record-list">
+        <dt>Mã nhà xuất bản</dt>
+        <dd>#@Model.PublisherId</dd>
+        <dt>Tên nhà xuất bản</dt>
+        <dd>@Model.PublisherName</dd>
+        <dt>Địa chỉ</dt>
+        <dd>@(string.IsNullOrWhiteSpace(Model.Address) ? "—" : Model.Address)</dd>
+        <dt>Điện thoại</dt>
+        <dd>@(string.IsNullOrWhiteSpace(Model.Phone) ? "—" : Model.Phone)</dd>
+        <dt>Email</dt>
+        <dd>@(string.IsNullOrWhiteSpace(Model.Email) ? "—" : Model.Email)</dd>
+        <dt>Website</dt>
+        <dd>@(string.IsNullOrWhiteSpace(Model.Website) ? "—" : Model.Website)</dd>
+        <dt>Ngày tạo</dt>
+        <dd>@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</dd>
+        <dt>Trạng thái</dt>
+        <dd>
+            @if (Model.IsActive)
+            {
+                <span class="au-pill au-pill--on"><span class="au-pill__dot"></span>Đang hoạt động</span>
+            }
+            else
+            {
+                <span class="au-pill au-pill--off"><span class="au-pill__dot"></span>Ngừng hoạt động</span>
+            }
+        </dd>
+    </dl>
+
+    <div class="au-form-actions">
+        <span class="au-form-spacer"></span>
+        <a asp-action="Index" class="au-btn au-btn--ghost">Quay lại</a>
+        <a asp-action="Edit" asp-route-id="@Model.PublisherId" class="au-btn au-btn--primary">Sửa nhà xuất bản</a>
+    </div>
+</div>

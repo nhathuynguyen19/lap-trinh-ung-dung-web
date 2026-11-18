@@ -1,47 +1,83 @@
 @model SLib23T1080025.Models.Entities.Location
 
-<div asp-validation-summary="All" class="text-danger"></div>
+<div asp-validation-summary="All" class="au-validation" role="alert"></div>
+<div asp-validation-for="ModelOnly" class="au-validation"></div>
 
 <input asp-for="LocationId" type="hidden" />
 
-<div class="mb-3">
-    <label asp-for="LocationCode" class="form-label">LocationCode</label>
-    <input asp-for="LocationCode" type="text" class="form-control" />
-    <span asp-validation-for="LocationCode" class="text-danger"></span>
-</div>
+<div class="au-form-grid">
+    <div>
+        <fieldset class="au-fieldset">
+            <legend>Thông tin vị trí</legend>
 
-<div class="mb-3">
-    <label asp-for="LocationName" class="form-label">LocationName</label>
-    <input asp-for="LocationName" type="text" class="form-control" />
-    <span asp-validation-for="LocationName" class="text-danger"></span>
-</div>
+            <div class="au-field">
+                <label asp-for="LocationCode">Mã vị trí <span class="au-req" aria-hidden="true">*</span></label>
+                <input asp-for="LocationCode" class="au-control" autocomplete="off"
+                       placeholder="Ví dụ: KHO1-T2-K01" autofocus />
+                <span asp-validation-for="LocationCode" class="au-error"></span>
+            </div>
 
-<div class="mb-3">
-    <label asp-for="Floor" class="form-label">Floor</label>
-    <input asp-for="Floor" type="text" class="form-control" />
-    <span asp-validation-for="Floor" class="text-danger"></span>
-</div>
+            <div class="au-field">
+                <label asp-for="LocationName">Tên vị trí <span class="au-req" aria-hidden="true">*</span></label>
+                <input asp-for="LocationName" class="au-control" autocomplete="off"
+                       placeholder="Ví dụ: Kệ tài liệu tầng 2" />
+                <span asp-validation-for="LocationName" class="au-error"></span>
+            </div>
 
-<div class="mb-3">
-    <label asp-for="Room" class="form-label">Room</label>
-    <input asp-for="Room" type="text" class="form-control" />
-    <span asp-validation-for="Room" class="text-danger"></span>
-</div>
+            <div class="au-field">
+                <label asp-for="Description">Mô tả</label>
+                <textarea asp-for="Description" rows="4" class="au-control"
+                          placeholder="Ghi chú về vị trí lưu trữ" aria-describedby="description-hint"></textarea>
+                <p class="au-hint" id="description-hint">Tùy chọn. Tối đa 300 ký tự.</p>
+                <span asp-validation-for="Description" class="au-error"></span>
+            </div>
+        </fieldset>
 
-<div class="mb-3">
-    <label asp-for="Shelf" class="form-label">Shelf</label>
-    <input asp-for="Shelf" type="text" class="form-control" />
-    <span asp-validation-for="Shelf" class="text-danger"></span>
-</div>
+        <fieldset class="au-fieldset">
+            <legend>Địa điểm</legend>
 
-<div class="mb-3">
-    <label asp-for="Description" class="form-label">Description</label>
-    <input asp-for="Description" type="text" class="form-control" />
-    <span asp-validation-for="Description" class="text-danger"></span>
-</div>
+            <div class="au-field-row">
+                <div class="au-field">
+                    <label asp-for="Floor">Tầng</label>
+                    <input asp-for="Floor" class="au-control" autocomplete="off"
+                           placeholder="Ví dụ: Tầng 2" />
+                    <span asp-validation-for="Floor" class="au-error"></span>
+                </div>
 
-<div class="mb-3">
-    <label asp-for="IsActive" class="form-label">IsActive</label>
-    <input asp-for="IsActive" type="checkbox" class="form-check-input" />
-    <span asp-validation-for="IsActive" class="text-danger"></span>
+                <div class="au-field">
+                    <label asp-for="Room">Phòng</label>
+                    <input asp-for="Room" class="au-control" autocomplete="off"
+                           placeholder="Ví dụ: Phòng 201" />
+                    <span asp-validation-for="Room" class="au-error"></span>
+                </div>
+            </div>
+
+            <div class="au-field">
+                <label asp-for="Shelf">Kệ / Giá sách</label>
+                <input asp-for="Shelf" class="au-control" autocomplete="off"
+                       placeholder="Ví dụ: Kệ A-03" />
+                <span asp-validation-for="Shelf" class="au-error"></span>
+            </div>
+        </fieldset>
+    </div>
+
+    <aside>
+        <fieldset class="au-fieldset">
+            <legend>Trạng thái</legend>
+
+            <div class="au-switch">
+                <div class="form-check form-switch">
+                    <input asp-for="IsActive" class="form-check-input" role="switch" aria-describedby="active-hint" />
+                    <label asp-for="IsActive" class="form-check-label">Đang hoạt động</label>
+                </div>
+                <p class="au-hint" id="active-hint">Vị trí ngừng hoạt động vẫn được giữ trong danh mục.</p>
+                <span asp-validation-for="IsActive" class="au-error"></span>
+            </div>
+        </fieldset>
+
+        <div class="au-note">
+            <strong>Ghi chú</strong>
+            <p>Mã vị trí do thủ thư cấp và phải duy nhất. Tên vị trí là thông tin bắt buộc.</p>
+        </div>
+    </aside>
 </div>

@@ -4,8 +4,17 @@
     ViewData["Title"] = "Sửa vị trí sách";
 }
 
-<form asp-action="Edit" method="post">
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+}
+
+<form asp-controller="Location" asp-action="Edit" asp-route-id="@Model.LocationId" method="post" class="au-page au-form">
     <partial name="_Form" model="Model" />
-    <button class="btn btn-primary">Lưu</button>
-    <a asp-action="Index">Quay lại</a>
+
+    <div class="au-form-actions">
+        <span class="au-form-note">Trường có dấu <span class="au-req">*</span> là bắt buộc.</span>
+        <span class="au-form-spacer"></span>
+        <a asp-action="Index" class="au-btn au-btn--ghost">Hủy</a>
+        <button type="submit" class="au-btn au-btn--primary">Lưu vị trí</button>
+    </div>
 </form>

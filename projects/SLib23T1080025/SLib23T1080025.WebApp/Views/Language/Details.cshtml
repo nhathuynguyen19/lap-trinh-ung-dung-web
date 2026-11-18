@@ -4,15 +4,34 @@
     ViewData["Title"] = "Chi tiết ngôn ngữ";
 }
 
-<dl>
-    <dt>LanguageId</dt>
-    <dd>@Model.LanguageId</dd>
-    <dt>LanguageCode</dt>
-    <dd>@Model.LanguageCode</dd>
-    <dt>LanguageName</dt>
-    <dd>@Model.LanguageName</dd>
-    <dt>IsActive</dt>
-    <dd>@Model.IsActive</dd>
-</dl>
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+}
 
-<a asp-action="Index">Quay lại</a>
+<div class="au-page au-narrow">
+    <dl class="au-record-list">
+        <dt>Mã</dt>
+        <dd>#@Model.LanguageId</dd>
+        <dt>Mã ngôn ngữ</dt>
+        <dd>@Model.LanguageCode</dd>
+        <dt>Tên ngôn ngữ</dt>
+        <dd>@Model.LanguageName</dd>
+        <dt>Trạng thái</dt>
+        <dd>
+            @if (Model.IsActive)
+            {
+                <span class="au-pill au-pill--on"><span class="au-pill__dot"></span>Đang hoạt động</span>
+            }
+            else
+            {
+                <span class="au-pill au-pill--off"><span class="au-pill__dot"></span>Ngừng hoạt động</span>
+            }
+        </dd>
+    </dl>
+
+    <div class="au-form-actions">
+        <span class="au-form-spacer"></span>
+        <a asp-action="Index" class="au-btn au-btn--ghost">Quay lại</a>
+        <a asp-action="Edit" asp-route-id="@Model.LanguageId" class="au-btn au-btn--primary">Sửa ngôn ngữ</a>
+    </div>
+</div>

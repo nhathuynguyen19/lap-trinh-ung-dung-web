@@ -2,77 +2,215 @@
 
 @{
     ViewData["Title"] = "Danh sách vị trí sách";
+    var locations = Model.ToList();
+    var total = locations.Count;
+    var activeCount = locations.Count(l => l.IsActive);
+    var inactiveCount = total - activeCount;
+    var search = ViewData["Search"] as string ?? string.Empty;
 }
 
-@{
-    await Html.RenderPartialAsync("_PartialCatalogToolbar");
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
 }
 
-@if (TempData["Success"] is string message)
-{
-    <div class="alert alert-success" role="status">@message</div>
-}
+<div class="au-page">
+    <form asp-controller="Location" asp-action="Index" method="get" role="search" class="au-toolbar">
+        <div class="au-search">
+            <label for="au-search" class="visually-hidden">Tìm kiếm vị trí</label>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input id="au-search" name="search" type="search" value="@search"
+                   placeholder="Tìm theo mã, tên, tầng, phòng, kệ..." autocomplete="off" />
+        </div>
+        <span class="au-toolbar-spacer"></span>
+        <a asp-controller="Location" asp-action="Create" class="au-btn au-btn--primary">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            Bổ sung vị trí
+        </a>
+    </form>
 
-<div class="table-responsive">
-    <table class="table table-striped table-hover align-middle">
-        <caption class="visually-hidden">Danh sách vị trí sách</caption>
-        <thead>
-            <tr>
-                <th scope="col">ID</th>
-                <th scope="col">Mã vị trí</th>
-                <th scope="col">Tên vị trí</th>
-                <th scope="col">Tầng</th>
-                <th scope="col">Phòng</th>
-                <th scope="col">Kệ sách</th>
-                <th scope="col">Mô tả</th>
-                <th scope="col">Trạng thái</th>
-                <th scope="col">Thao tác</th>
-            </tr>
-        </thead>
-        <tbody>
-            @if (!Model.Any())
-            {
-                <tr>
-                    <td colspan="9" class="text-center text-muted py-4">
-                        @(string.IsNullOrWhiteSpace(ViewData["Search"] as string)
-                            ? "Chưa có dữ liệu."
-                            : "Không tìm thấy dữ liệu phù hợp.")
-                    </td>
-                </tr>
-            }
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@item.LocationId</td>
-                    <td class="text-break">@item.LocationCode</td>
-                    <td class="text-break">@item.LocationName</td>
-                    <td class="text-break">
-                        @(string.IsNullOrWhiteSpace(item.Floor) ? "—" : item.Floor)
-                    </td>
-                    <td class="text-break">
-                        @(string.IsNullOrWhiteSpace(item.Room) ? "—" : item.Room)
-                    </td>
-                    <td class="text-break">
-                        @(string.IsNullOrWhiteSpace(item.Shelf) ? "—" : item.Shelf)
-                    </td>
-                    <td class="text-break">
-                        @(string.IsNullOrWhiteSpace(item.Description) ? "—" : item.Description)
-                    </td>
-                    <td class="text-nowrap">
-                        <span class="badge @(item.IsActive ? "text-bg-success" : "text-bg-secondary")">
-                            @(item.IsActive ? "Hoạt động" : "Ngừng hoạt động")
-                        </span>
-                    </td>
-                    <td class="text-nowrap">
-                        <a asp-action="Details" asp-route-id="@item.LocationId"
-                           class="btn btn-sm btn-outline-secondary">Chi tiết</a>
-                        <a asp-action="Edit" asp-route-id="@item.LocationId"
-                           class="btn btn-sm btn-outline-primary">Cập nhật</a>
-                        <a asp-action="Delete" asp-route-id="@item.LocationId"
-                           class="btn btn-sm btn-outline-danger">Xóa</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    @if (TempData["Success"] is string message)
+    {
+        <div class="au-alert" role="status">@message</div>
+    }
+
+    <div asp-validation-summary="All" class="au-validation" role="alert"></div>
+
+    <section class="au-panel" aria-label="Danh sách vị trí sách">
+        <div class="au-filters" role="group" aria-label="Lọc theo trạng thái">
+            <button type="button" class="au-stat" data-au-filter="all" aria-pressed="true">
+                <span class="au-stat-label">Tổng cộng</span>
+                <span class="au-stat-value">@total</span>
+            </button>
+            <button type="button" class="au-stat" data-au-filter="true" aria-pressed="false">
+                <span class="au-stat-label">Đang hoạt động</span>
+                <span class="au-stat-value">@activeCount</span>
+            </button>
+            <button type="button" class="au-stat" data-au-filter="false" aria-pressed="false">
+                <span class="au-stat-label">Ngừng hoạt động</span>
+                <span class="au-stat-value">@inactiveCount</span>
+            </button>
+        </div>
+
+        <div class="au-empty" data-au-empty="data" hidden="@(total != 0)">
+            <div class="au-empty-mark"><i class="bi bi-journal-plus" aria-hidden="true"></i></div>
+            <h2>Chưa có vị trí</h2>
+            <p>Danh mục vị trí lưu trữ đang trống. Bổ sung vị trí đầu tiên để bắt đầu.</p>
+            <a asp-action="Create" class="au-btn au-btn--primary">Bổ sung vị trí</a>
+        </div>
+
+        <div class="au-empty" data-au-empty="filter" hidden>
+            <div class="au-empty-mark"><i class="bi bi-funnel" aria-hidden="true"></i></div>
+            <h2>Không có kết quả</h2>
+            <p>Không có vị trí khớp từ khóa hoặc bộ lọc trạng thái.</p>
+            <button type="button" class="au-btn au-btn--ghost" data-au-reset>Xóa bộ lọc</button>
+        </div>
+
+        <div class="au-table-wrap">
+            <table class="au-table" id="au-table" hidden="@(total == 0)">
+                <caption class="visually-hidden">Danh sách vị trí sách</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Vị trí</th>
+                        <th scope="col" class="au-num">Tầng</th>
+                        <th scope="col" class="au-num">Phòng</th>
+                        <th scope="col" class="au-num">Kệ</th>
+                        <th scope="col">Mô tả</th>
+                        <th scope="col">Trạng thái</th>
+                        <th scope="col" class="au-actions-col"><span class="visually-hidden">Thao tác</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in locations)
+                    {
+                        var code = string.IsNullOrWhiteSpace(item.LocationCode)
+                            ? "—"
+                            : item.LocationCode;
+                        var initial = string.IsNullOrWhiteSpace(code)
+                            ? "?"
+                            : char.ToUpperInvariant(code.Trim()[0]).ToString();
+                        <tr data-au-row data-code="@item.LocationCode" data-name="@item.LocationName"
+                            data-active="@(item.IsActive ? "true" : "false")">
+                            <td data-label="Vị trí" class="au-cell-author">
+                                <span class="au-avatar au-avatar--@(Math.Abs(item.LocationId) % 5)" aria-hidden="true">@initial</span>
+                                <span class="au-cell-author-text">
+                                    <span class="au-name">@code</span>
+                                    <span class="au-id">#@item.LocationId</span>
+                                </span>
+                            </td>
+                            <td data-label="Tầng" class="au-num">@(string.IsNullOrWhiteSpace(item.Floor) ? "—" : item.Floor)</td>
+                            <td data-label="Phòng" class="au-num">@(string.IsNullOrWhiteSpace(item.Room) ? "—" : item.Room)</td>
+                            <td data-label="Kệ" class="au-num">@(string.IsNullOrWhiteSpace(item.Shelf) ? "—" : item.Shelf)</td>
+                            <td data-label="Mô tả" class="@(string.IsNullOrWhiteSpace(item.Description) ? "au-cell-bio au-cell-bio--empty" : "au-cell-bio")">
+                                <span class="au-bio-text">@(string.IsNullOrWhiteSpace(item.Description) ? "—" : item.Description)</span>
+                            </td>
+                            <td data-label="Trạng thái">
+                                @if (item.IsActive)
+                                {
+                                    <span class="au-pill au-pill--on"><span class="au-pill__dot"></span>Đang hoạt động</span>
+                                }
+                                else
+                                {
+                                    <span class="au-pill au-pill--off"><span class="au-pill__dot"></span>Ngừng hoạt động</span>
+                                }
+                            </td>
+                            <td class="au-cell-actions">
+                                <div class="au-row-actions">
+                                    <a asp-action="Details" asp-route-id="@item.LocationId" class="au-icon-btn"
+                                       title="Chi tiết vị trí" aria-label="Chi tiết vị trí @item.LocationName">
+                                        <i class="bi bi-info-circle" aria-hidden="true"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.LocationId" class="au-icon-btn"
+                                       title="Sửa vị trí" aria-label="Sửa vị trí @item.LocationName">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.LocationId" class="au-icon-btn au-icon-btn--danger"
+                                       title="Xóa vị trí" aria-label="Xóa vị trí @item.LocationName">
+                                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="au-panel-foot">
+            <span id="au-count" role="status">Hiển thị @total / @total</span>
+            <span>Danh mục vị trí lưu trữ dùng cho mục lục sách</span>
+        </div>
+    </section>
 </div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const page = document.querySelector('.au-page');
+            if (!page) return;
+
+            const input = document.getElementById('au-search');
+            const rows = Array.from(page.querySelectorAll('[data-au-row]'));
+            const filters = Array.from(page.querySelectorAll('[data-au-filter]'));
+            const count = document.getElementById('au-count');
+            const table = document.getElementById('au-table');
+            const emptyData = page.querySelector('[data-au-empty="data"]');
+            const emptyFilter = page.querySelector('[data-au-empty="filter"]');
+            const reset = page.querySelector('[data-au-reset]');
+            let status = 'all';
+
+            const fold = value => (value || '')
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+                .toLowerCase();
+
+            function apply() {
+                const query = fold(input ? input.value.trim() : '');
+                let shown = 0;
+
+                rows.forEach(row => {
+                    const matchText = !query
+                        || fold(row.dataset.code).includes(query)
+                        || fold(row.dataset.name).includes(query);
+                    const matchStatus = status === 'all' || row.dataset.active === status;
+                    const visible = matchText && matchStatus;
+                    row.hidden = !visible;
+                    if (visible) shown++;
+                });
+
+                filters.forEach(button =>
+                    button.setAttribute('aria-pressed', String(button.dataset.auFilter === status)));
+
+                if (count) count.textContent = `Hiển thị ${shown} / ${rows.length}`;
+                if (emptyData) emptyData.hidden = rows.length !== 0;
+                if (emptyFilter) emptyFilter.hidden = rows.length === 0 || shown !== 0;
+                if (table) table.hidden = shown === 0;
+            }
+
+            filters.forEach(button => button.addEventListener('click', () => {
+                status = button.dataset.auFilter;
+                apply();
+            }));
+
+            if (input) {
+                input.addEventListener('input', apply);
+                if (input.form) {
+                    input.form.addEventListener('submit', event => {
+                        event.preventDefault();
+                        apply();
+                    });
+                }
+            }
+
+            if (reset) {
+                reset.addEventListener('click', () => {
+                    if (input) input.value = '';
+                    status = 'all';
+                    apply();
+                    if (input) input.focus();
+                });
+            }
+
+            apply();
+        })();
+    </script>
+}

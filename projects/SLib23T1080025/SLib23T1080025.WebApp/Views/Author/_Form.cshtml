@@ -1,35 +1,69 @@
 @model SLib23T1080025.Models.Entities.Author
 
-<div asp-validation-summary="All" class="text-danger"></div>
+<div asp-validation-summary="All" class="au-validation" role="alert"></div>
+<div asp-validation-for="ModelOnly" class="au-validation"></div>
 
-<input asp-for="AuthorId" id="author" type="hidden" />
+<input asp-for="AuthorId" type="hidden" />
 
-<div class="mb-3">
-    <label asp-for="AuthorName" class="form-label">AuthorName</label>
-    <input asp-for="AuthorName" type="text" class="form-control" autofocus />
-    <span asp-validation-for="AuthorName" class="text-danger"></span>
-</div>
+<div class="au-form-grid">
+    <div>
+        <fieldset class="au-fieldset">
+            <legend>Thông tin tác giả</legend>
 
-<div class="mb-3">
-    <label asp-for="Biography" class="form-label">Biography</label>
-    <input asp-for="Biography" type="text" class="form-control" />
-    <span asp-validation-for="Biography" class="text-danger"></span>
-</div>
+            <div class="au-field">
+                <label asp-for="AuthorName">Tên tác giả <span class="au-req" aria-hidden="true">*</span></label>
+                <input asp-for="AuthorName" class="au-control" autocomplete="off"
+                       placeholder="Ví dụ: Nguyễn Du" autofocus />
+                <span asp-validation-for="AuthorName" class="au-error"></span>
+            </div>
 
-<div class="mb-3">
-    <label asp-for="BirthDate" class="form-label">BirthDate</label>
-    <input asp-for="BirthDate" type="date" class="form-control" />
-    <span asp-validation-for="BirthDate" class="text-danger"></span>
-</div>
+            <div class="au-field">
+                <label asp-for="Biography">Tiểu sử</label>
+                <textarea asp-for="Biography" rows="5" class="au-control"
+                          placeholder="Tóm tắt ngắn về tác giả" aria-describedby="biography-hint"></textarea>
+                <p class="au-hint" id="biography-hint">Tùy chọn. Hiển thị trong danh sách và trang chi tiết.</p>
+                <span asp-validation-for="Biography" class="au-error"></span>
+            </div>
+        </fieldset>
 
-<div class="mb-3">
-    <label asp-for="DeathDate" class="form-label">DeathDate</label>
-    <input asp-for="DeathDate" type="date" class="form-control" />
-    <span asp-validation-for="DeathDate" class="text-danger"></span>
-</div>
+        <fieldset class="au-fieldset">
+            <legend>Mốc thời gian</legend>
 
-<div class="mb-3">
-    <label asp-for="IsActive" class="form-label">IsActive</label>
-    <input asp-for="IsActive" type="checkbox" class="form-check-input" />
-    <span asp-validation-for="IsActive" class="text-danger"></span>
+            <div class="au-field-row">
+                <div class="au-field">
+                    <label asp-for="BirthDate">Ngày sinh</label>
+                    <input asp-for="BirthDate" type="date" class="au-control" />
+                    <p class="au-hint">Để trống nếu chưa rõ.</p>
+                    <span asp-validation-for="BirthDate" class="au-error"></span>
+                </div>
+
+                <div class="au-field">
+                    <label asp-for="DeathDate">Ngày mất</label>
+                    <input asp-for="DeathDate" type="date" class="au-control" aria-describedby="death-date-hint" />
+                    <p class="au-hint" id="death-date-hint">Phải từ ngày sinh trở đi.</p>
+                    <span asp-validation-for="DeathDate" class="au-error"></span>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+
+    <aside>
+        <fieldset class="au-fieldset">
+            <legend>Trạng thái</legend>
+
+            <div class="au-switch">
+                <div class="form-check form-switch">
+                    <input asp-for="IsActive" class="form-check-input" role="switch" aria-describedby="active-hint" />
+                    <label asp-for="IsActive" class="form-check-label">Đang hoạt động</label>
+                </div>
+                <p class="au-hint" id="active-hint">Tác giả ngừng hoạt động vẫn được giữ trong danh mục.</p>
+                <span asp-validation-for="IsActive" class="au-error"></span>
+            </div>
+        </fieldset>
+
+        <div class="au-note">
+            <strong>Ghi chú</strong>
+            <p>Mã tác giả do hệ thống cấp khi lưu. Tên tác giả là thông tin bắt buộc.</p>
+        </div>
+    </aside>
 </div>

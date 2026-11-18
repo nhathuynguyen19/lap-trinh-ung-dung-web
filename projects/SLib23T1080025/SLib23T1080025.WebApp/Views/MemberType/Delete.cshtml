@@ -4,24 +4,51 @@
     ViewData["Title"] = "Xác nhận xóa loại độc giả";
 }
 
-<div asp-validation-summary="All" class="text-danger"></div>
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+}
 
-<dl>
-    <dt>MemberTypeId</dt>
-    <dd>@Model.MemberTypeId</dd>
-    <dt>TypeName</dt>
-    <dd>@Model.TypeName</dd>
-    <dt>MaxActiveLoans</dt>
-    <dd>@Model.MaxActiveLoans</dd>
-    <dt>LoanPeriodDays</dt>
-    <dd>@Model.LoanPeriodDays</dd>
-    <dt>MaxRenewals</dt>
-    <dd>@Model.MaxRenewals</dd>
-    <dt>IsActive</dt>
-    <dd>@Model.IsActive</dd>
-</dl>
+<div class="au-page au-narrow">
+    <div class="au-alert au-alert--warn">
+        <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+        <div>
+            <h2>Xóa loại độc giả?</h2>
+            <p>Tác vụ này không thể hoàn tác. Loại độc giả đang được thành viên sử dụng sẽ không thể xóa.</p>
+        </div>
+    </div>
 
-<form asp-action="Delete" asp-route-id="@Model.MemberTypeId" method="post">
-    <button class="btn btn-danger">Xóa</button>
-    <a asp-action="Index">Hủy</a>
-</form>
+    <form asp-controller="MemberType" asp-action="Delete" asp-route-id="@Model.MemberTypeId" method="post">
+        <div asp-validation-summary="All" class="au-validation" role="alert"></div>
+
+        <dl class="au-record-list">
+            <dt>Mã loại độc giả</dt>
+            <dd>#@Model.MemberTypeId</dd>
+            <dt>Tên loại độc giả</dt>
+            <dd>@Model.TypeName</dd>
+            <dt>Số sách mượn tối đa</dt>
+            <dd>@Model.MaxActiveLoans</dd>
+            <dt>Thời hạn mượn (ngày)</dt>
+            <dd>@Model.LoanPeriodDays</dd>
+            <dt>Số lần gia hạn tối đa</dt>
+            <dd>@Model.MaxRenewals</dd>
+            <dt>Trạng thái</dt>
+            <dd>
+                @if (Model.IsActive)
+                {
+                    <span class="au-pill au-pill--on"><span class="au-pill__dot"></span>Đang hoạt động</span>
+                }
+                else
+                {
+                    <span class="au-pill au-pill--off"><span class="au-pill__dot"></span>Ngừng hoạt động</span>
+                }
+            </dd>
+        </dl>
+
+        <div class="au-form-actions">
+            <span class="au-form-note">Kiểm tra thông tin trước khi xác nhận.</span>
+            <span class="au-form-spacer"></span>
+            <a asp-action="Index" class="au-btn au-btn--ghost">Trở lại</a>
+            <button type="submit" class="au-btn au-btn--danger">Xác nhận xóa</button>
+        </div>
+    </form>
+</div>

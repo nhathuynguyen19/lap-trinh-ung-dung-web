@@ -82,6 +82,12 @@ public class AuthorController : Controller
             ModelState.AddModelError(nameof(Author.AuthorId), "ID tác giả không hợp lệ.");
         }
 
+        if (string.IsNullOrWhiteSpace(data.AuthorName))
+        {
+            ModelState.Remove(nameof(Author.AuthorName));
+            ModelState.AddModelError(nameof(data.AuthorName), "Tên tác giả không được để trống");
+        }
+
         if (data.BirthDate.HasValue && data.DeathDate.HasValue
             && data.DeathDate.Value < data.BirthDate.Value)
         {
@@ -113,7 +119,7 @@ public class AuthorController : Controller
         catch (Exception ex)
         {
             logger.LogError(ex, "Không thể lưu tác giả {AuthorId}", data.AuthorId);
-            ModelState.AddModelError("", "Không thể lưu thông tin tác giả. Vui lòng thử lại.");
+            ModelState.AddModelError("Error", "Không thể lưu thông tin tác giả. Vui lòng thử lại.");
             return View("Edit", data);
         }
     }
@@ -200,7 +206,7 @@ public class AuthorController : Controller
     /// <summary>
     /// Lấy danh sách tác giả từ service và hiển thị giao diện danh sách.
     /// </summary>
-    /// <param name="search">Từ khóa được chuẩn hóa và giữ lại trên giao diện; chưa dùng để lọc danh sách.</param>
+    /// <param name="search">Từ khóa được chuẩn hóa, lọc theo tên hoặc tiểu sử và giữ lại trên giao diện.</param>
     /// <returns>
     /// Tác vụ trả về view chứa danh sách tác giả; nếu có lỗi, trả danh sách rỗng kèm lỗi ModelState.
     /// </returns>
@@ -211,6 +217,13 @@ public class AuthorController : Controller
             ViewData["Search"] = search;
 
             var model = await _authorService.ListAsync();
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                model = model.Where(author =>
+                    author.AuthorName.Contains(search, StringComparison.CurrentCultureIgnoreCase)
+                    || (author.Biography?.Contains(search, StringComparison.CurrentCultureIgnoreCase) ?? false));
+            }
+
             return View(model);
         } catch (Exception ex)
         {

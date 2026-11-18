@@ -4,19 +4,38 @@
     ViewData["Title"] = "Chi tiết tác giả";
 }
 
-<dl>
-    <dt>AuthorId</dt>
-    <dd>@Model.AuthorId</dd>
-    <dt>AuthorName</dt>
-    <dd>@Model.AuthorName</dd>
-    <dt>Biography</dt>
-    <dd>@Model.Biography</dd>
-    <dt>BirthDate</dt>
-    <dd>@Model.BirthDate</dd>
-    <dt>DeathDate</dt>
-    <dd>@Model.DeathDate</dd>
-    <dt>IsActive</dt>
-    <dd>@Model.IsActive</dd>
-</dl>
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+}
 
-<a asp-action="Index">Quay lại</a>
+<div class="au-page au-narrow">
+    <dl class="au-record-list">
+        <dt>Mã tác giả</dt>
+        <dd>#@Model.AuthorId</dd>
+        <dt>Tên tác giả</dt>
+        <dd>@Model.AuthorName</dd>
+        <dt>Tiểu sử</dt>
+        <dd>@(string.IsNullOrWhiteSpace(Model.Biography) ? "—" : Model.Biography)</dd>
+        <dt>Ngày sinh</dt>
+        <dd>@(Model.BirthDate?.ToString("dd/MM/yyyy") ?? "—")</dd>
+        <dt>Ngày mất</dt>
+        <dd>@(Model.DeathDate?.ToString("dd/MM/yyyy") ?? "—")</dd>
+        <dt>Trạng thái</dt>
+        <dd>
+            @if (Model.IsActive)
+            {
+                <span class="au-pill au-pill--on"><span class="au-pill__dot"></span>Đang hoạt động</span>
+            }
+            else
+            {
+                <span class="au-pill au-pill--off"><span class="au-pill__dot"></span>Ngừng hoạt động</span>
+            }
+        </dd>
+    </dl>
+
+    <div class="au-form-actions">
+        <span class="au-form-spacer"></span>
+        <a asp-action="Index" class="au-btn au-btn--ghost">Quay lại</a>
+        <a asp-action="Edit" asp-route-id="@Model.AuthorId" class="au-btn au-btn--primary">Sửa tác giả</a>
+    </div>
+</div>

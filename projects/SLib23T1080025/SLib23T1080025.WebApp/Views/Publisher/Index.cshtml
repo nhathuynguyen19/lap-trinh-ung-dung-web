@@ -2,77 +2,213 @@
 
 @{
     ViewData["Title"] = "Danh sách nhà xuất bản";
+    var publishers = Model.ToList();
+    var total = publishers.Count;
+    var activeCount = publishers.Count(p => p.IsActive);
+    var inactiveCount = total - activeCount;
+    var search = ViewData["Search"] as string ?? string.Empty;
 }
 
-@{
-    await Html.RenderPartialAsync("_PartialCatalogToolbar");
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
 }
 
-@if (TempData["Success"] is string message)
-{
-    <div class="alert alert-success" role="status">@message</div>
-}
+<div class="au-page">
+    <form asp-controller="Publisher" asp-action="Index" method="get" role="search" class="au-toolbar">
+        <div class="au-search">
+            <label for="au-search" class="visually-hidden">Tìm kiếm nhà xuất bản</label>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input id="au-search" name="search" type="search" value="@search"
+                   placeholder="Tìm theo tên, địa chỉ, điện thoại, email hoặc website" autocomplete="off" />
+        </div>
+        <span class="au-toolbar-spacer"></span>
+        <a asp-controller="Publisher" asp-action="Create" class="au-btn au-btn--primary">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            Bổ sung nhà xuất bản
+        </a>
+    </form>
 
-<div class="table-responsive">
-    <table class="table table-striped table-hover align-middle">
-        <caption class="visually-hidden">Danh sách nhà xuất bản</caption>
-        <thead>
-            <tr>
-                <th scope="col">Mã nhà xuất bản</th>
-                <th scope="col">Tên nhà xuất bản</th>
-                <th scope="col">Địa chỉ</th>
-                <th scope="col">Điện thoại</th>
-                <th scope="col">Email</th>
-                <th scope="col">Website</th>
-                <th scope="col">Trạng thái</th>
-                <th scope="col">Ngày tạo</th>
-                <th scope="col">Thao tác</th>
-            </tr>
-        </thead>
-        <tbody>
-            @if (!Model.Any())
-            {
-                <tr>
-                    <td colspan="9" class="text-center text-muted py-4">
-                        @(string.IsNullOrWhiteSpace(ViewData["Search"] as string)
-                            ? "Chưa có dữ liệu."
-                            : "Không tìm thấy dữ liệu phù hợp.")
-                    </td>
-                </tr>
-            }
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@item.PublisherId</td>
-                    <td class="text-break">@item.PublisherName</td>
-                    <td class="text-break">
-                        @(string.IsNullOrWhiteSpace(item.Address) ? "—" : item.Address)
-                    </td>
-                    <td class="text-break">
-                        @(string.IsNullOrWhiteSpace(item.Phone) ? "—" : item.Phone)
-                    </td>
-                    <td class="text-break">
-                        @(string.IsNullOrWhiteSpace(item.Email) ? "—" : item.Email)
-                    </td>
-                    <td class="text-break">
-                        @(string.IsNullOrWhiteSpace(item.Website) ? "—" : item.Website)
-                    </td>
-                    <td class="text-nowrap">
-                        <span class="badge @(item.IsActive ? "text-bg-success" : "text-bg-secondary")">
-                            @(item.IsActive ? "Hoạt động" : "Ngừng hoạt động")
-                        </span>
-                    </td>
-                    <td class="text-nowrap">@item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
-                    <td class="text-nowrap">
-                        <a asp-action="Details" asp-route-id="@item.PublisherId"
-                           class="btn btn-sm btn-outline-secondary">Chi tiết</a>
-                        <a asp-action="Edit" asp-route-id="@item.PublisherId"
-                           class="btn btn-sm btn-outline-primary">Cập nhật</a>
-                        <a asp-action="Delete" asp-route-id="@item.PublisherId"
-                           class="btn btn-sm btn-outline-danger">Xóa</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    <div asp-validation-summary="All" class="au-validation" role="alert"></div>
+
+    <section class="au-panel" aria-label="Danh sách nhà xuất bản">
+        <div class="au-filters" role="group" aria-label="Lọc theo trạng thái">
+            <button type="button" class="au-stat" data-au-filter="all" aria-pressed="true">
+                <span class="au-stat-label">Tổng cộng</span>
+                <span class="au-stat-value">@total</span>
+            </button>
+            <button type="button" class="au-stat" data-au-filter="true" aria-pressed="false">
+                <span class="au-stat-label">Đang hoạt động</span>
+                <span class="au-stat-value">@activeCount</span>
+            </button>
+            <button type="button" class="au-stat" data-au-filter="false" aria-pressed="false">
+                <span class="au-stat-label">Ngừng hoạt động</span>
+                <span class="au-stat-value">@inactiveCount</span>
+            </button>
+        </div>
+
+        <div class="au-empty" data-au-empty="data" hidden="@(total != 0)">
+            <div class="au-empty-mark"><i class="bi bi-building-add" aria-hidden="true"></i></div>
+            <h2>Chưa có nhà xuất bản</h2>
+            <p>Danh mục nhà xuất bản đang trống. Bổ sung nhà xuất bản đầu tiên để bắt đầu.</p>
+            <a asp-action="Create" class="au-btn au-btn--primary">Bổ sung nhà xuất bản</a>
+        </div>
+
+        <div class="au-empty" data-au-empty="filter" hidden>
+            <div class="au-empty-mark"><i class="bi bi-funnel" aria-hidden="true"></i></div>
+            <h2>Không có kết quả</h2>
+            <p>Không có nhà xuất bản khớp từ khóa hoặc bộ lọc trạng thái.</p>
+            <button type="button" class="au-btn au-btn--ghost" data-au-reset>Xóa bộ lọc</button>
+        </div>
+
+        <div class="au-table-wrap">
+            <table class="au-table" id="au-table" hidden="@(total == 0)">
+                <caption class="visually-hidden">Danh sách nhà xuất bản</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Nhà xuất bản</th>
+                        <th scope="col">Địa chỉ</th>
+                        <th scope="col">Điện thoại</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Website</th>
+                        <th scope="col">Trạng thái</th>
+                        <th scope="col" class="au-num">Ngày tạo</th>
+                        <th scope="col" class="au-actions-col"><span class="visually-hidden">Thao tác</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in publishers)
+                    {
+                        var initial = string.IsNullOrWhiteSpace(item.PublisherName)
+                            ? "?"
+                            : char.ToUpperInvariant(item.PublisherName.Trim()[0]).ToString();
+                        var address = string.IsNullOrWhiteSpace(item.Address) ? "—" : item.Address;
+                        var addressClass = string.IsNullOrWhiteSpace(item.Address)
+                            ? "au-cell-bio au-cell-bio--empty"
+                            : "au-cell-bio";
+                        var contact = string.Join(" ", new[] { item.Address, item.Phone, item.Email, item.Website }
+                            .Where(value => !string.IsNullOrWhiteSpace(value)));
+                        <tr data-au-row data-name="@item.PublisherName" data-contact="@contact"
+                            data-active="@(item.IsActive ? "true" : "false")">
+                            <td data-label="Nhà xuất bản" class="au-cell-author">
+                                <span class="au-avatar au-avatar--@(Math.Abs(item.PublisherId) % 5)" aria-hidden="true">@initial</span>
+                                <span class="au-cell-author-text">
+                                    <span class="au-name">@item.PublisherName</span>
+                                    <span class="au-id">#@item.PublisherId</span>
+                                </span>
+                            </td>
+                            <td data-label="Địa chỉ" class="@addressClass"><span class="au-bio-text">@address</span></td>
+                            <td data-label="Điện thoại">@(string.IsNullOrWhiteSpace(item.Phone) ? "—" : item.Phone)</td>
+                            <td data-label="Email">@(string.IsNullOrWhiteSpace(item.Email) ? "—" : item.Email)</td>
+                            <td data-label="Website">@(string.IsNullOrWhiteSpace(item.Website) ? "—" : item.Website)</td>
+                            <td data-label="Trạng thái">
+                                @if (item.IsActive)
+                                {
+                                    <span class="au-pill au-pill--on"><span class="au-pill__dot"></span>Đang hoạt động</span>
+                                }
+                                else
+                                {
+                                    <span class="au-pill au-pill--off"><span class="au-pill__dot"></span>Ngừng hoạt động</span>
+                                }
+                            </td>
+                            <td data-label="Ngày tạo" class="au-num">@item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="au-cell-actions">
+                                <div class="au-row-actions">
+                                    <a asp-action="Details" asp-route-id="@item.PublisherId" class="au-icon-btn"
+                                       title="Chi tiết nhà xuất bản" aria-label="Chi tiết nhà xuất bản @item.PublisherName">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.PublisherId" class="au-icon-btn"
+                                       title="Sửa nhà xuất bản" aria-label="Sửa nhà xuất bản @item.PublisherName">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.PublisherId" class="au-icon-btn au-icon-btn--danger"
+                                       title="Xóa nhà xuất bản" aria-label="Xóa nhà xuất bản @item.PublisherName">
+                                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="au-panel-foot">
+            <span id="au-count" role="status">Hiển thị @total / @total</span>
+            <span>Danh mục nhà xuất bản dùng cho mục lục sách</span>
+        </div>
+    </section>
 </div>
+
+@section Scripts {
+    <script>
+        (() => {
+            const page = document.querySelector('.au-page');
+            if (!page) return;
+
+            const input = document.getElementById('au-search');
+            const rows = Array.from(page.querySelectorAll('[data-au-row]'));
+            const filters = Array.from(page.querySelectorAll('[data-au-filter]'));
+            const count = document.getElementById('au-count');
+            const table = document.getElementById('au-table');
+            const emptyData = page.querySelector('[data-au-empty="data"]');
+            const emptyFilter = page.querySelector('[data-au-empty="filter"]');
+            const reset = page.querySelector('[data-au-reset]');
+            let status = 'all';
+
+            const fold = value => (value || '')
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+                .toLowerCase();
+
+            function apply() {
+                const query = fold(input ? input.value.trim() : '');
+                let shown = 0;
+
+                rows.forEach(row => {
+                    const matchText = !query
+                        || fold(row.dataset.name).includes(query)
+                        || fold(row.dataset.contact).includes(query);
+                    const matchStatus = status === 'all' || row.dataset.active === status;
+                    const visible = matchText && matchStatus;
+                    row.hidden = !visible;
+                    if (visible) shown++;
+                });
+
+                filters.forEach(button =>
+                    button.setAttribute('aria-pressed', String(button.dataset.auFilter === status)));
+
+                if (count) count.textContent = `Hiển thị ${shown} / ${rows.length}`;
+                if (emptyData) emptyData.hidden = rows.length !== 0;
+                if (emptyFilter) emptyFilter.hidden = rows.length === 0 || shown !== 0;
+                if (table) table.hidden = shown === 0;
+            }
+
+            filters.forEach(button => button.addEventListener('click', () => {
+                status = button.dataset.auFilter;
+                apply();
+            }));
+
+            if (input) {
+                input.addEventListener('input', apply);
+                if (input.form) {
+                    input.form.addEventListener('submit', event => {
+                        event.preventDefault();
+                        apply();
+                    });
+                }
+            }
+
+            if (reset) {
+                reset.addEventListener('click', () => {
+                    if (input) input.value = '';
+                    status = 'all';
+                    apply();
+                    if (input) input.focus();
+                });
+            }
+
+            apply();
+        })();
+    </script>
+}

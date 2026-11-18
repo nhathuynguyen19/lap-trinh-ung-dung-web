@@ -4,10 +4,17 @@
     ViewData["Title"] ??= "Sửa tác giả";
 }
 
-<form asp-controller="Author" asp-action="SaveData" asp-route-id="" method="post">
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+}
+
+<form asp-controller="Author" asp-action="SaveData" asp-route-id="" method="post" class="au-page au-form">
     <partial name="_Form" model="Model" />
-    <div class="d-flex justify-content-end gap-2 mt-3">
-        <button type="submit" class="btn btn-primary">Lưu</button>
-        <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+
+    <div class="au-form-actions">
+        <span class="au-form-note">Trường có dấu <span class="au-req">*</span> là bắt buộc.</span>
+        <span class="au-form-spacer"></span>
+        <a asp-action="Index" class="au-btn au-btn--ghost">Hủy</a>
+        <button type="submit" class="au-btn au-btn--primary">Lưu tác giả</button>
     </div>
 </form>

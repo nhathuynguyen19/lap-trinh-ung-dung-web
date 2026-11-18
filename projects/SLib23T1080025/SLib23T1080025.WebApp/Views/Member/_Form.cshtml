@@ -1,0 +1,97 @@
+@model SLib23T1080025.Models.Entities.Member
+
+@{
+    var memberTypes = ViewData["MemberTypes"] as IEnumerable<SLib23T1080025.Models.Entities.MemberType>
+        ?? Enumerable.Empty<SLib23T1080025.Models.Entities.MemberType>();
+}
+
+<div asp-validation-summary="All" class="au-validation" role="alert"></div>
+<input asp-for="MemberId" type="hidden" />
+
+<div class="au-form-grid">
+    <div>
+        <fieldset class="au-fieldset">
+            <legend>Thông tin thẻ</legend>
+            <div class="member-fields-grid">
+                <div class="au-field">
+                    <label asp-for="MemberCode">Mã độc giả <span class="member-required" aria-hidden="true">*</span></label>
+                    <input asp-for="MemberCode" class="au-control" maxlength="30" autocomplete="off" placeholder="Ví dụ: DG00001" />
+                    <span asp-validation-for="MemberCode" class="au-error"></span>
+                </div>
+                <div class="au-field">
+                    <label asp-for="MemberTypeId">Loại độc giả <span class="member-required" aria-hidden="true">*</span></label>
+                    <select asp-for="MemberTypeId" class="au-control">
+                        <option value="">Chọn loại độc giả</option>
+                        @foreach (var type in memberTypes)
+                        {
+                            <option value="@type.MemberTypeId">@type.TypeName</option>
+                        }
+                    </select>
+                    <span asp-validation-for="MemberTypeId" class="au-error"></span>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset class="au-fieldset">
+            <legend>Thông tin cá nhân</legend>
+            <div class="au-field">
+                <label asp-for="FullName">Họ và tên <span class="member-required" aria-hidden="true">*</span></label>
+                <input asp-for="FullName" class="au-control" maxlength="200" autocomplete="name" placeholder="Họ và tên độc giả" />
+                <span asp-validation-for="FullName" class="au-error"></span>
+            </div>
+            <div class="member-fields-grid">
+                <div class="au-field">
+                    <label asp-for="DateOfBirth">Ngày sinh</label>
+                    <input asp-for="DateOfBirth" type="date" class="au-control" />
+                    <span asp-validation-for="DateOfBirth" class="au-error"></span>
+                </div>
+                <div class="au-field">
+                    <label asp-for="Gender">Giới tính</label>
+                    <select asp-for="Gender" class="au-control">
+                        <option value="">Không cung cấp</option>
+                        <option value="Male">Nam</option>
+                        <option value="Female">Nữ</option>
+                        <option value="Other">Khác</option>
+                    </select>
+                    <span asp-validation-for="Gender" class="au-error"></span>
+                </div>
+                <div class="au-field">
+                    <label asp-for="Email">Email</label>
+                    <input asp-for="Email" type="email" class="au-control" maxlength="254" autocomplete="email" />
+                    <span asp-validation-for="Email" class="au-error"></span>
+                </div>
+                <div class="au-field">
+                    <label asp-for="Phone">Điện thoại</label>
+                    <input asp-for="Phone" type="tel" class="au-control" maxlength="20" autocomplete="tel" />
+                    <span asp-validation-for="Phone" class="au-error"></span>
+                </div>
+            </div>
+            <div class="au-field">
+                <label asp-for="Address">Địa chỉ</label>
+                <input asp-for="Address" class="au-control" maxlength="300" autocomplete="street-address" />
+                <span asp-validation-for="Address" class="au-error"></span>
+            </div>
+            <div class="au-field">
+                <label asp-for="Organization">Cơ quan / trường học</label>
+                <input asp-for="Organization" class="au-control" maxlength="200" />
+                <span asp-validation-for="Organization" class="au-error"></span>
+            </div>
+            <div class="au-field">
+                <label asp-for="Notes">Ghi chú</label>
+                <textarea asp-for="Notes" rows="3" class="au-control" maxlength="500"></textarea>
+                <span asp-validation-for="Notes" class="au-error"></span>
+            </div>
+        </fieldset>
+    </div>
+
+    <aside>
+        <div class="au-note">
+            <strong>Thông tin thẻ</strong>
+            <p>Trạng thái, ngày đăng ký và ngày hết hạn do hệ thống quản lý. Không thể sửa các thông tin này trong hồ sơ.</p>
+        </div>
+        <div class="au-note">
+            <strong>Loại độc giả</strong>
+            <p>Loại độc giả áp dụng chính sách mượn tương ứng. Có thể thay đổi khi cập nhật hồ sơ.</p>
+        </div>
+    </aside>
+</div>

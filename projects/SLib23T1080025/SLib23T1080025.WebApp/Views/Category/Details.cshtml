@@ -4,17 +4,36 @@
     ViewData["Title"] = "Chi tiết thể loại";
 }
 
-<dl>
-    <dt>CategoryId</dt>
-    <dd>@Model.CategoryId</dd>
-    <dt>CategoryName</dt>
-    <dd>@Model.CategoryName</dd>
-    <dt>ParentCategoryId</dt>
-    <dd>@Model.ParentCategoryId</dd>
-    <dt>Description</dt>
-    <dd>@Model.Description</dd>
-    <dt>IsActive</dt>
-    <dd>@Model.IsActive</dd>
-</dl>
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+}
 
-<a asp-action="Index">Quay lại</a>
+<div class="au-page au-narrow">
+    <dl class="au-record-list">
+        <dt>Mã thể loại</dt>
+        <dd>#@Model.CategoryId</dd>
+        <dt>Tên thể loại</dt>
+        <dd>@Model.CategoryName</dd>
+        <dt>Thể loại cha</dt>
+        <dd>@(Model.ParentCategoryId.HasValue ? $"mã {Model.ParentCategoryId.Value}" : "—")</dd>
+        <dt>Mô tả</dt>
+        <dd>@(string.IsNullOrWhiteSpace(Model.Description) ? "—" : Model.Description)</dd>
+        <dt>Trạng thái</dt>
+        <dd>
+            @if (Model.IsActive)
+            {
+                <span class="au-pill au-pill--on"><span class="au-pill__dot"></span>Đang hoạt động</span>
+            }
+            else
+            {
+                <span class="au-pill au-pill--off"><span class="au-pill__dot"></span>Ngừng hoạt động</span>
+            }
+        </dd>
+    </dl>
+
+    <div class="au-form-actions">
+        <span class="au-form-spacer"></span>
+        <a asp-action="Index" class="au-btn au-btn--ghost">Quay lại</a>
+        <a asp-action="Edit" asp-route-id="@Model.CategoryId" class="au-btn au-btn--primary">Sửa thể loại</a>
+    </div>
+</div>

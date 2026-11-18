@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Đăng ký kết nối CSDL, repository và dịch vụ nghiệp vụ tác giả.
+// Đăng ký kết nối CSDL, repository và các dịch vụ nghiệp vụ.
 builder.Services.AddScoped<DbHelper>();
 
 builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
@@ -24,6 +24,9 @@ builder.Services.AddScoped<LocationService>();
 
 builder.Services.AddScoped<IMemberTypeRepository, MemberTypeRepository>();
 builder.Services.AddScoped<MemberTypeService>();
+
+builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+builder.Services.AddScoped<MemberService>();
 
 builder.Services.AddScoped<IPublisherRepository, PublisherRepository>();
 builder.Services.AddScoped<PublisherService>();

@@ -23,36 +23,63 @@
     while (changed);
 }
 
-<div asp-validation-summary="All" class="text-danger"></div>
+<div asp-validation-summary="All" class="au-validation" role="alert"></div>
+<div asp-validation-for="ModelOnly" class="au-validation"></div>
 
 <input asp-for="CategoryId" type="hidden" />
 
-<div class="mb-3">
-    <label asp-for="CategoryName" class="form-label">CategoryName</label>
-    <input asp-for="CategoryName" type="text" class="form-control" />
-    <span asp-validation-for="CategoryName" class="text-danger"></span>
-</div>
+<div class="au-form-grid">
+    <div>
+        <fieldset class="au-fieldset">
+            <legend>Thông tin thể loại</legend>
 
-<div class="mb-3">
-    <label asp-for="ParentCategoryId" class="form-label">ParentCategoryId</label>
-    <select asp-for="ParentCategoryId" class="form-select">
-        <option value="">Không có</option>
-        @foreach (var category in categories.Where(x => !excluded.Contains(x.CategoryId)))
-        {
-            <option value="@category.CategoryId">@category.CategoryName</option>
-        }
-    </select>
-    <span asp-validation-for="ParentCategoryId" class="text-danger"></span>
-</div>
+            <div class="au-field">
+                <label asp-for="CategoryName">Tên thể loại <span class="au-req" aria-hidden="true">*</span></label>
+                <input asp-for="CategoryName" class="au-control" autocomplete="off"
+                       placeholder="Ví dụ: Văn học" autofocus />
+                <span asp-validation-for="CategoryName" class="au-error"></span>
+            </div>
 
-<div class="mb-3">
-    <label asp-for="Description" class="form-label">Description</label>
-    <input asp-for="Description" type="text" class="form-control" />
-    <span asp-validation-for="Description" class="text-danger"></span>
-</div>
+            <div class="au-field">
+                <label asp-for="ParentCategoryId">Thể loại cha</label>
+                <select asp-for="ParentCategoryId" class="au-control" aria-describedby="parent-hint">
+                    <option value="">Không có</option>
+                    @foreach (var category in categories.Where(x => !excluded.Contains(x.CategoryId)))
+                    {
+                        <option value="@category.CategoryId">@category.CategoryName</option>
+                    }
+                </select>
+                <p class="au-hint" id="parent-hint">Tùy chọn. Hệ thống tự loại bỏ thể loại tạo vòng lặp.</p>
+                <span asp-validation-for="ParentCategoryId" class="au-error"></span>
+            </div>
 
-<div class="mb-3">
-    <label asp-for="IsActive" class="form-label">IsActive</label>
-    <input asp-for="IsActive" type="checkbox" class="form-check-input" />
-    <span asp-validation-for="IsActive" class="text-danger"></span>
+            <div class="au-field">
+                <label asp-for="Description">Mô tả</label>
+                <textarea asp-for="Description" rows="4" class="au-control"
+                          placeholder="Mô tả ngắn về thể loại" aria-describedby="description-hint"></textarea>
+                <p class="au-hint" id="description-hint">Tùy chọn. Tối đa 500 ký tự.</p>
+                <span asp-validation-for="Description" class="au-error"></span>
+            </div>
+        </fieldset>
+    </div>
+
+    <aside>
+        <fieldset class="au-fieldset">
+            <legend>Trạng thái</legend>
+
+            <div class="au-switch">
+                <div class="form-check form-switch">
+                    <input asp-for="IsActive" class="form-check-input" role="switch" aria-describedby="active-hint" />
+                    <label asp-for="IsActive" class="form-check-label">Đang hoạt động</label>
+                </div>
+                <p class="au-hint" id="active-hint">Thể loại ngừng hoạt động vẫn được giữ trong danh mục.</p>
+                <span asp-validation-for="IsActive" class="au-error"></span>
+            </div>
+        </fieldset>
+
+        <div class="au-note">
+            <strong>Ghi chú</strong>
+            <p>Mã thể loại do hệ thống cấp khi lưu. Tên thể loại là thông tin bắt buộc.</p>
+        </div>
+    </aside>
 </div>

@@ -4,28 +4,55 @@
     ViewData["Title"] = "Xác nhận xóa vị trí sách";
 }
 
-<div asp-validation-summary="All" class="text-danger"></div>
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+}
 
-<dl>
-    <dt>LocationId</dt>
-    <dd>@Model.LocationId</dd>
-    <dt>LocationCode</dt>
-    <dd>@Model.LocationCode</dd>
-    <dt>LocationName</dt>
-    <dd>@Model.LocationName</dd>
-    <dt>Floor</dt>
-    <dd>@Model.Floor</dd>
-    <dt>Room</dt>
-    <dd>@Model.Room</dd>
-    <dt>Shelf</dt>
-    <dd>@Model.Shelf</dd>
-    <dt>Description</dt>
-    <dd>@Model.Description</dd>
-    <dt>IsActive</dt>
-    <dd>@Model.IsActive</dd>
-</dl>
+<div class="au-page au-narrow">
+    <div class="au-alert au-alert--warn">
+        <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+        <div>
+            <h2>Xóa vị trí sách?</h2>
+            <p>Tác vụ này không thể hoàn tác. Vị trí đang được sách sử dụng sẽ không thể xóa.</p>
+        </div>
+    </div>
 
-<form asp-action="Delete" asp-route-id="@Model.LocationId" method="post">
-    <button class="btn btn-danger">Xóa</button>
-    <a asp-action="Index">Hủy</a>
-</form>
+    <form asp-controller="Location" asp-action="Delete" asp-route-id="@Model.LocationId" method="post">
+        <div asp-validation-summary="All" class="au-validation" role="alert"></div>
+
+        <dl class="au-record-list">
+            <dt>Mã hệ thống</dt>
+            <dd>#@Model.LocationId</dd>
+            <dt>Mã vị trí</dt>
+            <dd>@Model.LocationCode</dd>
+            <dt>Tên vị trí</dt>
+            <dd>@Model.LocationName</dd>
+            <dt>Tầng</dt>
+            <dd>@(string.IsNullOrWhiteSpace(Model.Floor) ? "—" : Model.Floor)</dd>
+            <dt>Phòng</dt>
+            <dd>@(string.IsNullOrWhiteSpace(Model.Room) ? "—" : Model.Room)</dd>
+            <dt>Kệ / Giá sách</dt>
+            <dd>@(string.IsNullOrWhiteSpace(Model.Shelf) ? "—" : Model.Shelf)</dd>
+            <dt>Mô tả</dt>
+            <dd>@(string.IsNullOrWhiteSpace(Model.Description) ? "—" : Model.Description)</dd>
+            <dt>Trạng thái</dt>
+            <dd>
+                @if (Model.IsActive)
+                {
+                    <span class="au-pill au-pill--on"><span class="au-pill__dot"></span>Đang hoạt động</span>
+                }
+                else
+                {
+                    <span class="au-pill au-pill--off"><span class="au-pill__dot"></span>Ngừng hoạt động</span>
+                }
+            </dd>
+        </dl>
+
+        <div class="au-form-actions">
+            <span class="au-form-note">Kiểm tra thông tin trước khi xác nhận.</span>
+            <span class="au-form-spacer"></span>
+            <a asp-action="Index" class="au-btn au-btn--ghost">Trở lại</a>
+            <button type="submit" class="au-btn au-btn--danger">Xác nhận xóa</button>
+        </div>
+    </form>
+</div>
