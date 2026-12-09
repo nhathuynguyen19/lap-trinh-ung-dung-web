@@ -1,0 +1,133 @@
+@model SLib23T1080025.Models.Entities.Book
+
+@{
+    ViewData["Title"] = "Thêm đầu sách";
+}
+
+<section class="au-page">
+    <div class="au-alert au-alert--info">
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+        <div>
+            <strong>Thêm đầu sách mới.</strong>
+            <p class="mb-0">Nhập tiêu đề (bắt buộc), chọn nhà xuất bản/ngôn ngữ, rồi nhấn lưu.</p>
+        </div>
+    </div>
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <fieldset class="au-fieldset">
+            <legend>Thông tin chính</legend>
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="au-field">
+                        <label for="create-book-title">Tiêu đề <span class="au-req" aria-hidden="true">*</span></label>
+                        <input id="create-book-title" name="Title" type="text" class="au-control" maxlength="300" required value="@Model.Title" placeholder="Nhập tiêu đề sách" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                        <p class="au-hint">Bắt buộc. Tối đa 300 ký tự.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="au-field">
+                        <label for="create-book-publisher">Nhà xuất bản</label>
+                        <select id="create-book-publisher" name="PublisherId" class="au-control">
+                            <option value="" selected="@(Model.PublisherId == null ? "selected" : null)">Chưa xác định</option>
+                            @foreach (var p in ViewBag.Publishers)
+                            {
+                                <option value="@p.PublisherId" selected="@(Model.PublisherId == p.PublisherId ? "selected" : null)">@p.PublisherName</option>
+                            }
+                        </select>
+                        <span asp-validation-for="PublisherId" class="text-danger"></span>
+                        <p class="au-hint">Tùy chọn.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="au-field">
+                        <label for="create-book-language">Ngôn ngữ</label>
+                        <select id="create-book-language" name="LanguageId" class="au-control">
+                            <option value="" selected="@(Model.LanguageId == null ? "selected" : null)">Chưa xác định</option>
+                            @foreach (var l in ViewBag.Languages)
+                            {
+                                <option value="@l.LanguageId" selected="@(Model.LanguageId == l.LanguageId ? "selected" : null)">@l.LanguageName</option>
+                            }
+                        </select>
+                        <span asp-validation-for="LanguageId" class="text-danger"></span>
+                        <p class="au-hint">Tùy chọn.</p>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <details>
+            <summary>Thông tin bổ sung</summary>
+            <div class="au-panel-body mt-2">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="au-field">
+                            <label for="create-book-subtitle">Phụ đề</label>
+                            <input id="create-book-subtitle" name="Subtitle" type="text" class="au-control" maxlength="300" value="@Model.Subtitle" />
+                            <span asp-validation-for="Subtitle" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="au-field">
+                            <label for="create-book-isbn">ISBN</label>
+                            <input id="create-book-isbn" name="ISBN" type="text" class="au-control" maxlength="20" value="@Model.ISBN" />
+                            <span asp-validation-for="ISBN" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="au-field">
+                            <label for="create-book-edition">Phiên bản</label>
+                            <input id="create-book-edition" name="Edition" type="text" class="au-control" maxlength="50" value="@Model.Edition" />
+                            <span asp-validation-for="Edition" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="au-field">
+                            <label for="create-book-year">Năm xuất bản</label>
+                            <input id="create-book-year" name="PublicationYear" type="number" class="au-control" min="1000" max="9999" value="@Model.PublicationYear" />
+                            <span asp-validation-for="PublicationYear" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="au-field">
+                            <label for="create-book-pages">Số trang</label>
+                            <input id="create-book-pages" name="PageCount" type="number" class="au-control" min="1" value="@Model.PageCount" />
+                            <span asp-validation-for="PageCount" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="au-field">
+                            <label for="create-book-cover">Đường dẫn ảnh bìa</label>
+                            <input id="create-book-cover" name="CoverImagePath" type="text" class="au-control" maxlength="500" value="@Model.CoverImagePath" />
+                            <span asp-validation-for="CoverImagePath" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="au-field">
+                            <label for="create-book-description">Mô tả</label>
+                            <textarea id="create-book-description" name="Description" rows="3" class="au-control">@Model.Description</textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <div class="au-form-actions">
+            <span class="au-form-note">Trường có dấu <span class="au-req">*</span> là bắt buộc.</span>
+            <span class="au-form-spacer"></span>
+            <a href="/Book" class="au-btn au-btn--ghost">Hủy</a>
+            <button type="submit" name="saveAction" value="new" class="au-btn au-btn--primary">Lưu và nhập sách mới</button>
+            <button type="submit" name="saveAction" value="continue" class="au-btn au-btn--primary">Lưu và tiếp tục cập nhật</button>
+        </div>
+    </form>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+}

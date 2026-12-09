@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SLib23T1080025.BusinessLayer;
 using SLib23T1080025.Models.Entities;
 
 namespace SLib23T1080025.WebApp.Controllers;
 
+[Authorize(Roles = WebUserRoles.Admin + "," + WebUserRoles.Employee)]
 public class MemberController(
     MemberService memberService,
     MemberTypeService memberTypeService,

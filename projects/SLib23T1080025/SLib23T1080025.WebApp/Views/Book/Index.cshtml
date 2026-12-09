@@ -1,3 +1,172 @@
+@model SLib23T1080025.Models.DTOs.BookSearchResult
+
 @{
-    ViewData["Title"] = "Quản lý sách";
+    ViewData["Title"] = "Quản lý đầu sách";
+    var hasItems = Model.Items is { Count: > 0 };
+    var stt = (Model.Page - 1) * Model.PageSize;
+}
+
+<section class="au-page">
+    <form id="book-search-form" method="get" asp-action="Index">
+        <section role="search" class="au-toolbar d-flex flex-wrap align-items-center gap-3 mb-3">
+            <div class="d-flex flex-column flex-sm-row gap-2 align-items-sm-center w-auto">
+                <label for="filter-publisher" class="form-label">Nhà xuất bản</label>
+                <select id="filter-publisher" name="publisher" class="form-select form-select-sm">
+                    <option value="">Tất cả</option>
+                    @foreach (var p in ViewBag.Publishers)
+                    {
+                        <option value="@p.PublisherId" selected="@(ViewBag.SelectedPublisher == p.PublisherId ? "selected" : null)">@p.PublisherName</option>
+                    }
+                </select>
+            </div>
+            <div class="d-flex flex-column flex-sm-row gap-2 align-items-sm-center w-auto">
+                <label for="filter-language" class="form-label">Ngôn ngữ</label>
+                <select id="filter-language" name="language" class="form-select form-select-sm">
+                    <option value="">Tất cả</option>
+                    @foreach (var l in ViewBag.Languages)
+                    {
+                        <option value="@l.LanguageId" selected="@(ViewBag.SelectedLanguage == l.LanguageId ? "selected" : null)">@l.LanguageName</option>
+                    }
+                </select>
+            </div>
+            <div class="d-flex flex-column flex-sm-row gap-2 align-items-sm-center w-auto">
+                <label for="filter-category" class="form-label">Phân loại</label>
+                <select id="filter-category" name="category" class="form-select form-select-sm">
+                    <option value="">Tất cả</option>
+                    @foreach (var c in ViewBag.Categories)
+                    {
+                        <option value="@c.CategoryId" selected="@(ViewBag.SelectedCategory == c.CategoryId ? "selected" : null)">@c.CategoryName</option>
+                    }
+                </select>
+            </div>
+            <div class="d-flex flex-column flex-sm-row gap-2 align-items-sm-center w-auto flex-fill">
+                <label for="search-keyword" class="form-label">Từ khóa (tiêu đề, tác giả)</label>
+                <input id="search-keyword" name="search" type="search" class="form-control form-control-sm"
+                       value="@ViewBag.SearchKeyword" placeholder="Tìm theo tiêu đề hoặc tác giả" autocomplete="off" />
+            </div>
+            <span class="au-toolbar-spacer"></span>
+            <a href="/Book/Create" class="au-btn au-btn--primary">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> Thêm đầu sách
+            </a>
+            <button type="submit" class="au-btn au-btn--primary">
+                <i class="bi bi-search" aria-hidden="true"></i> Tìm kiếm
+            </button>
+            <a class="au-btn au-btn--ghost" href="/Book/Index">Đặt lại</a>
+        </section>
+    </form>
+
+    <section class="au-panel" aria-label="Danh sách đầu sách">
+        <div class="au-empty" hidden="@hasItems">
+            <div class="au-empty-mark"><i class="bi bi-journal-plus" aria-hidden="true"></i></div>
+            <h2>Chưa có đầu sách</h2>
+            <p>Không có đầu sách nào khớp với bộ lọc hiện tại.</p>
+            <a href="/Book/Create" class="au-btn au-btn--primary">Thêm đầu sách đầu tiên</a>
+        </div>
+
+        <div class="au-table-wrap">
+            <table class="au-table caption-top" hidden="@(!hasItems)">
+                <caption class="visually-hidden">Danh sách đầu sách</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" class="au-num text-end">#</th>
+                        <th scope="col">Đầu sách</th>
+                        <th scope="col">Tác giả</th>
+                        <th scope="col">Phân loại</th>
+                        <th scope="col" class="text-end">Nhà xuất bản</th>
+                        <th scope="col" class="au-actions-col text-end"><span class="visually-hidden">Thao tác</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+@foreach (var item in Model.Items)
+{
+    stt++;
+    <tr>
+        <td data-label="#" class="au-num text-end fw-semibold">@stt</td>
+        <td data-label="Đầu sách">
+            <div class="fw-semibold">@item.Title</div>
+            @if (!string.IsNullOrWhiteSpace(item.Subtitle))
+            {
+                <div class="text-truncate text-muted small">@item.Subtitle</div>
+            }
+            <span class="au-pill @(item.IsActive ? "au-pill--on" : "au-pill--off")">
+                <span class="au-pill__dot"></span>@(item.IsActive ? "Hoạt động" : "Không hoạt động")
+            </span>
+            <details class="au-book-details">
+                <summary>Chi tiết thêm</summary>
+                <dl class="au-record-list">
+                    <dt>Mã</dt><dd>#@item.BookId</dd>
+                    <dt>ISBN</dt><dd>@(item.ISBN ?? "—")</dd>
+                    <dt>Năm xuất bản</dt><dd>@(item.PublicationYear?.ToString() ?? "—")</dd>
+                    <dt>Số trang</dt><dd>@(item.PageCount?.ToString() ?? "—")</dd>
+                    <dt>Ngôn ngữ</dt><dd>@(item.LanguageName ?? "—")</dd>
+                    <dt>Số bản sao</dt><dd>@item.CopyCount</dd>
+                </dl>
+            </details>
+        </td>
+        <td data-label="Tác giả">@(item.Authors ?? "—")</td>
+        <td data-label="Phân loại">@(item.Categories ?? "—")</td>
+        <td data-label="Nhà xuất bản" class="text-end small text-muted">@(item.PublisherName ?? "—")</td>
+        <td class="au-actions-col text-end">
+            <div class="au-row-actions d-flex gap-1 justify-content-end">
+                <a href="/Book/Edit/@item.BookId" class="au-icon-btn" title="Sửa" aria-label="Sửa @item.Title">
+                    <i class="bi bi-pencil" aria-hidden="true"></i>
+                </a>
+                <a href="/Book/Delete/@item.BookId" class="au-icon-btn au-icon-btn--danger" title="Xóa mềm" aria-label="Xóa mềm @item.Title">
+                    <i class="bi bi-trash3" aria-hidden="true"></i>
+                </a>
+                <a href="/BookCopy?bookId=@item.BookId" class="au-btn au-btn--ghost" title="Xem bản sao của @item.Title" aria-label="Xem bản sao của @item.Title">
+                    <i class="bi bi-copy" aria-hidden="true"></i> Bản sao
+                </a>
+            </div>
+        </td>
+    </tr>
+}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="au-panel-foot d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2">
+            @if (hasItems)
+            {
+                <div>
+                    <span role="status">Hiển thị @(((Model.Page - 1) * Model.PageSize + 1)) – @(Math.Min(Model.Page * Model.PageSize, Model.TotalCount)) của @Model.TotalCount đầu sách</span>
+                </div>
+                <nav aria-label="Phân trang" class="d-flex">
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item @(Model.Page <= 1 ? "disabled" : null)">
+                            <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)" asp-route-publisher="@ViewBag.SelectedPublisher" asp-route-language="@ViewBag.SelectedLanguage" asp-route-category="@ViewBag.SelectedCategory" asp-route-search="@ViewBag.SearchKeyword" asp-route-pageSize="@Model.PageSize" aria-label="Trang trước" tabindex="@(Model.Page <= 1 ? "-1" : null)" aria-disabled="@(Model.Page <= 1 ? "true" : null)">Trang trước</a>
+                        </li>
+                        @for (int i = 1; i <= Model.TotalPages; i++)
+                        {
+                            <li class="page-item @(i == Model.Page ? "active" : null)">
+                                <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-publisher="@ViewBag.SelectedPublisher" asp-route-language="@ViewBag.SelectedLanguage" asp-route-category="@ViewBag.SelectedCategory" asp-route-search="@ViewBag.SearchKeyword" asp-route-pageSize="@Model.PageSize" aria-current="@(i == Model.Page ? "page" : null)">@i</a>
+                            </li>
+                        }
+                        <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : null)">
+                            <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)" asp-route-publisher="@ViewBag.SelectedPublisher" asp-route-language="@ViewBag.SelectedLanguage" asp-route-category="@ViewBag.SelectedCategory" asp-route-search="@ViewBag.SearchKeyword" asp-route-pageSize="@Model.PageSize" aria-label="Trang sau" tabindex="@(Model.Page >= Model.TotalPages ? "-1" : null)" aria-disabled="@(Model.Page >= Model.TotalPages ? "true" : null)">Trang sau</a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="d-flex align-items-center gap-2">
+                    <label for="page-size" class="visually-hidden">Số mẫu trên mỗi trang</label>
+                    <select id="page-size" name="pageSize" class="form-select form-select-sm"
+                            form="book-search-form" aria-label="Số mẫu trên mỗi trang" onchange="this.form.submit()">
+                        <option value="10" selected="@(Model.PageSize == 10 ? "selected" : null)">10</option>
+                        <option value="25" selected="@(Model.PageSize == 25 ? "selected" : null)">25</option>
+                        <option value="50" selected="@(Model.PageSize == 50 ? "selected" : null)">50</option>
+                        <option value="100" selected="@(Model.PageSize == 100 ? "selected" : null)">100</option>
+                    </select>
+                </div>
+            }
+        </div>
+    </section>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+    <style>
+        .au-book-details { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--au-line); }
+        .au-book-details summary { font-size: 12px; font-weight: 600; color: var(--au-ink); cursor: pointer; list-style: none; }
+        .au-book-details summary::-webkit-details-marker { display: none; }
+    </style>
 }

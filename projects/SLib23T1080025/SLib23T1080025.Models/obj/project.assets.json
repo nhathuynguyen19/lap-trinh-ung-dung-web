@@ -26,7 +26,6 @@
         "net8.0"
       ],
       "sources": {
-        "/usr/lib/dotnet/library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -60,7 +59,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.131/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/home/huy/.dotnet/sdk/8.0.131/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

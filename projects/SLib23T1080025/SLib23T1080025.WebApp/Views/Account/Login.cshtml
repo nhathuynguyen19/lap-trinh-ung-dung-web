@@ -1,0 +1,297 @@
+@{
+    Layout = null;
+}
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <title>Đăng nhập - SLib23T1080025</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/adminlte/css/adminlte.min.css" />
+    <style>
+        :root {
+            color-scheme: light;
+            --login-ink: #14243a;
+            --login-muted: #64748b;
+            --login-primary: #2563eb;
+            --login-border: #dce5f0;
+        }
+
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--login-ink);
+            background: #f4f7fb;
+            font-family: "Source Sans 3", "Segoe UI", sans-serif;
+        }
+
+        .login-shell {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(420px, 0.9fr);
+            min-height: 100vh;
+        }
+
+        .login-brand {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: clamp(2rem, 6vw, 5rem);
+            color: #fff;
+            background:
+                radial-gradient(ellipse at 15% 85%, rgb(51 113 223 / 30%), transparent 48%),
+                linear-gradient(145deg, #10243d 0%, #183d67 100%);
+        }
+
+        .brand-mark {
+            display: inline-grid;
+            width: 3rem;
+            height: 3rem;
+            place-items: center;
+            border: 1px solid rgb(255 255 255 / 30%);
+            border-radius: 0.9rem;
+            color: #fff;
+            font-size: 1.35rem;
+        }
+
+        .brand-name {
+            margin-left: 0.8rem;
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            text-decoration: none;
+        }
+
+        .brand-copy {
+            max-width: 34rem;
+            margin: auto 0;
+            padding: 4rem 0;
+        }
+
+        .brand-kicker {
+            color: #a9c8ff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .brand-copy h1 {
+            max-width: 12ch;
+            margin: 1rem 0;
+            color: #fff;
+            font-size: clamp(2.5rem, 5vw, 4.4rem);
+            font-weight: 700;
+            letter-spacing: -0.045em;
+            line-height: 1.02;
+        }
+
+        .brand-copy p {
+            max-width: 34rem;
+            margin: 0;
+            color: #d5e2f4;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .brand-footer {
+            color: #b5c5d9;
+            font-size: 0.875rem;
+        }
+
+        .login-main {
+            display: grid;
+            place-items: center;
+            padding: clamp(1.5rem, 5vw, 4rem);
+        }
+
+        .login-card {
+            width: min(100%, 27rem);
+            padding: clamp(1.5rem, 4vw, 2.75rem);
+            border: 1px solid var(--login-border);
+            border-radius: 1.25rem;
+            background: #fff;
+            box-shadow: 0 1.5rem 4rem rgb(27 52 83 / 9%);
+        }
+
+        .login-eyebrow {
+            color: var(--login-primary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .login-card h2 {
+            margin: 0.55rem 0 0.4rem;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.035em;
+        }
+
+        .login-intro {
+            margin-bottom: 1.8rem;
+            color: var(--login-muted);
+            line-height: 1.6;
+        }
+
+        .form-label {
+            margin-bottom: 0.45rem;
+            color: var(--login-ink);
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            min-height: 3rem;
+            border-color: var(--login-border);
+            border-radius: 0.65rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--login-primary);
+            box-shadow: 0 0 0 0.2rem rgb(37 99 235 / 16%);
+        }
+
+        .login-submit {
+            min-height: 3rem;
+            margin-top: 0.5rem;
+            border-radius: 0.65rem;
+            font-weight: 700;
+        }
+
+        .login-submit:disabled {
+            cursor: not-allowed;
+        }
+
+        .login-note {
+            margin: 1rem 0 0;
+            color: var(--login-muted);
+            font-size: 0.875rem;
+            line-height: 1.55;
+        }
+
+        .home-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: var(--login-primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .home-link:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+
+        .home-link:focus-visible,
+        .brand-name:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 4px;
+        }
+
+        @@media (max-width: 767.98px) {
+            .login-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .login-brand {
+                min-height: 13rem;
+                padding: 1.5rem;
+            }
+
+            .brand-copy {
+                padding: 2rem 0 0;
+            }
+
+            .brand-copy h1 {
+                font-size: 2.25rem;
+            }
+
+            .brand-copy p,
+            .brand-footer {
+                display: none;
+            }
+
+            .login-main {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="login-shell">
+        <section class="login-brand" aria-labelledby="brand-heading">
+            <div>
+                <a class="d-inline-flex align-items-center text-decoration-none" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark" aria-hidden="true"><i class="bi bi-book-half"></i></span>
+                    <span class="brand-name">SLib · Quản lý thư viện</span>
+                </a>
+            </div>
+            <div class="brand-copy">
+                <span class="brand-kicker">Không gian tri thức</span>
+                <h1 id="brand-heading">Chào mừng bạn trở lại.</h1>
+                <p>Đăng nhập để tiếp tục sử dụng hệ thống quản lý thư viện.</p>
+            </div>
+            <div class="brand-footer">SLib23T1080025 · Hệ thống quản lý thư viện</div>
+        </section>
+
+        <section class="login-main" aria-labelledby="login-heading">
+            <div class="login-card">
+                <span class="login-eyebrow">Tài khoản của bạn</span>
+                <h2 id="login-heading">Đăng nhập</h2>
+                <p class="login-intro">Nhập thông tin tài khoản để tiếp tục.</p>
+
+                <form method="post" asp-controller="Account" asp-action="Login">
+                    @Html.AntiForgeryToken()
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @Html.ValidationSummary(excludePropertyErrors: true)
+                        </div>
+                    }
+
+                    <div class="mb-3">
+                        <label class="form-label" for="userName">Tên đăng nhập</label>
+                        <input class="form-control"
+                               id="userName"
+                               name="userName"
+                               type="text"
+                               value="@(ViewData["UserName"] as string)"
+                               autocomplete="username"
+                               placeholder="Nhập tên đăng nhập"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="password">Mật khẩu</label>
+                        <input class="form-control"
+                               id="password"
+                               name="password"
+                               type="password"
+                               autocomplete="current-password"
+                               placeholder="Nhập mật khẩu"
+                               required />
+                    </div>
+
+                    <button class="btn btn-primary w-100 login-submit" type="submit">
+                        Đăng nhập
+                    </button>
+                    <p class="login-note" role="status">
+                        Bản demo chỉ kiểm tra username; mật khẩu chưa được xác minh.
+                    </p>
+                </form>
+
+                <a class="home-link" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Về trang chủ
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

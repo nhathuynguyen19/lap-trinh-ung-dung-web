@@ -9,6 +9,14 @@
       "PackagePath": "staticwebassets/Layout.html"
     },
     {
+      "Id": "/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/wwwroot/css/author.css",
+      "PackagePath": "staticwebassets/css/author.css"
+    },
+    {
+      "Id": "/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/wwwroot/css/member.css",
+      "PackagePath": "staticwebassets/css/member.css"
+    },
+    {
       "Id": "/home/huy/mygit/lap-trinh-ung-dung-web/projects/SLib23T1080025/SLib23T1080025.WebApp/wwwroot/css/site.css",
       "PackagePath": "staticwebassets/css/site.css"
     },

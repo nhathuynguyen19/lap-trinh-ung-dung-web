@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SLib23T1080025.Models")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ae5661ee209267d7842c116e436061a0c26fdb02")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9aa8b4b866a89f6cf93fd44585c0a39071845249")]
 [assembly: System.Reflection.AssemblyProductAttribute("SLib23T1080025.Models")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SLib23T1080025.Models")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

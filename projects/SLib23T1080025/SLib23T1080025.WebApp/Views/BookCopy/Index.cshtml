@@ -1,0 +1,102 @@
+@model SLib23T1080025.Models.DTOs.BookCopyListData
+
+@{
+    ViewData["Title"] = "Bản sao sách";
+    var bookId = Model.BookId;
+    var bookTitle = string.IsNullOrWhiteSpace(Model.BookTitle) ? "Đầu sách" : Model.BookTitle;
+    var hasCopies = Model.Copies is { Count: > 0 };
+}
+
+<section class="au-page">
+    <section class="au-panel" aria-label="Danh sách bản sao cuốn sách">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+                <h2 class="h5 mb-1">Bản sao: @bookTitle</h2>
+                <p class="text-muted small mb-0">Mã đầu sách: @bookId</p>
+            </div>
+            <a href="/Book/Index" class="au-btn au-btn--ghost">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> Về danh sách đầu sách
+            </a>
+        </div>
+
+        <div class="au-empty" hidden="@hasCopies">
+            <div class="au-empty-mark"><i class="bi bi-book" aria-hidden="true"></i></div>
+            <h2>Chưa có bản sao</h2>
+            <p>Đầu sách "<strong>@bookTitle</strong>" chưa có bản sao nào được ghi nhận.</p>
+        </div>
+
+        <div class="au-table-wrap">
+            <table class="au-table caption-top" hidden="@(!hasCopies)">
+                <caption class="visually-hidden">Danh sách bản sao của đầu sách @bookTitle</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" class="au-num text-end">#</th>
+                        <th scope="col">Mã vạch</th>
+                        <th scope="col">Vị trí</th>
+                        <th scope="col">Trạng thái</th>
+                        <th scope="col" class="text-end">Chi tiết</th>
+                    </tr>
+                </thead>
+                <tbody>
+@foreach (var copy in Model.Copies)
+{
+    <tr>
+        <td data-label="#" class="au-num text-end fw-semibold">@copy.BookCopyId</td>
+        <td data-label="Mã vạch">@copy.Barcode</td>
+        <td data-label="Vị trí">
+            @(string.IsNullOrWhiteSpace(copy.LocationName) ? "Chưa chỉ định" : copy.LocationName)
+        </td>
+        <td data-label="Trạng thái">
+            <span class="au-pill @StatusPillClass(copy.CopyStatus)">
+                <span class="au-pill__dot"></span>@copy.CopyStatus
+            </span>
+        </td>
+        <td data-label="Chi tiết" class="text-end">
+            <details class="au-copy-details">
+                <summary>Xem chi tiết</summary>
+                <dl class="au-record-list">
+                    <dt>Mã cuốn</dt><dd>#@copy.BookCopyId</dd>
+                    <dt>Mã vạch</dt><dd>@copy.Barcode</dd>
+                    <dt>Vị trí</dt><dd>
+                        @(string.IsNullOrWhiteSpace(copy.LocationName) ? "Chưa chỉ định" : copy.LocationName)
+                    </dd>
+                    <dt>Tình trạng</dt><dd>@copy.CopyCondition</dd>
+                    <dt>Ngày nhập</dt><dd>@(copy.AcquisitionDate?.ToString("dd/MM/yyyy") ?? "—")</dd>
+                    <dt>Giá nhập</dt><dd>@(copy.AcquisitionPrice?.ToString("N0") ?? "—")</dd>
+                    <dt>Ghi chú</dt><dd>@(copy.Notes ?? "—")</dd>
+                </dl>
+            </details>
+        </td>
+    </tr>
+}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+    <style>
+        .au-copy-details { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--au-line); }
+        .au-copy-details summary { font-size: 12px; font-weight: 600; color: var(--au-ink); cursor: pointer; list-style: none; }
+        .au-copy-details summary::-webkit-details-marker { display: none; }
+        .au-pill--available { background: var(--au-ok-bg); border-color: #d5e6dc; color: var(--au-ok); }
+        .au-pill--onloan { background: #fdecea; border-color: #f5c2c7; color: #a32b2b; }
+        .au-pill--reserved { background: #fdf8ec; border-color: #ead9ae; color: #8a6513; }
+        .au-pill--lost { background: #fbeeee; border-color: #d5baba; color: #7a2b2b; }
+        .au-pill--withdrawn { background: #eaeaea; border-color: #cdd1d7; color: #5f6670; }
+    </style>
+}
+
+@functions {
+    string StatusPillClass(string? status) => status switch
+    {
+        "Available" => "au-pill--available",
+        "OnLoan" => "au-pill--onloan",
+        "Reserved" => "au-pill--reserved",
+        "Lost" => "au-pill--lost",
+        "Withdrawn" => "au-pill--withdrawn",
+        _ => "au-pill--off"
+    };
+}

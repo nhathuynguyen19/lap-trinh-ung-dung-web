@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Không đủ quyền truy cập";
+}
+
+<section class="container py-5" aria-labelledby="access-denied-title">
+    <div class="mx-auto text-center" style="max-width: 38rem;">
+        <div class="mb-3 text-warning" aria-hidden="true">
+            <i class="bi bi-shield-lock" style="font-size: 3rem;"></i>
+        </div>
+        <h1 id="access-denied-title" class="h2">Bạn không có quyền truy cập</h1>
+        <p class="text-body-secondary">
+            Tài khoản hiện tại chưa được cấp quyền để xem nội dung này.
+        </p>
+        <a class="btn btn-primary mt-2" asp-controller="Home" asp-action="Index">
+            Về trang chủ
+        </a>
+    </div>
+</section>
