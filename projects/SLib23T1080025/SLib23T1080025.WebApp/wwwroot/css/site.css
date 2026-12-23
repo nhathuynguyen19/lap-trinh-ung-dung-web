@@ -27,3 +27,10 @@ body {
 :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 .text-muted{color:#475569!important}
 .nav-link{min-height:44px;display:flex;align-items:center}
+/* Catalog polish */
+.card{border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.table th{background:#f1f5f9;color:#0f172a}
+.table td,.table th{padding:12px;vertical-align:middle}
+.btn{min-height:44px;border-radius:8px}
+.form-control,.form-select{min-height:44px;border-radius:8px}
+@media(max-width:768px){.table{display:block;overflow-x:auto}}
