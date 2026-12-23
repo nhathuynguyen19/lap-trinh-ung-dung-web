@@ -1,0 +1,6 @@
+@model SLib23T1080025.Models.DTOs.EmployeeDTO
+@{ ViewData["Title"] = "Xóa nhân viên"; }
+@section Styles { <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/member.css" asp-append-version="true" /> }
+<div class="au-page"><div asp-validation-summary="All" class="au-validation" role="alert"></div>
+<section class="au-panel"><div class="au-empty"><div class="au-empty-mark"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></div><h2>Xóa @Model.FullName?</h2><p>Chỉ xóa được khi nhân viên chưa xử lý phiếu mượn nào. Hiện có @Model.LoanCount phiếu liên quan. Nếu đã có lịch sử, hãy ngừng làm việc thay vì xóa.</p></div></section>
+<form asp-action="Delete" asp-route-id="@Model.EmployeeId" method="post"><div class="au-form-actions"><a asp-action="Index" class="au-btn au-btn--ghost">Hủy</a><span class="au-form-spacer"></span><button class="au-btn au-btn--danger" type="submit"><i class="bi bi-trash3" aria-hidden="true"></i> Xóa nhân viên</button></div></form></div>

@@ -60,25 +60,23 @@ Script sẽ:
 
 > **Chỉ dùng để khởi tạo database/schema mới.** Script không xóa dữ liệu nhưng các lệnh `CREATE TABLE` không có `IF NOT EXISTS`; chạy lại khi đã có bảng sẽ báo lỗi. Không xóa database hoặc schema để khắc phục nếu đang có dữ liệu cần giữ. Script có lệnh riêng của `psql` (`\gexec`, `\connect`), không dán nguyên file vào trình chạy SQL thông thường.
 
-### Cấu hình kết nối
+### Cấu hình kết nối bằng .env
 
-Ứng dụng đọc khóa **`ConnectionStrings:DefaultConnection`** từ cấu hình. Nên ghi đè bằng biến môi trường thay vì đưa mật khẩu thật vào file Git.
-
-**Bash/zsh (Linux/macOS):**
+Ứng dụng tự nạp file **`.env`** ở thư mục solution (cùng cấp `SLib23T1080025.sln`) khi khởi động, không cần `export`/`$env:` mỗi lần mở terminal.
 
 ```sh
-export ConnectionStrings__DefaultConnection='Host=localhost;Port=5432;Database=LibraryManagementDB;Username=YOUR_DB_USER;Password=YOUR_DB_PASSWORD'
+cp .env.example .env
+# Mở .env, thay YOUR_DB_USER và YOUR_DB_PASSWORD bằng tài khoản PostgreSQL của bạn.
+dotnet run --project SLib23T1080025.WebApp --launch-profile http
 ```
 
-**PowerShell (Windows):**
+Trên Windows PowerShell dùng `Copy-Item .env.example .env`. File `.env` thật đã được gitignore; không đưa vào commit hoặc zip nộp bài. Biến môi trường thật của hệ điều hành vẫn được ưu tiên hơn `.env`. Ngoài `ConnectionStrings__DefaultConnection`, có thể dùng `DATABASE_URL=postgresql://user:password@localhost:5432/LibraryManagementDB`.
 
-```powershell
-$env:ConnectionStrings__DefaultConnection = 'Host=localhost;Port=5432;Database=LibraryManagementDB;Username=YOUR_DB_USER;Password=YOUR_DB_PASSWORD'
-```
+### Tài khoản demo
 
-Thay các giá trị `YOUR_DB_*` trước khi chạy, rồi chạy ứng dụng **trong cùng terminal**. Dấu `__` (hai dấu gạch dưới) ánh xạ sang `:` trong khóa cấu hình. Biến chỉ áp dụng cho terminal hiện tại và các tiến trình con; khi mở terminal mới cần thiết lập lại.
-
-> Không đưa mật khẩu thật vào README, commit hoặc ảnh chụp terminal; lệnh có mật khẩu cũng có thể lưu trong lịch sử shell. `appsettings.json` hiện chứa thông tin kết nối cục bộ: không dùng chung thông tin đó cho môi trường khác. Nếu mật khẩu đã được công khai, cần đổi mật khẩu.
+- Quản trị: **`admin` / `Admin@123`** (cấu hình `DemoAccount` trong `appsettings.json`, có thể ghi đè trong `.env`).
+- Nhân viên mẫu sau khi chạy `Database/SeedBookDemo.sql`: **`employee@example.com` / `Employee@123`**.
+- Nhân viên thật đăng nhập bằng email; mật khẩu được băm PBKDF2-SHA256. Đổi mật khẩu tại menu người dùng → **Đổi mật khẩu**.
 
 ## 4. Restore và build
 

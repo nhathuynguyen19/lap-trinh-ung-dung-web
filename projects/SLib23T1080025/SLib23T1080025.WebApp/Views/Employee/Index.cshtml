@@ -1,8 +1,44 @@
-@{ ViewData["Title"] = "Quản lý nhân viên"; }
-@section Styles {
-    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/operations.css" asp-append-version="true" />
+@model SLib23T1080025.Models.DTOs.EmployeeSearchResult
+@{ ViewData["Title"] = "Quản lý nhân viên"; var keyword = ViewData["Keyword"] as string ?? ""; var isWorking = ViewData["IsWorking"] as bool?; var first = Model.TotalCount == 0 ? 0 : (Model.Page - 1) * Model.PageSize + 1; var last = Math.Min(Model.Page * Model.PageSize, Model.TotalCount); }
+@section Styles { <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/member.css" asp-append-version="true" /> }
+<div class="au-page">
+<form asp-action="Index" method="get" role="search" class="au-toolbar member-toolbar">
+<div class="au-search"><label class="visually-hidden" for="employee-keyword">Tìm nhân viên</label><i class="bi bi-search" aria-hidden="true"></i><input id="employee-keyword" name="keyword" type="search" value="@keyword" placeholder="Tìm theo tên, email hoặc điện thoại" /></div>
+<label class="visually-hidden" for="employee-status">Trạng thái làm việc</label>
+<select id="employee-status" name="isWorking" class="form-select member-filter"><option value="">Mọi trạng thái</option><option value="true" selected="@(isWorking == true)">Đang làm việc</option><option value="false" selected="@(isWorking == false)">Đã ngừng</option></select>
+<button class="au-btn au-btn--ghost" type="submit">Lọc</button>
+@if (!string.IsNullOrWhiteSpace(keyword) || isWorking.HasValue) { <a asp-action="Index" class="au-btn au-btn--ghost">Xóa bộ lọc</a> }
+<a asp-action="Create" class="au-btn au-btn--primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Thêm nhân viên</a>
+</form>
+@if (TempData["Success"] is string success) { <div class="au-alert member-message" role="status"><i class="bi bi-check-circle" aria-hidden="true"></i><p>@success</p></div> }
+@if (TempData["Error"] is string error) { <div class="au-alert member-message member-message--error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><p>@error</p></div> }
+<div asp-validation-summary="All" class="au-validation" role="alert"></div>
+<section class="au-panel" aria-label="Danh sách nhân viên">
+@if (Model.TotalCount == 0) {
+<div class="au-empty"><div class="au-empty-mark"><i class="bi bi-person-badge" aria-hidden="true"></i></div><h2>Chưa tìm thấy nhân viên</h2><p>@(string.IsNullOrWhiteSpace(keyword) && !isWorking.HasValue ? "Danh sách đang trống. Thêm nhân viên đầu tiên để bắt đầu." : "Không có nhân viên khớp bộ lọc. Hãy đổi từ khóa hoặc xóa bộ lọc.")</p><a asp-action="Create" class="au-btn au-btn--primary">Thêm nhân viên</a></div>
+} else {
+<div class="member-list-meta"><span><strong>@Model.TotalCount</strong> nhân viên</span><span>Đang hiển thị @first–@last</span></div>
+<div class="au-table-wrap"><table class="au-table member-table"><caption class="visually-hidden">Danh sách nhân viên, trang @Model.Page trên @Model.TotalPages</caption>
+<thead><tr><th scope="col">Nhân viên</th><th scope="col">Liên hệ</th><th scope="col" class="au-num">Phiếu mượn</th><th scope="col">Trạng thái</th><th scope="col" class="au-actions-col"><span class="visually-hidden">Thao tác</span></th></tr></thead>
+<tbody>
+@foreach (var employee in Model.Items) {
+<tr><td data-label="Nhân viên" class="au-cell-author"><span class="au-avatar au-avatar--@(Math.Abs(employee.EmployeeId) % 5)" aria-hidden="true">@char.ToUpperInvariant(employee.FirstName.FirstOrDefault())</span><span class="au-cell-author-text"><span class="au-name">@employee.FullName</span><span class="au-id">NV-@employee.EmployeeId.ToString("D4")</span></span></td>
+<td data-label="Liên hệ"><span class="member-contact">@(employee.Phone ?? "—")<small>@employee.Email</small></span></td>
+<td data-label="Phiếu mượn" class="au-num">@employee.LoanCount</td>
+<td data-label="Trạng thái"><span class="au-pill @(employee.IsWorking ? "member-status--active" : "member-status--closed")"><span class="au-pill__dot"></span>@(employee.IsWorking ? "Đang làm việc" : "Đã ngừng")</span></td>
+<td class="au-cell-actions"><div class="member-actions">
+<a asp-action="Details" asp-route-id="@employee.EmployeeId" class="au-icon-btn" title="Xem chi tiết" aria-label="Xem @employee.FullName"><i class="bi bi-eye" aria-hidden="true"></i></a>
+<a asp-action="Edit" asp-route-id="@employee.EmployeeId" class="au-icon-btn" title="Sửa" aria-label="Sửa @employee.FullName"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+@if (employee.IsWorking) { <form asp-action="Deactivate" asp-route-id="@employee.EmployeeId" method="post"><button class="au-icon-btn" type="submit" title="Ngừng làm việc" aria-label="Ngừng làm việc @employee.FullName"><i class="bi bi-person-dash" aria-hidden="true"></i></button></form> }
+else { <form asp-action="Reactivate" asp-route-id="@employee.EmployeeId" method="post"><button class="au-icon-btn" type="submit" title="Kích hoạt lại" aria-label="Kích hoạt lại @employee.FullName"><i class="bi bi-person-check" aria-hidden="true"></i></button></form> }
+<a asp-action="Delete" asp-route-id="@employee.EmployeeId" class="au-icon-btn au-icon-btn--danger" title="Xóa" aria-label="Xóa @employee.FullName"><i class="bi bi-trash3" aria-hidden="true"></i></a>
+</div></td></tr>
 }
-<div class="au-page op-form"><p class="op-intro">Bổ sung nhân viên thư viện mới.</p>@if (TempData["Success"] != null) { <div class="op-alert op-alert--ok" role="status">@TempData["Success"]</div> }
-@if (TempData["Error"] != null) { <div class="op-alert op-alert--error" role="alert">@TempData["Error"]</div> }
-<form asp-controller="Employee" asp-action="Create" method="post"><fieldset class="au-fieldset"><legend>Thông tin nhân viên</legend><div class="au-field-row"><div class="au-field"><label for="firstName">Họ <span class="au-req">*</span></label><input id="firstName" name="firstName" required class="au-control" autocomplete="family-name" /></div><div class="au-field"><label for="lastName">Tên <span class="au-req">*</span></label><input id="lastName" name="lastName" required class="au-control" autocomplete="given-name" /></div></div><div class="au-field"><label for="email">Email <span class="au-req">*</span></label><input id="email" name="email" type="email" required class="au-control" autocomplete="email" /></div><div class="au-form-actions"><span class="au-form-spacer"></span><button class="au-btn au-btn--primary" type="submit"><i class="bi bi-plus-lg"></i>Thêm nhân viên</button></div></fieldset></form></div>
+</tbody></table></div>
+<div class="member-pagination" aria-label="Phân trang"><span>@first–@last / @Model.TotalCount</span><nav class="member-page-links">
+@if (Model.Page > 1) { <a asp-action="Index" asp-route-keyword="@keyword" asp-route-isWorking="@isWorking" asp-route-page="@(Model.Page - 1)" class="au-btn au-btn--ghost" aria-label="Trang trước"><i class="bi bi-chevron-left" aria-hidden="true"></i></a> }
+@for (var p = Math.Max(1, Model.Page - 2); p <= Math.Min(Model.TotalPages, Model.Page + 2); p++) { <a asp-action="Index" asp-route-keyword="@keyword" asp-route-isWorking="@isWorking" asp-route-page="@p" class="au-btn @(p == Model.Page ? "au-btn--primary" : "au-btn--ghost")">@p</a> }
+@if (Model.Page < Model.TotalPages) { <a asp-action="Index" asp-route-keyword="@keyword" asp-route-isWorking="@isWorking" asp-route-page="@(Model.Page + 1)" class="au-btn au-btn--ghost" aria-label="Trang sau"><i class="bi bi-chevron-right" aria-hidden="true"></i></a> }
+</nav></div>
+}
+</section></div>

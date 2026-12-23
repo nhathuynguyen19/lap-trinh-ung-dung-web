@@ -183,4 +183,13 @@ FROM public."BookCopies" bc
 JOIN public."Books" b ON b."BookId" = bc."BookId"
 WHERE b."Title" LIKE '[DEMO]%' AND bc."CopyStatus" = 'Available';
 
+----------------------------------------------------------------------
+-- 9. Nhan vien demo dang nhap: employee@example.com / Employee@123
+--    Mat khau chi luu dang bam PBKDF2-SHA256, khong luu dang ro.
+----------------------------------------------------------------------
+INSERT INTO public."Employees" ("FirstName", "LastName", "DateOfBirth", "Email", "Phone", "Address", "Password", "IsWorking")
+SELECT 'Demo', 'Nhan Vien', DATE '1995-01-01', 'employee@example.com', '0900000000', 'Hue', 'pbkdf2-sha256$100000$U0xpYkRlbW9TYWx0MTIzNA==$MnFLPQVkQeZOc63Mg7ac6dpVgjV/dDNFIeZQtD19nNI=', true
+WHERE NOT EXISTS (SELECT 1 FROM public."Employees" WHERE LOWER("Email") = 'employee@example.com');
+SELECT 'Nhan vien demo' AS entity, count(*) AS so_luong FROM public."Employees" WHERE LOWER("Email") = 'employee@example.com';
+
 COMMIT;

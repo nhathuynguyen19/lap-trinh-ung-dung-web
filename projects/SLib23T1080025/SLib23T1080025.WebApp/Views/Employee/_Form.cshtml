@@ -1,0 +1,19 @@
+@model SLib23T1080025.Models.Entities.Employee
+<div asp-validation-summary="All" class="au-validation" role="alert"></div>
+<input asp-for="EmployeeId" type="hidden" />
+<div class="au-form-grid"><div>
+<fieldset class="au-fieldset"><legend>Thông tin nhân viên</legend>
+<div class="member-fields-grid">
+<div class="au-field"><label asp-for="LastName">Họ và tên đệm <span class="member-required" aria-hidden="true">*</span></label><input asp-for="LastName" class="au-control" maxlength="100" autocomplete="family-name" required /><span asp-validation-for="LastName" class="au-error"></span></div>
+<div class="au-field"><label asp-for="FirstName">Tên <span class="member-required" aria-hidden="true">*</span></label><input asp-for="FirstName" class="au-control" maxlength="50" autocomplete="given-name" required /><span asp-validation-for="FirstName" class="au-error"></span></div>
+<div class="au-field"><label asp-for="Email">Email đăng nhập <span class="member-required" aria-hidden="true">*</span></label><input asp-for="Email" type="email" class="au-control" maxlength="50" autocomplete="email" required /><span asp-validation-for="Email" class="au-error"></span></div>
+<div class="au-field"><label asp-for="Phone">Điện thoại</label><input asp-for="Phone" type="tel" class="au-control" maxlength="50" autocomplete="tel" /><span asp-validation-for="Phone" class="au-error"></span></div>
+<div class="au-field"><label asp-for="DateOfBirth">Ngày sinh</label><input asp-for="DateOfBirth" type="date" class="au-control" /><span asp-validation-for="DateOfBirth" class="au-error"></span></div>
+<div class="au-field"><label asp-for="IsWorking">Trạng thái</label><select asp-for="IsWorking" class="au-control"><option value="true">Đang làm việc</option><option value="false">Đã ngừng làm việc</option></select></div>
+</div>
+<div class="au-field"><label asp-for="Address">Địa chỉ</label><input asp-for="Address" class="au-control" maxlength="255" autocomplete="street-address" /><span asp-validation-for="Address" class="au-error"></span></div>
+</fieldset>
+<fieldset class="au-fieldset"><legend>Tài khoản đăng nhập</legend>
+<div class="au-field"><label asp-for="Password">Mật khẩu</label><input asp-for="Password" type="password" class="au-control" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Ít nhất 8 ký tự" /><span asp-validation-for="Password" class="au-error"></span><small>Khi sửa, để trống nếu không đổi mật khẩu. Mật khẩu được băm PBKDF2, không lưu dạng rõ.</small></div>
+</fieldset>
+</div><aside><div class="au-note"><strong>Email là tên đăng nhập</strong><p>Nhân viên đang làm việc có thể đăng nhập bằng email và mật khẩu đã đặt. Email không được trùng.</p></div><div class="au-note"><strong>Giữ lịch sử</strong><p>Nhân viên đã xử lý phiếu mượn không bị xóa cứng; hãy chuyển sang ngừng làm việc.</p></div></aside></div>

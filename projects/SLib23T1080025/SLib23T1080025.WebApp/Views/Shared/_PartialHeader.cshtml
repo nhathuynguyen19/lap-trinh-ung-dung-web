@@ -57,7 +57,7 @@
                     <!--end::User Image-->
                     <!--begin::Menu Footer-->
                     <li class="user-footer">
-                        <a href="#" class="btn btn-default btn-flat">Đổi mật khẩu</a>
+                        <a asp-controller="Account" asp-action="ChangePassword" class="btn btn-default btn-flat">Đổi mật khẩu</a>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">

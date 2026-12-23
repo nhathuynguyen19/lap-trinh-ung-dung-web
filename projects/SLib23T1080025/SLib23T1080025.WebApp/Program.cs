@@ -5,6 +5,7 @@ using SLib23T1080025.DataLayer.Interfaces;
 using SLib23T1080025.DataLayer.Postgresql;
 using SLib23T1080025.WebApp;
 
+LoadDotEnv();
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -62,6 +63,9 @@ builder.Services.AddScoped<BookService>();
 builder.Services.AddScoped<IBookCopyRepository, BookCopyRepository>();
 builder.Services.AddScoped<BookCopyService>();
 
+builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+builder.Services.AddScoped<EmployeeService>();
+
 builder.Services.AddScoped<ILoanRepository, LoanRepository>();
 builder.Services.AddScoped<LoanService>();
 
@@ -96,3 +100,41 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();
+
+static void LoadDotEnv()
+{
+    var starts = new[] { Directory.GetCurrentDirectory(), AppContext.BaseDirectory };
+    foreach (var start in starts)
+    {
+        var directory = new DirectoryInfo(start);
+        for (var depth = 0; directory is not null && depth < 7; depth++, directory = directory.Parent)
+        {
+            var path = Path.Combine(directory.FullName, ".env");
+            if (!File.Exists(path)) continue;
+            foreach (var rawLine in File.ReadLines(path))
+            {
+                var line = rawLine.Trim();
+                if (line.Length == 0 || line.StartsWith('#')) continue;
+                if (line.StartsWith("export ", StringComparison.OrdinalIgnoreCase)) line = line[7..].TrimStart();
+                var separator = line.IndexOf('=');
+                if (separator <= 0) continue;
+                var key = line[..separator].Trim();
+                var value = line[(separator + 1)..].Trim();
+                if (value.Length >= 2 && ((value[0] == '"' && value[^1] == '"') || (value[0] == '\'' && value[^1] == '\'')))
+                    value = value[1..^1];
+                if (key.Equals("DATABASE_URL", StringComparison.OrdinalIgnoreCase)
+                    && Uri.TryCreate(value, UriKind.Absolute, out var uri)
+                    && (uri.Scheme == "postgres" || uri.Scheme == "postgresql"))
+                {
+                    var userInfo = uri.UserInfo.Split(':', 2);
+                    value = $"Host={uri.Host};Port={(uri.Port > 0 ? uri.Port : 5432)};Database={uri.AbsolutePath.TrimStart('/')};" +
+                            $"Username={Uri.UnescapeDataString(userInfo[0])};Password={Uri.UnescapeDataString(userInfo.Length > 1 ? userInfo[1] : "")}";
+                    key = "ConnectionStrings__DefaultConnection";
+                }
+                if (Environment.GetEnvironmentVariable(key) is null)
+                    Environment.SetEnvironmentVariable(key, value);
+            }
+            return;
+        }
+    }
+}

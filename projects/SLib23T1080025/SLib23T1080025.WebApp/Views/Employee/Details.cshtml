@@ -1,0 +1,12 @@
+@model SLib23T1080025.Models.DTOs.EmployeeDTO
+@{ ViewData["Title"] = "Chi tiết nhân viên"; }
+@section Styles { <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/member.css" asp-append-version="true" /> }
+<div class="au-page"><section class="au-panel"><div class="member-list-meta"><span><strong>@Model.FullName</strong> · NV-@Model.EmployeeId.ToString("D4")</span><span>@(Model.IsWorking ? "Đang làm việc" : "Đã ngừng")</span></div>
+<div class="au-table-wrap"><table class="au-table"><tbody>
+<tr><th scope="row">Email đăng nhập</th><td>@Model.Email</td></tr>
+<tr><th scope="row">Điện thoại</th><td>@(Model.Phone ?? "—")</td></tr>
+<tr><th scope="row">Ngày sinh</th><td>@(Model.DateOfBirth?.ToString("dd/MM/yyyy") ?? "—")</td></tr>
+<tr><th scope="row">Địa chỉ</th><td>@(Model.Address ?? "—")</td></tr>
+<tr><th scope="row">Phiếu mượn đã xử lý</th><td>@Model.LoanCount</td></tr>
+</tbody></table></div></section>
+<div class="au-form-actions"><a asp-action="Index" class="au-btn au-btn--ghost">Quay lại danh sách</a><span class="au-form-spacer"></span><a asp-action="Edit" asp-route-id="@Model.EmployeeId" class="au-btn au-btn--primary">Sửa nhân viên</a></div></div>
