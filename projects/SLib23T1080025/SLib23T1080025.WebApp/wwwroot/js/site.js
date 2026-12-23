@@ -12,3 +12,6 @@ document.querySelectorAll('form[action*="Delete"],form[action*="delete"]').forEa
 
 // Deterministic sidebar toggle for desktop/mobile.
 document.querySelectorAll('[data-slib-toggle="sidebar"]').forEach(btn=>btn.addEventListener('click',e=>{e.preventDefault();const open=document.body.classList.toggle('sidebar-open');document.body.classList.toggle('sidebar-collapse',!open);btn.setAttribute('aria-expanded',open)}));
+
+// live-book-search: filter table rows on typing
+document.querySelectorAll('input[type="search"],input[name="search"],input[name="Search"]').forEach(inp=>inp.addEventListener('input',()=>{const q=inp.value.toLowerCase();document.querySelectorAll('tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')}));
