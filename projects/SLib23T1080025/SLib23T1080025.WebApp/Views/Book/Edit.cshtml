@@ -13,7 +13,7 @@
         </div>
     </div>
 
-    <form id="book-edit-form" asp-action="Edit" method="post">
+    <form id="book-edit-form" asp-action="Edit" method="post" enctype="multipart/form-data">
         <input type="hidden" name="BookId" value="@Model.BookId" />
         <div asp-validation-summary="ModelOnly" class="text-danger" role="alert" aria-live="polite"></div>
 
@@ -64,6 +64,11 @@
         </fieldset>
 
         <fieldset class="bk-fieldset">
+            <legend>Ảnh bìa</legend>
+            <partial name="_CoverUpload" model="Model" />
+        </fieldset>
+
+        <fieldset class="bk-fieldset">
             <details @(ViewData.ModelState.ErrorCount > 0 ? "open" : null)>
                 <summary>Thông tin bổ sung</summary>
                 <div class="bk-grid mt-3">
@@ -96,12 +101,6 @@
                         <input id="edit-book-pages" name="PageCount" type="number" class="bk-control" min="1" value="@Model.PageCount" />
                         <span asp-validation-for="PageCount" class="text-danger"></span>
                         <p class="bk-hint">Tùy chọn. Phải lớn hơn 0.</p>
-                    </div>
-                    <div class="bk-field">
-                        <label for="edit-book-cover">Đường dẫn ảnh bìa</label>
-                        <input id="edit-book-cover" name="CoverImagePath" type="text" class="bk-control" maxlength="500" value="@Model.CoverImagePath" />
-                        <span asp-validation-for="CoverImagePath" class="text-danger"></span>
-                        <p class="bk-hint">Tùy chọn. Tối đa 500 ký tự.</p>
                     </div>
                     <div class="bk-span-2">
                         <div class="bk-field">
@@ -269,4 +268,9 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/book.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/book-cover.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="~/js/book-cover.js" asp-append-version="true"></script>
 }

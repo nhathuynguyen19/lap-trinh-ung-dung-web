@@ -4,6 +4,7 @@ using SLib23T1080025.BusinessLayer;
 using SLib23T1080025.DataLayer.Interfaces;
 using SLib23T1080025.DataLayer.Postgresql;
 using SLib23T1080025.WebApp;
+using SLib23T1080025.WebApp.Services;
 
 LoadDotEnv();
 var builder = WebApplication.CreateBuilder(args);
@@ -59,6 +60,7 @@ builder.Services.AddScoped<PublisherService>();
 
 builder.Services.AddScoped<IBookRepository, BookRepository>();
 builder.Services.AddScoped<BookService>();
+builder.Services.AddSingleton<BookCoverStorage>();
 
 builder.Services.AddScoped<IBookCopyRepository, BookCopyRepository>();
 builder.Services.AddScoped<BookCopyService>();

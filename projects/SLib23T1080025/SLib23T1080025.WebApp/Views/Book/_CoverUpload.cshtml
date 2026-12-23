@@ -1,0 +1,46 @@
+@model SLib23T1080025.Models.Entities.Book
+@{
+    var coverSrc = string.IsNullOrWhiteSpace(Model.CoverImagePath)
+        ? null
+        : Model.CoverImagePath.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+            ? Model.CoverImagePath
+            : Url.Content("~/" + Model.CoverImagePath.Trim().Replace('\\', '/').TrimStart('~', '/'));
+}
+<div class="bk-cover-upload" data-cover-upload>
+    <span class="bk-cover-upload-label" id="cover-upload-label">Ảnh bìa sách</span>
+    <div class="bk-cover-drop" data-cover-drop tabindex="0" role="button"
+         aria-labelledby="cover-upload-label" aria-describedby="cover-upload-hint">
+        <img data-cover-preview src="@coverSrc" alt="Ảnh bìa sách hiện tại"
+             hidden="@(coverSrc is null ? "hidden" : null)" />
+        <div class="bk-cover-drop-empty" data-cover-empty hidden="@(coverSrc is null ? null : "hidden")">
+            <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+            <strong>Thả ảnh bìa vào đây</strong>
+            <span>hoặc bấm để chọn file từ máy</span>
+        </div>
+    </div>
+    <input id="cover-file" name="coverFile" type="file" class="visually-hidden"
+           accept="image/jpeg,image/png,image/webp,image/gif" data-cover-file />
+    <input type="hidden" name="removeCover" value="false" data-cover-remove-flag />
+    <div class="bk-cover-actions">
+        <button type="button" class="bk-btn bk-btn--ghost bk-btn--sm" data-cover-choose>
+            <i class="bi bi-image" aria-hidden="true"></i> Chọn / thay ảnh
+        </button>
+        <button type="button" class="bk-btn bk-btn--ghost bk-btn--sm" data-cover-remove
+                hidden="@(coverSrc is null ? "hidden" : null)">
+            <i class="bi bi-trash3" aria-hidden="true"></i> Gỡ ảnh bìa
+        </button>
+    </div>
+    <p id="cover-upload-hint" class="bk-hint">
+        JPG, PNG, WebP hoặc GIF, tối đa 5 MB. Ảnh xem trước ngay khi thả/chọn;
+        chỉ lưu khi bấm nút lưu của biểu mẫu.
+    </p>
+    <p class="text-danger" role="alert" data-cover-error hidden></p>
+    <div class="bk-field">
+        <label for="cover-url">Hoặc dán liên kết ảnh bìa (URL)</label>
+        <input id="cover-url" name="CoverImagePath" type="text" class="bk-control"
+               maxlength="500" value="@Model.CoverImagePath" data-cover-url
+               placeholder="https://… (để trống nếu tải file lên)" />
+        <span asp-validation-for="CoverImagePath" class="text-danger"></span>
+        <p class="bk-hint">Nếu vừa tải file vừa có URL, file tải lên được ưu tiên.</p>
+    </div>
+</div>

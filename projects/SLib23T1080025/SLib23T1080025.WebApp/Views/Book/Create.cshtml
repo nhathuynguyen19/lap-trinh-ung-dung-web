@@ -13,7 +13,7 @@
         </div>
     </div>
 
-    <form asp-action="Create" method="post">
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
         @Html.AntiForgeryToken()
         <div asp-validation-summary="ModelOnly" class="text-danger" role="alert" aria-live="polite"></div>
 
@@ -109,6 +109,11 @@
         </fieldset>
 
         <fieldset class="bk-fieldset">
+            <legend>Ảnh bìa</legend>
+            <partial name="_CoverUpload" model="Model" />
+        </fieldset>
+
+        <fieldset class="bk-fieldset">
             <details @(ViewData.ModelState.IsValid ? null : "open")>
                 <summary>Thông tin bổ sung</summary>
                 <div class="bk-grid mt-3">
@@ -137,11 +142,6 @@
                         <input id="create-book-pages" name="PageCount" type="number" class="bk-control" min="1" value="@Model.PageCount" />
                         <span asp-validation-for="PageCount" class="text-danger"></span>
                     </div>
-                    <div class="bk-field">
-                        <label for="create-book-cover">Đường dẫn ảnh bìa</label>
-                        <input id="create-book-cover" name="CoverImagePath" type="text" class="bk-control" maxlength="500" value="@Model.CoverImagePath" />
-                        <span asp-validation-for="CoverImagePath" class="text-danger"></span>
-                    </div>
                     <div class="bk-span-2">
                         <div class="bk-field">
                             <label for="create-book-description">Mô tả</label>
@@ -165,9 +165,11 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/book.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/book-cover.css" asp-append-version="true" />
 }
 
 @section Scripts {
+<script src="~/js/book-cover.js" asp-append-version="true"></script>
 <script>
 (() => {
   const normalize = value => (value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();

@@ -2,6 +2,11 @@
 
 @{
     ViewData["Title"] = "Xác nhận xóa mềm đầu sách";
+    var coverSrc = string.IsNullOrWhiteSpace(Model.CoverImagePath)
+        ? null
+        : Model.CoverImagePath.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+            ? Model.CoverImagePath
+            : Url.Content("~/" + Model.CoverImagePath.Trim().Replace('\\', '/').TrimStart('~', '/'));
 }
 
 <section class="bk-page bk-narrow">
@@ -40,7 +45,7 @@
                     <dt>Phiên bản</dt><dd>@(Model.Edition ?? "—")</dd>
                     <dt>Số trang</dt><dd>@(Model.PageCount?.ToString() ?? "—")</dd>
                     <dt>Mô tả</dt><dd>@(Model.Description ?? "—")</dd>
-                    <dt>Ảnh bìa</dt><dd>@(Model.CoverImagePath ?? "—")</dd>
+                    <dt>Ảnh bìa</dt><dd>@if (coverSrc is not null) { <img class="bk-cover-detail" src="@coverSrc" alt="Ảnh bìa @Model.Title" onerror="this.style.display='none'" /> } else { <span>—</span> }</dd>
                     <dt>Ngày tạo</dt><dd>@Model.CreatedAt.ToString("dd/MM/yyyy")</dd>
                     <dt>Cập nhật gần nhất</dt><dd>@(Model.UpdatedAt?.ToString("dd/MM/yyyy") ?? "—")</dd>
                 </dl>
@@ -67,4 +72,5 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/book.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/book-cover.css" asp-append-version="true" />
 }

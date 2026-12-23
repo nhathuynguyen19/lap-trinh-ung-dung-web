@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using SLib23T1080025.BusinessLayer;
 using SLib23T1080025.Models.DTOs;
 using SLib23T1080025.Models.Entities;
+using SLib23T1080025.WebApp.Services;
 
 namespace SLib23T1080025.WebApp.Controllers;
 
@@ -14,11 +15,14 @@ namespace SLib23T1080025.WebApp.Controllers;
 public class BookController : Controller
 {
     private readonly BookService _bookService;
+    private readonly BookCoverStorage _coverStorage;
 
-    public BookController(BookService bookService)
+    public BookController(BookService bookService, BookCoverStorage coverStorage)
     {
         _bookService = bookService
             ?? throw new Exception("Dịch vụ đầu sách không được null.");
+        _coverStorage = coverStorage
+            ?? throw new Exception("Dịch vụ lưu ảnh bìa không được null.");
     }
 
     [HttpGet]
@@ -51,10 +55,16 @@ public class BookController : Controller
         int[]? assignedAuthors,
         int[]? assignedCategories,
         string? newAuthorName,
-        string saveAction)
+        string saveAction,
+        IFormFile? coverFile,
+        bool removeCover = false)
     {
         assignedAuthors ??= Array.Empty<int>();
         assignedCategories ??= Array.Empty<int>();
+
+        var coverError = await _coverStorage.ValidateAsync(coverFile);
+        if (coverError is not null)
+            ModelState.AddModelError(nameof(Book.CoverImagePath), coverError);
 
         if (!ModelState.IsValid)
         {
@@ -62,8 +72,19 @@ public class BookController : Controller
             return View(data);
         }
 
+        string? uploadedCover = null;
         try
         {
+            if (coverFile is { Length: > 0 })
+            {
+                uploadedCover = await _coverStorage.SaveAsync(coverFile);
+                data.CoverImagePath = uploadedCover;
+            }
+            else if (removeCover)
+            {
+                data.CoverImagePath = null;
+            }
+
             int id = await _bookService.AddWithAssignmentsAsync(
                 data, assignedAuthors, assignedCategories, newAuthorName);
             TempData["Success"] = $"Đã thêm đầu sách '{data.Title}' cùng tác giả/phân loại đã chọn.";
@@ -77,12 +98,14 @@ public class BookController : Controller
         }
         catch (Exception ex) when (ex is ArgumentException or KeyNotFoundException)
         {
+            _coverStorage.DeleteLocal(uploadedCover);
             ModelState.AddModelError(string.Empty, ex.Message);
             await SetCreateViewBagAsync(assignedAuthors, assignedCategories, newAuthorName);
             return View(data);
         }
         catch (Exception)
         {
+            _coverStorage.DeleteLocal(uploadedCover);
             ModelState.AddModelError(string.Empty, "Không thể lưu đầu sách. Vui lòng kiểm tra lại thông tin đã nhập.");
             await SetCreateViewBagAsync(assignedAuthors, assignedCategories, newAuthorName);
             return View(data);
@@ -120,7 +143,7 @@ public class BookController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(Book data, int[] assignedAuthors, int[] assignedCategories, string action, string? newAuthorName)
+    public async Task<IActionResult> Edit(Book data, int[] assignedAuthors, int[] assignedCategories, string action, string? newAuthorName, IFormFile? coverFile, bool removeCover = false)
     {
         // Nút "Thêm tác giả": chỉ tạo tác giả mới bằng tên rồi hiển thị lại
         // màn hình cập nhật (tác giả mới nằm ở danh sách chưa gán), không lưu sách.
@@ -138,18 +161,44 @@ public class BookController : Controller
             return await RedisplayEdit(data.BookId, assignedAuthors, assignedCategories, data, newAuthorName);
         }
 
+        var coverError = await _coverStorage.ValidateAsync(coverFile);
+        if (coverError is not null)
+            ModelState.AddModelError(nameof(Book.CoverImagePath), coverError);
+
         if (!ModelState.IsValid)
         {
             return await RedisplayEdit(data.BookId, assignedAuthors, assignedCategories, data, newAuthorName);
         }
 
+        string? uploadedCover = null;
+        string? previousCover = null;
         try
         {
+            previousCover = (await _bookService.GetDetailAsync(data.BookId)).CoverImagePath;
+            if (coverFile is { Length: > 0 })
+            {
+                uploadedCover = await _coverStorage.SaveAsync(coverFile);
+                data.CoverImagePath = uploadedCover;
+            }
+            else if (removeCover)
+            {
+                data.CoverImagePath = null;
+            }
+
             await _bookService.UpdateAsync(data, assignedAuthors ?? Array.Empty<int>(), assignedCategories ?? Array.Empty<int>());
+
+            // Chỉ xóa file cục bộ cũ sau khi CSDL đã trỏ sang ảnh mới/không còn ảnh.
+            if ((uploadedCover is not null || removeCover)
+                && !string.Equals(previousCover, data.CoverImagePath, StringComparison.OrdinalIgnoreCase))
+            {
+                _coverStorage.DeleteLocal(previousCover);
+            }
+            TempData["Success"] = $"Đã cập nhật đầu sách '{data.Title}'.";
             return RedirectToAction(nameof(Index));
         }
         catch (KeyNotFoundException)
         {
+            _coverStorage.DeleteLocal(uploadedCover);
             return NotFound();
         }
         catch (ArgumentException ex)
@@ -159,6 +208,7 @@ public class BookController : Controller
         }
         catch (Exception)
         {
+            _coverStorage.DeleteLocal(uploadedCover);
             ModelState.AddModelError(string.Empty, "Không thể cập nhật đầu sách. Vui lòng kiểm tra lại thông tin đã nhập.");
             return await RedisplayEdit(data.BookId, assignedAuthors, assignedCategories, data, newAuthorName);
         }

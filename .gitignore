@@ -1,2 +1,6 @@
 .aider*
 .env
+
+# Ảnh bìa tải lên lúc chạy (không đưa vào Git/gói nộp)
+projects/SLib23T1080025/SLib23T1080025.WebApp/wwwroot/uploads/covers/*
+!projects/SLib23T1080025/SLib23T1080025.WebApp/wwwroot/uploads/covers/.gitkeep

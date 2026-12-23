@@ -7,6 +7,10 @@
 }
 
 <section class="bk-page">
+    @if (TempData["Success"] is string successMessage)
+    {
+        <div class="bk-alert bk-alert--info" role="status"><div><strong>@successMessage</strong></div></div>
+    }
     <div class="bk-stats" aria-label="Số liệu tổng quan">
         <div class="bk-stat">
             <div class="bk-stat-ic blue"><i class="bi bi-book" aria-hidden="true"></i></div>
@@ -113,7 +117,7 @@
     {
         coverSrc = item.CoverImagePath.StartsWith("http", StringComparison.OrdinalIgnoreCase)
             ? item.CoverImagePath
-            : Url.Content("~/" + item.CoverImagePath.TrimStart('/', '~'));
+            : Url.Content("~/" + item.CoverImagePath.Trim().Replace('\\', '/').TrimStart('~', '/'));
     }
     var subParts = new List<string>();
     if (item.PublicationYear.HasValue) { subParts.Add(item.PublicationYear.Value.ToString()); }
@@ -129,7 +133,7 @@
                     </span>
                     @if (coverSrc != null)
                     {
-                        <img src="@coverSrc" alt="" loading="lazy" onerror="this.style.display='none'" />
+                        <img src="@coverSrc" alt="Ảnh bìa @item.Title" loading="lazy" onerror="this.style.display='none'" />
                     }
                 </div>
                 <div class="bk-book-text">
@@ -154,6 +158,7 @@
                             <dt>Số trang</dt><dd>@(item.PageCount?.ToString() ?? "—")</dd>
                             <dt>Ngôn ngữ</dt><dd>@(item.LanguageName ?? "—")</dd>
                             <dt>Số bản sao</dt><dd>@item.CopyCount</dd>
+                            <dt>Ảnh bìa</dt><dd>@if (coverSrc is not null) { <img class="bk-cover-detail" src="@coverSrc" alt="Ảnh bìa @item.Title" loading="lazy" onerror="this.style.display='none'" /> } else { <span>Chưa có ảnh bìa</span> }</dd>
                         </dl>
                     </details>
                 </div>
@@ -220,4 +225,5 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/book.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/book-cover.css" asp-append-version="true" />
 }
