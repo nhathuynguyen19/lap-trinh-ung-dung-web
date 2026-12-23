@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="vi">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
@@ -11,7 +11,8 @@
     @await RenderSectionAsync("Styles", required: false)
 </head>
 
-<body class="layout-fixed fixed-header fixed-footer sidebar-expand-lg sidebar-open bg-body-tertiary">
+<body class="layout-fixed fixed-header fixed-footer sidebar-expand-lg sidebar-open">
+    <a class="skip-link" href="#main-content">Bỏ qua tới nội dung chính</a>
     <div class="app-wrapper">
 
         @{
@@ -23,13 +24,30 @@
         }
 
         <!--begin::App Main-->
-        <main class="app-main">
+        <main class="app-main" id="main-content" tabindex="-1">
             <!--begin::App Content Header-->
             <div class="app-content-header">
                 <div class="container-fluid">
                     <div class="row">
                         <div class="col-sm-12">
                             <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+                            @{
+                                var crumbController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+                                var catalogControllers = new[] { "Publisher", "Author", "Category", "Language", "MemberType", "Member", "Location" };
+                                var crumbGroup = catalogControllers.Contains(crumbController, StringComparer.OrdinalIgnoreCase)
+                                    ? "Danh mục dữ liệu"
+                                    : (crumbController == "Home" ? null : "Nghiệp vụ thư viện");
+                            }
+                            <nav aria-label="Đường dẫn">
+                                <ol class="app-breadcrumb">
+                                    <li><a href="~/Home">Trang chủ</a></li>
+                                    @if (crumbGroup != null)
+                                    {
+                                        <li>@crumbGroup</li>
+                                    }
+                                    <li class="is-current">@ViewData["Title"]</li>
+                                </ol>
+                            </nav>
                         </div>
                     </div>
                 </div>
@@ -62,11 +80,7 @@
 
     @await RenderSectionAsync("Scripts", required: false)
 
-    <div>
-        @{
-        	await RenderSectionAsync("TestSection", false);
-        }
-    </body>
-</div>
+    @await RenderSectionAsync("TestSection", required: false)
+</body>
 
 </html>

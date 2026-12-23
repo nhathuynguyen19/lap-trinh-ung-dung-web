@@ -3,7 +3,7 @@
    - Tự chứa, không dùng nhờ author.css của module khác.
    - Chỉ được nạp trên các trang Book (qua @section Styles), nên các quy tắc
      "làm phẳng" thẻ .card ngoài của _Layout chỉ ảnh hưởng trang Book.
-   - Token + spacing theo mock v3 đã duyệt: xanh chủ đạo #2563eb,
+   - Token + spacing theo mock v3 đã duyệt: mực chủ đạo #191b20 (cùng hệ au-*/op-*),
      thang spacing 8/16/24, nội dung cách viền 28-32px, ô bảng 15-20px.
    ========================================================================== */
 
@@ -19,13 +19,13 @@
 
 .app-content > .container-fluid > .card > .card-body {
     padding: 28px 32px 44px;
-    background: #f1f4f8;
+    background: #f7f8f9;
 }
 
 /* --- Khung trang -------------------------------------------------------- */
 .bk-page {
     max-width: 1180px;
-    color: #1f2937;
+    color: #191b20;
     font-size: 14px;
 }
 
@@ -43,8 +43,8 @@
 
 .bk-stat {
     background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border: 1px solid #e3e5e9;
+    border-radius: 8px;
     padding: 18px 22px;
     display: flex;
     align-items: center;
@@ -54,16 +54,16 @@
 .bk-stat-ic {
     width: 44px;
     height: 44px;
-    border-radius: 10px;
+    border-radius: 8px;
     display: grid;
     place-items: center;
     font-size: 20px;
     flex: 0 0 44px;
 }
 
-.bk-stat-ic.blue { background: #dbeafe; }
+.bk-stat-ic.blue { background: #e3e5e9; }
 .bk-stat-ic.green { background: #dcfce7; }
-.bk-stat-ic.grey { background: #f1f5f9; }
+.bk-stat-ic.grey { background: #f7f8f9; }
 
 .bk-stat-num {
     font-size: 22px;
@@ -72,7 +72,7 @@
 }
 
 .bk-stat-lbl {
-    color: #64748b;
+    color: #5f6670;
     font-size: 12.5px;
     margin-top: 3px;
 }
@@ -80,8 +80,8 @@
 /* --- Thanh công cụ ------------------------------------------------------- */
 .bk-toolbar {
     background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border: 1px solid #e3e5e9;
+    border-radius: 8px;
     padding: 16px 20px;
     display: flex;
     flex-wrap: wrap;
@@ -111,12 +111,12 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #cdd1d7;
     border-radius: 8px;
     padding: 0 14px;
     height: 40px;
     background: #fff;
-    color: #64748b;
+    color: #5f6670;
 }
 
 .bk-search input {
@@ -125,7 +125,7 @@
     flex: 1;
     min-width: 0;
     font-size: 13.5px;
-    color: #1f2937;
+    color: #191b20;
     background: transparent;
     height: 100%;
 }
@@ -155,18 +155,18 @@
     text-decoration: none;
     white-space: nowrap;
     background: #fff;
-    color: #1f2937;
+    color: #191b20;
 }
 
 .bk-btn:hover { text-decoration: none; }
 
-.bk-btn--primary { background: #2563eb; color: #fff; }
-.bk-btn--primary:hover { background: #1d4ed8; color: #fff; }
+.bk-btn--primary { background: #191b20; color: #fff; }
+.bk-btn--primary:hover { background: #000000; color: #fff; }
 
-.bk-btn--ghost { background: #fff; border-color: #cbd5e1; color: #1f2937; }
-.bk-btn--ghost:hover { background: #f8fafc; color: #1f2937; }
+.bk-btn--ghost { background: #fff; border-color: #cdd1d7; color: #191b20; }
+.bk-btn--ghost:hover { background: #f7f8f9; color: #191b20; }
 
-.bk-btn--danger { background: #dc2626; color: #fff; }
+.bk-btn--danger { background: #a32b2b; color: #fff; }
 .bk-btn--danger:hover { background: #b91c1c; color: #fff; }
 
 /* --- Nút (biến thể gọn cho hàng thao tác) ---------------------------------- */
@@ -177,8 +177,8 @@
 }
 .bk-panel {
     background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border: 1px solid #e3e5e9;
+    border-radius: 8px;
     overflow: hidden;
 }
 
@@ -196,11 +196,11 @@
 .bk-table thead th {
     text-align: left;
     padding: 13px 20px;
-    color: #64748b;
+    color: #5f6670;
     font-size: 12px;
     font-weight: 600;
-    border-bottom: 1px solid #e2e8f0;
-    background: #f8fafc;
+    border-bottom: 1px solid #e3e5e9;
+    background: #f7f8f9;
     white-space: nowrap;
 }
 
@@ -212,17 +212,17 @@
 
 .bk-table tbody td {
     padding: 15px 20px;
-    border-top: 1px solid #eef2f7;
+    border-top: 1px solid #f7f8f9;
     vertical-align: middle;
 }
 
 .bk-table tbody tr:first-child td { border-top: 0; }
-.bk-table tbody tr:hover { background: #f8fafc; }
+.bk-table tbody tr:hover { background: #f7f8f9; }
 
 .bk-num {
     width: 48px;
     text-align: right;
-    color: #94a3b8;
+    color: #5f6670;
 }
 
 /* --- Ô sách: bìa + tiêu đề ---------------------------------------------- */
@@ -244,7 +244,7 @@
     overflow: hidden;
 }
 
-.bk-cover--1 { background: linear-gradient(160deg, #1e40af, #1d4ed8); }
+.bk-cover--1 { background: linear-gradient(160deg, #191b20, #000000); }
 .bk-cover--2 { background: linear-gradient(160deg, #9a3412, #c2410c); }
 .bk-cover--3 { background: linear-gradient(160deg, #14532d, #15803d); }
 
@@ -290,7 +290,7 @@
 .bk-title { font-weight: 600; }
 
 .bk-sub {
-    color: #64748b;
+    color: #5f6670;
     font-size: 12.5px;
     margin-top: 3px;
 }
@@ -316,19 +316,19 @@
 }
 
 .bk-pill.on { background: #dcfce7; color: #166534; }
-.bk-pill.off { background: #f1f5f9; color: #64748b; }
+.bk-pill.off { background: #f7f8f9; color: #5f6670; }
 
 /* --- Chi tiết thêm trong dòng -------------------------------------------- */
 .bk-book-details {
     margin-top: 7px;
     padding-top: 7px;
-    border-top: 1px solid #eef2f7;
+    border-top: 1px solid #f7f8f9;
 }
 
 .bk-book-details summary {
     font-size: 12px;
     font-weight: 600;
-    color: #1f2937;
+    color: #191b20;
     cursor: pointer;
     list-style: none;
 }
@@ -344,7 +344,7 @@
 }
 
 .bk-record-list dt {
-    color: #64748b;
+    color: #5f6670;
     font-weight: 600;
 }
 
@@ -364,10 +364,10 @@
     height: 44px;
     display: inline-grid;
     place-items: center;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e3e5e9;
     border-radius: 8px;
     background: #fff;
-    color: #475569;
+    color: #4b515c;
     cursor: pointer;
     font-size: 14px;
     text-decoration: none;
@@ -375,14 +375,14 @@
 }
 
 .bk-icon-btn:hover {
-    border-color: #2563eb;
-    color: #2563eb;
+    border-color: #191b20;
+    color: #191b20;
     text-decoration: none;
 }
 
 .bk-icon-btn.danger:hover {
-    border-color: #dc2626;
-    color: #dc2626;
+    border-color: #a32b2b;
+    color: #a32b2b;
 }
 
 /* --- Chân panel: số lượng + phân trang ------------------------------------ */
@@ -393,24 +393,24 @@
     align-items: center;
     gap: 12px;
     padding: 15px 24px;
-    border-top: 1px solid #e2e8f0;
-    background: #f8fafc;
-    color: #64748b;
+    border-top: 1px solid #e3e5e9;
+    background: #f7f8f9;
+    color: #5f6670;
     font-size: 12.5px;
 }
 
 .bk-panel-foot .pagination { margin-bottom: 0; }
 
 .bk-panel-foot .page-link {
-    color: #334155;
-    border-color: #e2e8f0;
+    color: #4b515c;
+    border-color: #e3e5e9;
     background: #fff;
     font-size: 12.5px;
 }
 
 .bk-panel-foot .page-item.active .page-link {
-    background: #2563eb;
-    border-color: #2563eb;
+    background: #191b20;
+    border-color: #191b20;
     color: #fff;
 }
 
@@ -427,7 +427,7 @@
 
 .bk-empty-mark {
     font-size: 32px;
-    color: #94a3b8;
+    color: #5f6670;
     margin-bottom: 12px;
 }
 
@@ -437,7 +437,7 @@
 }
 
 .bk-empty p {
-    color: #64748b;
+    color: #5f6670;
     margin: 0 0 16px;
 }
 
@@ -446,7 +446,7 @@
     display: flex;
     gap: 12px;
     align-items: flex-start;
-    border-radius: 12px;
+    border-radius: 8px;
     padding: 16px 20px;
     margin-bottom: 20px;
     font-size: 13.5px;
@@ -458,9 +458,9 @@
 .bk-alert p { margin: 0; }
 
 .bk-alert--info {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    color: #1e40af;
+    background: #f7f8f9;
+    border: 1px solid #cdd1d7;
+    color: #191b20;
 }
 
 .bk-alert--warn {
@@ -472,8 +472,8 @@
 /* --- Form ------------------------------------------------------------------ */
 .bk-form-card {
     background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border: 1px solid #e3e5e9;
+    border-radius: 8px;
     padding: 26px 28px;
     margin-top: 28px;
 }
@@ -485,7 +485,7 @@
 
 .bk-form-card p.desc {
     margin: 0 0 20px;
-    color: #64748b;
+    color: #5f6670;
     font-size: 13px;
 }
 
@@ -507,18 +507,18 @@
 }
 
 .bk-field label .req,
-.bk-req { color: #dc2626; }
+.bk-req { color: #a32b2b; }
 
 .bk-control {
     display: block;
     width: 100%;
     height: 40px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #cdd1d7;
     border-radius: 8px;
     padding: 0 12px;
     font-size: 13.5px;
     background: #fff;
-    color: #1f2937;
+    color: #191b20;
 }
 
 textarea.bk-control {
@@ -530,12 +530,12 @@ textarea.bk-control {
 
 .bk-control:focus {
     outline: none;
-    border-color: #2563eb;
+    border-color: #191b20;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
 }
 
 .bk-hint {
-    color: #64748b;
+    color: #5f6670;
     font-size: 12px;
     margin-top: 6px;
     margin-bottom: 0;
@@ -548,11 +548,11 @@ textarea.bk-control {
     align-items: center;
     margin-top: 24px;
     padding-top: 20px;
-    border-top: 1px solid #eef2f7;
+    border-top: 1px solid #f7f8f9;
 }
 
 .bk-form-note {
-    color: #64748b;
+    color: #5f6670;
     font-size: 12.5px;
 }
 
@@ -560,8 +560,8 @@ textarea.bk-control {
 
 /* --- Fieldset -------------------------------------------------------------- */
 .bk-fieldset {
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border: 1px solid #e3e5e9;
+    border-radius: 8px;
     padding: 20px 24px;
     margin-bottom: 20px;
     background: #fff;
@@ -589,12 +589,12 @@ textarea.bk-control {
 .bk-switch { padding-top: 4px; }
 
 .bk-switch .form-check-input:checked {
-    background-color: #2563eb;
-    border-color: #2563eb;
+    background-color: #191b20;
+    border-color: #191b20;
 }
 
 .bk-switch .form-check-input:focus {
-    border-color: #2563eb;
+    border-color: #191b20;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
 }
 
@@ -627,12 +627,12 @@ textarea.bk-control {
 .bk-picker{min-width:0}
 .bk-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .bk-picker-head h3{margin:0;font-size:14px;font-weight:700}
-.bk-picker-count{color:#475569;font-size:12.5px;font-weight:600;white-space:nowrap}
-.bk-picker-list{max-height:240px;overflow:auto;margin-top:10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
-.bk-picker-option{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;border-bottom:1px solid #eef2f7;cursor:pointer;font-size:13.5px}
+.bk-picker-count{color:#4b515c;font-size:12.5px;font-weight:600;white-space:nowrap}
+.bk-picker-list{max-height:240px;overflow:auto;margin-top:10px;border:1px solid #cdd1d7;border-radius:8px;background:#fff}
+.bk-picker-option{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;border-bottom:1px solid #f7f8f9;cursor:pointer;font-size:13.5px}
 .bk-picker-option:last-child{border-bottom:0}
-.bk-picker-option:hover{background:#f8fafc}
-.bk-picker-option:has(input:checked){background:#eff6ff;font-weight:600}
-.bk-picker-option input{width:18px;height:18px;flex:0 0 auto;accent-color:#2563eb}
-.bk-picker-empty{margin:0;padding:16px;color:#475569;font-size:13px;line-height:1.5}
+.bk-picker-option:hover{background:#f7f8f9}
+.bk-picker-option:has(input:checked){background:#f7f8f9;font-weight:600}
+.bk-picker-option input{width:18px;height:18px;flex:0 0 auto;accent-color:#191b20}
+.bk-picker-empty{margin:0;padding:16px;color:#4b515c;font-size:13px;line-height:1.5}
 @media(max-width:760px){.bk-picker-grid{grid-template-columns:1fr}}
