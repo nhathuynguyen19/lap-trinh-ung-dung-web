@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS public."Employees" (
     "Address" varchar(255), "Password" varchar(255), "IsWorking" boolean NOT NULL
 );
 
+ALTER TABLE public."Employees" ALTER COLUMN "Password" TYPE varchar(255);
 CREATE UNIQUE INDEX IF NOT EXISTS "UX_Employees_Email_Lower" ON public."Employees"(LOWER("Email"));
 
 CREATE TABLE IF NOT EXISTS public."Categories" (
