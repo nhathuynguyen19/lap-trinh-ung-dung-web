@@ -21,6 +21,11 @@ namespace SLib23T1080025.DataLayer.Interfaces
         Task<MemberDTO?> GetAsync(int id);
 
         /// <summary>
+        /// Hồ sơ chi tiết kèm chính sách mượn, sách đang mượn và toàn bộ lịch sử.
+        /// </summary>
+        Task<MemberDetailsDTO?> GetDetailsAsync(int id);
+
+        /// <summary>
         /// Thêm mới một thành viên. Trả về khóa chính vừa sinh.
         /// </summary>
         Task<int> AddAsync(Member data);

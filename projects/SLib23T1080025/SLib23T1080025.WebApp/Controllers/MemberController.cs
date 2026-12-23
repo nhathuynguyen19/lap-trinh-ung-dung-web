@@ -42,6 +42,29 @@ public class MemberController(
         }
     }
 
+    public async Task<IActionResult> Details(int id)
+    {
+        if (id <= 0)
+        {
+            return NotFound();
+        }
+
+        try
+        {
+            return View(await memberService.GetDetailsAsync(id));
+        }
+        catch (KeyNotFoundException)
+        {
+            return NotFound();
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "Không thể tải chi tiết độc giả {MemberId}", id);
+            TempData["Error"] = "Không thể tải chi tiết độc giả.";
+            return RedirectToAction(nameof(Index));
+        }
+    }
+
     public async Task<IActionResult> Create()
     {
         await PopulateMemberTypesAsync();

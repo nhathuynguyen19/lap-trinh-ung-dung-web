@@ -1,0 +1,36 @@
+@model SLib23T1080025.Models.DTOs.BookCopyDTO
+@{
+    ViewData["Title"] = "Xóa bản sao sách";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/operations.css" asp-append-version="true" />
+}
+<div class="au-page au-narrow">
+    <div class="au-alert au-alert--warn">
+        <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+        <div><h2>Xóa bản sao sách?</h2>
+        <p>Thao tác không thể hoàn tác. Bản sao đang mượn hoặc đã có lịch sử mượn không xóa cứng được;
+           hãy chuyển trạng thái Đã rút khỏi lưu thông / Đã mất để giữ lịch sử.</p></div>
+    </div>
+    @if (TempData["Error"] is string error)
+    {
+        <div class="au-alert op-alert--error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><p>@error</p></div>
+    }
+    <form asp-action="Delete" asp-route-id="@Model.BookCopyId" method="post">
+        <dl class="au-record-list">
+            <dt>Đầu sách</dt><dd>@(Model.BookTitle ?? "—")</dd>
+            <dt>Mã vạch</dt><dd>@Model.Barcode</dd>
+            <dt>Vị trí</dt><dd>@(string.IsNullOrWhiteSpace(Model.LocationName) ? "Chưa chỉ định" : $"{Model.LocationCode} — {Model.LocationName}")</dd>
+            <dt>Trạng thái</dt><dd>@Model.CopyStatus@(Model.IsOnLoan ? $" · phiếu {Model.ActiveLoanCode}" : "")</dd>
+            <dt>Tình trạng</dt><dd>@Model.CopyCondition</dd>
+            <dt>Lịch sử mượn</dt><dd>@Model.LoanHistoryCount dòng</dd>
+        </dl>
+        <div class="au-form-actions">
+            <span class="au-form-spacer"></span>
+            <a asp-action="Index" asp-route-bookId="@Model.BookId" class="au-btn au-btn--ghost">Quay lại</a>
+            <a asp-action="Edit" asp-route-id="@Model.BookCopyId" class="au-btn au-btn--ghost">Sửa trạng thái</a>
+            <button type="submit" class="au-btn au-btn--danger">Xác nhận xóa</button>
+        </div>
+    </form>
+</div>

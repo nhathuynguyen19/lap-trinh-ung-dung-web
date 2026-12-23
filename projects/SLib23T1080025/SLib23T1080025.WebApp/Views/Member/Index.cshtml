@@ -83,6 +83,7 @@
                             <th scope="col">Loại</th>
                             <th scope="col">Liên hệ</th>
                             <th scope="col" class="au-num">Hết hạn thẻ</th>
+                            <th scope="col">Đang mượn</th>
                             <th scope="col">Trạng thái</th>
                             <th scope="col" class="au-actions-col"><span class="visually-hidden">Thao tác</span></th>
                         </tr>
@@ -113,9 +114,11 @@
                             <td data-label="Loại">@member.MemberTypeName</td>
                             <td data-label="Liên hệ"><span class="member-contact">@(member.Phone ?? "—")<small>@(member.Email ?? "—")</small></span></td>
                             <td data-label="Hết hạn thẻ" class="au-num">@(member.ExpiredAt?.ToString("dd/MM/yyyy") ?? "—")</td>
+                            <td data-label="Đang mượn">@member.ActiveLoanCount cuốn@(member.OverdueLoanCount > 0 ? $" · {member.OverdueLoanCount} quá hạn" : "")</td>
                             <td data-label="Trạng thái"><span class="au-pill @statusClass"><span class="au-pill__dot"></span>@statusText</span></td>
                             <td class="au-cell-actions">
                                 <div class="member-actions">
+                                    <a asp-action="Details" asp-route-id="@member.MemberId" class="au-icon-btn" title="Chi tiết và lịch sử mượn" aria-label="Chi tiết @member.FullName"><i class="bi bi-eye" aria-hidden="true"></i></a>
                                     <a asp-action="Edit" asp-route-id="@member.MemberId" class="au-icon-btn" title="Sửa thông tin" aria-label="Sửa @member.FullName"><i class="bi bi-pencil" aria-hidden="true"></i></a>
                                     @if (member.MemberStatus == "Active")
                                     {

@@ -5,12 +5,58 @@
     var bookId = Model.BookId;
     var bookTitle = string.IsNullOrWhiteSpace(Model.BookTitle) ? "Đầu sách" : Model.BookTitle;
     var hasCopies = Model.Copies is { Count: > 0 };
+    var locations = ViewData["Locations"] as IEnumerable<SLib23T1080025.Models.Entities.Location>
+        ?? Enumerable.Empty<SLib23T1080025.Models.Entities.Location>();
+    string StatusText(string? status) => status switch
+    {
+        "Available" => "Sẵn sàng", "OnLoan" => "Đang mượn", "Reserved" => "Đã đặt trước",
+        "Lost" => "Đã mất", "Withdrawn" => "Đã rút", _ => status ?? "—"
+    };
+    string ConditionText(string? c) => c switch
+    {
+        "New" => "Mới", "Good" => "Tốt", "Fair" => "Khá / cũ", "Damaged" => "Hư hỏng", _ => c ?? "—"
+    };
 }
 
 <section class="au-page">
     <section class="au-panel" aria-label="Danh sách bản sao cuốn sách">
         <div class="op-copy-head"><div><h2>Bản sao: @bookTitle</h2><p>Mã đầu sách: @bookId</p></div><a href="/Book/Index" class="au-btn au-btn--ghost"><i class="bi bi-arrow-left" aria-hidden="true"></i> Về danh sách đầu sách</a></div>
-        <form asp-controller="BookCopy" asp-action="Create" method="post" class="op-copy-form"><input type="hidden" name="bookId" value="@bookId" /><div class="au-field"><label for="barcode">Mã vạch bản sao mới <span class="au-req">*</span></label><input id="barcode" name="barcode" required maxlength="50" class="au-control" placeholder="Nhập mã vạch duy nhất" autocomplete="off" /></div><button class="au-btn au-btn--primary" type="submit"><i class="bi bi-plus-lg"></i>Thêm bản sao</button></form>
+        @if (TempData["Success"] is string success)
+        {
+            <div class="au-alert op-alert--ok" role="status"><i class="bi bi-check-circle" aria-hidden="true"></i><p>@success</p></div>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <div class="au-alert op-alert--error" role="alert"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><p>@error</p></div>
+        }
+        @if (hasCopies)
+        {
+            <section class="op-stat-grid" aria-label="Tổng quan bản sao">
+                <div class="op-stat"><span>Tổng bản sao</span><strong>@Model.Copies.Count</strong></div>
+                <div class="op-stat"><span>Sẵn sàng</span><strong>@Model.Copies.Count(c => c.CopyStatus == "Available")</strong></div>
+                <div class="op-stat"><span>Đang mượn</span><strong>@Model.Copies.Count(c => c.CopyStatus == "OnLoan")</strong></div>
+                <div class="op-stat"><span>Mất / đã rút</span><strong>@Model.Copies.Count(c => c.CopyStatus is "Lost" or "Withdrawn")</strong></div>
+            </section>
+        }
+        <form asp-controller="BookCopy" asp-action="Create" method="post" class="op-copy-form">
+            <input type="hidden" name="bookId" value="@bookId" />
+            <div class="au-field"><label for="barcode">Mã vạch bản sao mới <span class="au-req">*</span></label>
+            <input id="barcode" name="barcode" required maxlength="50" class="au-control" placeholder="Nhập mã vạch duy nhất" autocomplete="off" /></div>
+            <div class="au-field"><label for="locationId">Vị trí lưu trữ</label>
+            <select id="locationId" name="locationId" class="au-control">
+                <option value="">Chưa chỉ định</option>
+                @foreach (var location in locations)
+                {
+                    <option value="@location.LocationId">@location.LocationCode — @location.LocationName</option>
+                }
+            </select></div>
+            <div class="au-field"><label for="copyCondition">Tình trạng</label>
+            <select id="copyCondition" name="copyCondition" class="au-control">
+                <option value="New">Mới</option><option value="Good" selected>Tốt</option>
+                <option value="Fair">Khá / cũ</option><option value="Damaged">Hư hỏng</option>
+            </select></div>
+            <button class="au-btn au-btn--primary" type="submit"><i class="bi bi-plus-lg" aria-hidden="true"></i>Thêm bản sao</button>
+        </form>
         <div class="au-empty" hidden="@hasCopies">
             <div class="au-empty-mark"><i class="bi bi-book" aria-hidden="true"></i></div>
             <h2>Chưa có bản sao</h2>
@@ -25,8 +71,10 @@
                         <th scope="col" class="au-num text-end">#</th>
                         <th scope="col">Mã vạch</th>
                         <th scope="col">Vị trí</th>
+                        <th scope="col">Tình trạng</th>
                         <th scope="col">Trạng thái</th>
                         <th scope="col" class="text-end">Chi tiết</th>
+                        <th scope="col"><span class="visually-hidden">Thao tác</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -36,11 +84,12 @@
         <td data-label="#" class="au-num text-end fw-semibold">@copy.BookCopyId</td>
         <td data-label="Mã vạch">@copy.Barcode</td>
         <td data-label="Vị trí">
-            @(string.IsNullOrWhiteSpace(copy.LocationName) ? "Chưa chỉ định" : copy.LocationName)
+            @(string.IsNullOrWhiteSpace(copy.LocationName) ? "Chưa chỉ định" : $"{copy.LocationCode} — {copy.LocationName}")
         </td>
+        <td data-label="Tình trạng">@ConditionText(copy.CopyCondition)</td>
         <td data-label="Trạng thái">
             <span class="au-pill @StatusPillClass(copy.CopyStatus)">
-                <span class="au-pill__dot"></span>@copy.CopyStatus
+                <span class="au-pill__dot"></span>@StatusText(copy.CopyStatus)@(copy.IsOnLoan ? $" · {copy.ActiveLoanCode}" : "")
             </span>
         </td>
         <td data-label="Chi tiết" class="text-end">
@@ -52,13 +101,17 @@
                     <dt>Vị trí</dt><dd>
                         @(string.IsNullOrWhiteSpace(copy.LocationName) ? "Chưa chỉ định" : copy.LocationName)
                     </dd>
-                    <dt>Tình trạng</dt><dd>@copy.CopyCondition</dd>
+                    <dt>Tình trạng</dt><dd>@ConditionText(copy.CopyCondition)</dd>
                     <dt>Ngày nhập</dt><dd>@(copy.AcquisitionDate?.ToString("dd/MM/yyyy") ?? "—")</dd>
                     <dt>Giá nhập</dt><dd>@(copy.AcquisitionPrice?.ToString("N0") ?? "—")</dd>
                     <dt>Ghi chú</dt><dd>@(copy.Notes ?? "—")</dd>
                 </dl>
             </details>
         </td>
+        <td class="au-cell-actions"><div class="member-actions">
+            <a asp-action="Edit" asp-route-id="@copy.BookCopyId" class="au-icon-btn" title="Sửa bản sao" aria-label="Sửa bản sao @copy.Barcode"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+            <a asp-action="Delete" asp-route-id="@copy.BookCopyId" class="au-icon-btn au-icon-btn--danger" title="Xóa bản sao" aria-label="Xóa bản sao @copy.Barcode"><i class="bi bi-trash3" aria-hidden="true"></i></a>
+        </div></td>
     </tr>
 }
                 </tbody>

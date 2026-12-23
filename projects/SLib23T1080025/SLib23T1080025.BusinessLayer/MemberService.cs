@@ -57,6 +57,20 @@ public class MemberService(IMemberRepository repository)
     }
 
     /// <summary>
+    /// Hồ sơ chi tiết kèm sách đang mượn, lịch sử, quá hạn và tiền phạt.
+    /// </summary>
+    public async Task<MemberDetailsDTO> GetDetailsAsync(int id)
+    {
+        if (id <= 0)
+        {
+            throw new ArgumentException("ID thành viên không hợp lệ.", nameof(id));
+        }
+
+        return await repository.GetDetailsAsync(id)
+            ?? throw new KeyNotFoundException("Không tìm thấy thành viên.");
+    }
+
+    /// <summary>
     /// Thêm mới thành viên. Gán MemberStatus = Active, ExpiredAt = null; RegisteredAt để database mặc định (LOCALTIMESTAMP).
     /// Trùng Mã thành viên bị ràng buộc UNIQUE của database ném lỗi (không bắt trong service).
     /// Không inject MemberTypeService; ràng buộc FK MemberTypeId được database guardian.

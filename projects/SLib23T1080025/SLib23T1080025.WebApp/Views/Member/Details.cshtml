@@ -1,0 +1,129 @@
+@model SLib23T1080025.Models.DTOs.MemberDetailsDTO
+@{
+    ViewData["Title"] = "Chi tiết độc giả";
+    var m = Model.Member;
+    string StatusText(string s) => s switch
+    {
+        "Active" => "Đang hoạt động",
+        "Suspended" => "Đang khóa",
+        "Expired" => "Hết hạn",
+        "Closed" => "Đã đóng",
+        _ => s
+    };
+    string ItemText(string s) => s switch
+    {
+        "Borrowed" => "Đang mượn",
+        "Returned" => "Đã trả",
+        "Lost" => "Đã mất",
+        _ => s
+    };
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/member.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/operations.css" asp-append-version="true" />
+}
+<div class="au-page">
+    <div class="op-copy-head">
+        <div>
+            <h2>@m.FullName</h2>
+            <p>@m.MemberCode · @(m.MemberTypeName ?? "Chưa phân loại") · @StatusText(m.MemberStatus)
+               · Hết hạn thẻ: @(m.ExpiredAt?.ToString("dd/MM/yyyy") ?? "—")</p>
+        </div>
+        <div class="member-actions">
+            <a asp-action="Index" class="au-btn au-btn--ghost"><i class="bi bi-arrow-left" aria-hidden="true"></i> Danh sách</a>
+            <a asp-action="Edit" asp-route-id="@m.MemberId" class="au-btn au-btn--ghost"><i class="bi bi-pencil" aria-hidden="true"></i> Sửa hồ sơ</a>
+            <a asp-controller="Borrowing" asp-action="Index" asp-route-memberId="@m.MemberId" asp-route-memberKeyword="@m.MemberCode" class="au-btn au-btn--primary"><i class="bi bi-journal-arrow-up" aria-hidden="true"></i> Mượn sách</a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="au-alert member-message" role="status"><i class="bi bi-check-circle" aria-hidden="true"></i><p>@success</p></div>
+    }
+    @if (Model.BlockedReason is not null)
+    {
+        <div class="au-alert au-alert--warn" role="alert">
+            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+            <p><strong>Chưa mượn tiếp được:</strong> @Model.BlockedReason</p>
+        </div>
+    }
+
+    <section class="op-stat-grid" aria-label="Tổng quan mượn sách">
+        <div class="op-stat"><span>Đang mượn</span><strong>@Model.ActiveItemCount / @Model.MaxActiveLoans cuốn</strong><small>Còn được mượn @Model.RemainingQuota cuốn · hạn @Model.LoanPeriodDays ngày</small></div>
+        <div class="op-stat @(Model.OverdueItemCount > 0 ? "op-stat--danger" : "")"><span>Quá hạn</span><strong>@Model.OverdueItemCount cuốn</strong><small>Phạt dự kiến @Model.CurrentFine.ToString("N0")đ</small></div>
+        <div class="op-stat"><span>Lịch sử</span><strong>@Model.TotalLoanCount phiếu</strong><small>Đã trả/mất @Model.ReturnedItemCount cuốn</small></div>
+        <div class="op-stat"><span>Phạt đã phát sinh</span><strong>@Model.HistoricalFine.ToString("N0")đ</strong><small>2.000đ / ngày / cuốn quá hạn</small></div>
+    </section>
+
+    <section class="au-panel" aria-label="Hồ sơ độc giả">
+        <dl class="au-record-list">
+            <dt>Điện thoại</dt><dd>@(m.Phone ?? "—")</dd>
+            <dt>Email</dt><dd>@(m.Email ?? "—")</dd>
+            <dt>Ngày sinh</dt><dd>@(m.DateOfBirth?.ToString("dd/MM/yyyy") ?? "—")</dd>
+            <dt>Cơ quan / trường</dt><dd>@(m.Organization ?? "—")</dd>
+            <dt>Địa chỉ</dt><dd>@(m.Address ?? "—")</dd>
+            <dt>Ngày đăng ký</dt><dd>@m.RegisteredAt.ToString("dd/MM/yyyy")</dd>
+            <dt>Ghi chú</dt><dd>@(m.Notes ?? "—")</dd>
+        </dl>
+    </section>
+
+    <section class="au-panel" aria-label="Sách đang mượn">
+        <h3>Sách đang mượn (@Model.ActiveItemCount)</h3>
+        @if (Model.CurrentLoans.Count == 0)
+        {
+            <div class="au-empty"><div class="au-empty-mark"><i class="bi bi-journal-check" aria-hidden="true"></i></div>
+            <h2>Không có sách đang mượn</h2><p>Độc giả hiện không giữ cuốn sách nào.</p></div>
+        }
+        else
+        {
+            <div class="au-table-wrap"><table class="au-table">
+                <thead><tr><th>Sách</th><th>Mã vạch</th><th>Phiếu</th><th>Ngày mượn</th><th>Hạn trả</th><th>Quá hạn / phạt dự kiến</th><th><span class="visually-hidden">Thao tác</span></th></tr></thead>
+                <tbody>
+                @foreach (var item in Model.CurrentLoans)
+                {
+                    <tr>
+                        <td data-label="Sách"><strong>@item.Title</strong></td>
+                        <td data-label="Mã vạch">@item.Barcode</td>
+                        <td data-label="Phiếu">@item.LoanCode</td>
+                        <td data-label="Ngày mượn">@item.BorrowedAt.ToString("dd/MM/yyyy")</td>
+                        <td data-label="Hạn trả">@item.DueAt.ToString("dd/MM/yyyy")</td>
+                        <td data-label="Quá hạn">@(item.IsOverdue ? $"Quá hạn {item.OverdueDays} ngày · {item.Fine:N0}đ" : "Đúng hạn")</td>
+                        <td><a asp-controller="Returns" asp-action="Index" asp-route-keyword="@item.Barcode" class="au-btn au-btn--ghost">Trả sách</a></td>
+                    </tr>
+                }
+                </tbody>
+            </table></div>
+        }
+    </section>
+
+    <section class="au-panel" aria-label="Lịch sử mượn trả">
+        <h3>Lịch sử mượn trả (@Model.History.Count cuốn)</h3>
+        @if (Model.History.Count == 0)
+        {
+            <div class="au-empty"><div class="au-empty-mark"><i class="bi bi-clock-history" aria-hidden="true"></i></div>
+            <h2>Chưa có lịch sử mượn</h2><p>Độc giả chưa từng mượn sách.</p></div>
+        }
+        else
+        {
+            <div class="au-table-wrap"><table class="au-table">
+                <thead><tr><th>Sách</th><th>Mã vạch</th><th>Phiếu</th><th>Mượn</th><th>Hạn trả</th><th>Trả</th><th>Trạng thái</th><th>Phạt</th></tr></thead>
+                <tbody>
+                @foreach (var item in Model.History)
+                {
+                    <tr>
+                        <td data-label="Sách"><strong>@item.Title</strong></td>
+                        <td data-label="Mã vạch">@item.Barcode</td>
+                        <td data-label="Phiếu">@item.LoanCode</td>
+                        <td data-label="Mượn">@item.BorrowedAt.ToString("dd/MM/yyyy")</td>
+                        <td data-label="Hạn trả">@item.DueAt.ToString("dd/MM/yyyy")</td>
+                        <td data-label="Trả">@(item.ReturnedAt?.ToString("dd/MM/yyyy") ?? "—")</td>
+                        <td data-label="Trạng thái">@ItemText(item.ItemStatus)@(item.IsOverdue ? $" · quá hạn {item.OverdueDays} ngày" : "")</td>
+                        <td data-label="Phạt">@(item.Fine > 0 ? $"{item.Fine:N0}đ" : "—")</td>
+                    </tr>
+                }
+                </tbody>
+            </table></div>
+        }
+    </section>
+</div>

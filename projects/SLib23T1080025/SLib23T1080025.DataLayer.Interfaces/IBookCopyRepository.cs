@@ -1,21 +1,35 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using SLib23T1080025.Models.DTOs;
+using SLib23T1080025.Models.Entities;
 
 namespace SLib23T1080025.DataLayer.Interfaces
 {
     /// <summary>
-    /// Giao diện hợp đồng truy xuất dữ liệu chỉ đọc cho thực thể Bản sao sách (BookCopies).
-    /// Chỉ cung cấp truy vấn danh sách bản sao theo đầu sách, không có thao tác ghi dữ liệu.
+    /// Hợp đồng dữ liệu Bản sao sách (BookCopies): danh sách theo đầu sách,
+    /// chi tiết, thêm, sửa barcode/vị trí/trạng thái/tình trạng và xóa có kiểm tra lịch sử.
     /// </summary>
     public interface IBookCopyRepository
     {
-        /// <summary>
-        /// Lấy toàn bộ bản sao thuộc một đầu sách, kèm tên vị trí lưu trữ.
-        /// </summary>
-        /// <param name="bookId">Mã đầu sách (Books.BookId).</param>
-        /// <returns>Tập hợp bản sao; rỗng nếu đầu sách không có bản sao.</returns>
         Task<IEnumerable<BookCopyDTO>> ListByBookAsync(int bookId);
+
+        /// <summary>Chi tiết một bản sao kèm đầu sách, vị trí và phiếu đang mượn.</summary>
+        Task<BookCopyDTO?> GetAsync(int bookCopyId);
+
         Task<int> AddAsync(int bookId, string barcode);
+
+        /// <summary>Thêm bản sao kèm vị trí, trạng thái và tình trạng ban đầu.</summary>
+        Task<int> AddAsync(BookCopy data);
+
+        /// <summary>Cập nhật barcode, vị trí, ngày/giá nhập, tình trạng, trạng thái và ghi chú.</summary>
+        Task<bool> UpdateAsync(BookCopy data);
+
+        /// <summary>Barcode đã tồn tại ở bản sao khác chưa.</summary>
+        Task<bool> BarcodeExistsAsync(string barcode, int excludeBookCopyId);
+
+        /// <summary>Bản sao đã có lịch sử mượn chưa.</summary>
+        Task<bool> IsUsedAsync(int bookCopyId);
+
+        Task<bool> DeleteAsync(int bookCopyId);
     }
 }

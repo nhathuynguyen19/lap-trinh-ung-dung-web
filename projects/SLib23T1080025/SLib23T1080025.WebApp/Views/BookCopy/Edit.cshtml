@@ -1,0 +1,94 @@
+@model SLib23T1080025.Models.DTOs.BookCopyDTO
+@{
+    ViewData["Title"] = "Sửa bản sao sách";
+    var locations = ViewData["Locations"] as IEnumerable<SLib23T1080025.Models.Entities.Location>
+        ?? Enumerable.Empty<SLib23T1080025.Models.Entities.Location>();
+    var statuses = new[]
+    {
+        ("Available", "Sẵn sàng cho mượn"),
+        ("Reserved", "Đã đặt trước"),
+        ("Lost", "Đã mất"),
+        ("Withdrawn", "Đã rút khỏi lưu thông"),
+        ("OnLoan", "Đang mượn (chỉ qua phiếu mượn)")
+    };
+    var conditions = new[]
+    {
+        ("New", "Mới"), ("Good", "Tốt"), ("Fair", "Khá / cũ"), ("Damaged", "Hư hỏng")
+    };
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/operations.css" asp-append-version="true" />
+}
+<div class="au-page au-narrow">
+    <div class="op-copy-head">
+        <div><h2>Sửa bản sao: @Model.Barcode</h2><p>@(Model.BookTitle ?? "Đầu sách") · Mã bản sao #@Model.BookCopyId</p></div>
+        <a asp-action="Index" asp-route-bookId="@Model.BookId" class="au-btn au-btn--ghost"><i class="bi bi-arrow-left" aria-hidden="true"></i> Danh sách bản sao</a>
+    </div>
+
+    @if (Model.IsOnLoan)
+    {
+        <div class="au-alert au-alert--warn" role="alert">
+            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+            <p>Bản sao đang được mượn theo phiếu <strong>@Model.ActiveLoanCode</strong>. Không đổi trạng thái thủ công được; hãy trả sách trước.</p>
+        </div>
+    }
+
+    <form asp-action="Edit" asp-route-id="@Model.BookCopyId" method="post" class="au-form">
+        <input type="hidden" asp-for="BookCopyId" />
+        <div asp-validation-summary="All" class="au-validation" role="alert"></div>
+        <div class="au-form-grid">
+            <div class="au-field">
+                <label asp-for="Barcode">Mã vạch <span class="au-req">*</span></label>
+                <input asp-for="Barcode" class="au-control" required maxlength="50" autocomplete="off" />
+                <span class="au-hint">Duy nhất trong toàn thư viện.</span>
+            </div>
+            <div class="au-field">
+                <label asp-for="LocationId">Vị trí lưu trữ</label>
+                <select asp-for="LocationId" class="au-control">
+                    <option value="">Chưa chỉ định</option>
+                    @foreach (var location in locations)
+                    {
+                        <option value="@location.LocationId" selected="@(Model.LocationId == location.LocationId)">@location.LocationCode — @location.LocationName</option>
+                    }
+                </select>
+            </div>
+            <div class="au-field">
+                <label asp-for="CopyStatus">Trạng thái lưu thông</label>
+                <select asp-for="CopyStatus" class="au-control">
+                    @foreach (var (value, text) in statuses)
+                    {
+                        <option value="@value" selected="@(Model.CopyStatus == value)"
+                                disabled="@(value == "OnLoan" && !Model.IsOnLoan)">@text</option>
+                    }
+                </select>
+            </div>
+            <div class="au-field">
+                <label asp-for="CopyCondition">Tình trạng vật lý</label>
+                <select asp-for="CopyCondition" class="au-control">
+                    @foreach (var (value, text) in conditions)
+                    {
+                        <option value="@value" selected="@(Model.CopyCondition == value)">@text</option>
+                    }
+                </select>
+            </div>
+            <div class="au-field">
+                <label asp-for="AcquisitionDate">Ngày nhập</label>
+                <input asp-for="AcquisitionDate" type="date" class="au-control" />
+            </div>
+            <div class="au-field">
+                <label asp-for="AcquisitionPrice">Giá nhập (đ)</label>
+                <input asp-for="AcquisitionPrice" type="number" min="0" step="1000" class="au-control" />
+            </div>
+            <div class="au-field">
+                <label asp-for="Notes">Ghi chú</label>
+                <textarea asp-for="Notes" class="au-control" rows="3" maxlength="500"></textarea>
+            </div>
+        </div>
+        <div class="au-form-actions">
+            <span class="au-form-spacer"></span>
+            <a asp-action="Index" asp-route-bookId="@Model.BookId" class="au-btn au-btn--ghost">Hủy</a>
+            <button type="submit" class="au-btn au-btn--primary"><i class="bi bi-check-lg" aria-hidden="true"></i> Lưu bản sao</button>
+        </div>
+    </form>
+</div>
