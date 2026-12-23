@@ -438,7 +438,7 @@ namespace SLib23T1080025.BusinessLayer
                 throw new Exception("Đường dẫn ảnh bìa không được vượt quá 500 ký tự.");
 
             if (data.PublicationYear.HasValue
-                && (data.PublicationYear.Value < 1000 || data.PublicationYear.Value > 9999))
+                && (data.PublicationYear.Value < 1000 || data.PublicationYear.Value > DateTime.Now.Year + 1))
                 throw new Exception("Năm xuất bản phải từ 1000 đến 9999.");
 
             if (data.PageCount.HasValue && data.PageCount.Value <= 0)
