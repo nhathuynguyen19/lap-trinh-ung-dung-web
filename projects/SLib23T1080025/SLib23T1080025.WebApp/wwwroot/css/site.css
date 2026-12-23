@@ -216,3 +216,4 @@ body {
 a { color: var(--slib-ink); }
 a:hover { color: #000; }
 .app-breadcrumb a { color: var(--slib-ink-2); text-decoration: underline; text-underline-offset: 2px; }
+.table td:first-child,.table th:first-child{min-width:180px;word-break:normal;overflow-wrap:break-word}
