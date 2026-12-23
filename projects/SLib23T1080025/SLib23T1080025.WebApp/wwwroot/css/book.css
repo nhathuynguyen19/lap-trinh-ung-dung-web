@@ -620,3 +620,19 @@ textarea.bk-control {
     .bk-table thead th:last-child,
     .bk-table tbody td:last-child { padding-right: 16px; }
 }
+
+
+/* Searchable assignment picker (Book Create) */
+.bk-picker-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bk-picker{min-width:0}
+.bk-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.bk-picker-head h3{margin:0;font-size:14px;font-weight:700}
+.bk-picker-count{color:#475569;font-size:12.5px;font-weight:600;white-space:nowrap}
+.bk-picker-list{max-height:240px;overflow:auto;margin-top:10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+.bk-picker-option{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 12px;border-bottom:1px solid #eef2f7;cursor:pointer;font-size:13.5px}
+.bk-picker-option:last-child{border-bottom:0}
+.bk-picker-option:hover{background:#f8fafc}
+.bk-picker-option:has(input:checked){background:#eff6ff;font-weight:600}
+.bk-picker-option input{width:18px;height:18px;flex:0 0 auto;accent-color:#2563eb}
+.bk-picker-empty{margin:0;padding:16px;color:#475569;font-size:13px;line-height:1.5}
+@media(max-width:760px){.bk-picker-grid{grid-template-columns:1fr}}

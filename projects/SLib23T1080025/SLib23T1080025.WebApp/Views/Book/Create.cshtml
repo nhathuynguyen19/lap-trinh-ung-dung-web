@@ -9,7 +9,7 @@
         <i class="bi bi-info-circle" aria-hidden="true"></i>
         <div>
             <strong>Thêm đầu sách mới.</strong>
-            <p class="mb-0">Nhập tiêu đề (bắt buộc), chọn nhà xuất bản/ngôn ngữ, rồi nhấn lưu.</p>
+            <p class="mb-0">Nhập tiêu đề, tìm và gán tác giả/phân loại ngay tại đây; không cần lưu rồi mới sửa.</p>
         </div>
     </div>
 
@@ -55,8 +55,61 @@
             </div>
         </fieldset>
 
+
         <fieldset class="bk-fieldset">
-            <details>
+            <legend>Tác giả và phân loại</legend>
+            <p class="bk-hint">Tìm theo tên, tích chọn nhiều mục. Lựa chọn được giữ nguyên nếu biểu mẫu báo lỗi.</p>
+            <div class="bk-picker-grid">
+                <section class="bk-picker" data-picker aria-labelledby="create-author-picker-title">
+                    <div class="bk-picker-head">
+                        <h3 id="create-author-picker-title">Tác giả</h3>
+                        <span class="bk-picker-count" data-picker-count aria-live="polite">0 đã chọn</span>
+                    </div>
+                    <label class="visually-hidden" for="create-author-search">Tìm tác giả</label>
+                    <input id="create-author-search" type="search" class="bk-control" placeholder="Tìm tác giả…" autocomplete="off" data-picker-search />
+                    <div class="bk-picker-list" role="group" aria-label="Danh sách tác giả">
+                        @foreach (var author in ViewBag.Authors)
+                        {
+                            var authorId = $"create-author-{author.AuthorId}";
+                            <label class="bk-picker-option" for="@authorId" data-picker-option data-search="@author.AuthorName">
+                                <input id="@authorId" type="checkbox" name="assignedAuthors" value="@author.AuthorId" checked="@(ViewBag.SelectedAuthorIds.Contains(author.AuthorId) ? "checked" : null)" />
+                                <span>@author.AuthorName</span>
+                            </label>
+                        }
+                        <p class="bk-picker-empty" data-picker-empty hidden>Không tìm thấy tác giả phù hợp. Thử từ khóa khác hoặc nhập tên mới bên dưới.</p>
+                    </div>
+                    <div class="bk-field mt-3">
+                        <label for="create-new-author">Tác giả mới (nếu chưa có)</label>
+                        <input id="create-new-author" name="newAuthorName" type="text" class="bk-control" maxlength="200" value="@ViewBag.NewAuthorName" placeholder="Nhập tên tác giả mới" />
+                        <p class="bk-hint">Khi lưu sách, tác giả này sẽ được tạo và gán luôn. Nếu đã tồn tại, hệ thống dùng lại bản ghi cũ.</p>
+                    </div>
+                </section>
+
+                <section class="bk-picker" data-picker aria-labelledby="create-category-picker-title">
+                    <div class="bk-picker-head">
+                        <h3 id="create-category-picker-title">Phân loại sách</h3>
+                        <span class="bk-picker-count" data-picker-count aria-live="polite">0 đã chọn</span>
+                    </div>
+                    <label class="visually-hidden" for="create-category-search">Tìm phân loại</label>
+                    <input id="create-category-search" type="search" class="bk-control" placeholder="Tìm phân loại…" autocomplete="off" data-picker-search />
+                    <div class="bk-picker-list" role="group" aria-label="Danh sách phân loại">
+                        @foreach (var category in ViewBag.Categories)
+                        {
+                            var categoryId = $"create-category-{category.CategoryId}";
+                            <label class="bk-picker-option" for="@categoryId" data-picker-option data-search="@category.CategoryName">
+                                <input id="@categoryId" type="checkbox" name="assignedCategories" value="@category.CategoryId" checked="@(ViewBag.SelectedCategoryIds.Contains(category.CategoryId) ? "checked" : null)" />
+                                <span>@category.CategoryName</span>
+                            </label>
+                        }
+                        <p class="bk-picker-empty" data-picker-empty hidden>Không tìm thấy phân loại phù hợp. Thử từ khóa khác.</p>
+                    </div>
+                    <p class="bk-hint">Chưa có phân loại cần dùng? <a href="~/Category/Create" target="_blank" rel="noopener">Thêm phân loại trong thẻ mới</a>, rồi tải lại trang này.</p>
+                </section>
+            </div>
+        </fieldset>
+
+        <fieldset class="bk-fieldset">
+            <details @(ViewData.ModelState.IsValid ? null : "open")>
                 <summary>Thông tin bổ sung</summary>
                 <div class="bk-grid mt-3">
                     <div class="bk-field">
@@ -112,4 +165,35 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/book.css" asp-append-version="true" />
+}
+
+@section Scripts {
+<script>
+(() => {
+  const normalize = value => (value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  document.querySelectorAll('[data-picker]').forEach(picker => {
+    const search = picker.querySelector('[data-picker-search]');
+    const options = [...picker.querySelectorAll('[data-picker-option]')];
+    const empty = picker.querySelector('[data-picker-empty]');
+    const count = picker.querySelector('[data-picker-count]');
+    const updateCount = () => {
+      const selected = options.filter(option => option.querySelector('input').checked).length;
+      count.textContent = `${selected} đã chọn`;
+    };
+    const filter = () => {
+      const term = normalize(search.value);
+      let visible = 0;
+      options.forEach(option => {
+        const show = !term || normalize(option.dataset.search).includes(term);
+        option.hidden = !show;
+        if (show) visible++;
+      });
+      empty.hidden = visible !== 0;
+    };
+    search.addEventListener('input', filter);
+    picker.addEventListener('change', updateCount);
+    updateCount(); filter();
+  });
+})();
+</script>
 }
