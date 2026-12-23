@@ -19,6 +19,24 @@
 
     <form asp-controller="Publisher" asp-action="Delete" asp-route-id="@Model.PublisherId" method="post">
         <div asp-validation-summary="All" class="au-validation" role="alert"></div>
+    @{
+        var usageCount = ViewData["UsageCount"] as int? ?? 0;
+        var secondaryUsageCount = ViewData["SecondaryUsageCount"] as int? ?? 0;
+        var deleteBlocked = (usageCount > 0);
+    }
+    @if (deleteBlocked)
+    {
+        <div class="au-validation" role="alert">
+            Không thể xóa nhà xuất bản này vì đang có <strong>@usageCount đầu sách</strong>
+            @if (secondaryUsageCount > 0) { <span>và <strong>@secondaryUsageCount đang hoạt động</strong></span> }.
+            Hãy chuyển các mục liên quan sang danh mục khác hoặc ngừng hoạt động thay vì xóa.
+        </div>
+    }
+    else
+    {
+        <div class="au-alert" role="status"><p>Nhà xuất bản này chưa được sử dụng nên có thể xóa.</p></div>
+    }
+
 
         <dl class="au-record-list">
             <dt>Mã nhà xuất bản</dt>
@@ -52,7 +70,7 @@
             <span class="au-form-note">Kiểm tra thông tin trước khi xác nhận.</span>
             <span class="au-form-spacer"></span>
             <a asp-action="Index" class="au-btn au-btn--ghost">Trở lại</a>
-            <button type="submit" class="au-btn au-btn--danger">Xác nhận xóa</button>
+            <button type="submit" class="au-btn au-btn--danger" disabled="@deleteBlocked">Xác nhận xóa</button>
         </div>
     </form>
 </div>

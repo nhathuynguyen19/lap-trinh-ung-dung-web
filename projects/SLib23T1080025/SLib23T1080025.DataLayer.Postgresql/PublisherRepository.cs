@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Dapper;
 using SLib23T1080025.DataLayer.Interfaces;
+using SLib23T1080025.Models.DTOs;
 using SLib23T1080025.Models.Entities;
 
 namespace SLib23T1080025.DataLayer.Postgresql
@@ -90,5 +91,51 @@ namespace SLib23T1080025.DataLayer.Postgresql
             var count = await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
             return count > 0;
         }
+        public async Task<IEnumerable<PublisherDTO>> SearchAsync(string? search, string? sort)
+        {
+            var orderBy = sort switch
+            {
+                "usage" => "\"UsageCount\" DESC, p.\"PublisherName\" ASC",
+                "status" => "p.\"IsActive\" DESC, p.\"PublisherName\" ASC",
+                "newest" => "p.\"CreatedAt\" DESC",
+                "name-desc" => "p.\"PublisherName\" DESC",
+                _ => "p.\"PublisherName\" ASC"
+            };
+            var sql = $@"
+                SELECT p.""PublisherId"", p.""PublisherName"", p.""Address"", p.""Phone"", p.""Email"", p.""Website"", p.""IsActive"", p.""CreatedAt"",
+                       COUNT(DISTINCT b.""BookId"") AS ""UsageCount"",
+                       COUNT(DISTINCT CASE WHEN b.""IsActive"" THEN b.""BookId"" END) AS ""SecondaryUsageCount""
+                FROM ""Publishers"" p
+                LEFT JOIN ""Books"" b ON b.""PublisherId"" = p.""PublisherId""
+                WHERE (@Search = '' OR p.""PublisherName"" ILIKE @Pattern OR p.""Address"" ILIKE @Pattern OR p.""Phone"" ILIKE @Pattern OR p.""Email"" ILIKE @Pattern OR p.""Website"" ILIKE @Pattern OR CAST(p.""PublisherId"" AS text) = @Search)
+                GROUP BY p.""PublisherId"", p.""PublisherName"", p.""Address"", p.""Phone"", p.""Email"", p.""Website"", p.""IsActive"", p.""CreatedAt""
+                ORDER BY {orderBy};";
+            using var connection = _dbHelper.GetConnection();
+            var keyword = search?.Trim() ?? string.Empty;
+            return await connection.QueryAsync<PublisherDTO>(sql, new { Search = keyword, Pattern = "%" + keyword + "%" });
+        }
+
+        public async Task<int> UsageCountAsync(int id)
+        {
+            const string sql = @"
+                SELECT COUNT(DISTINCT b.""BookId"")
+                FROM ""Publishers"" p
+                LEFT JOIN ""Books"" b ON b.""PublisherId"" = p.""PublisherId""
+                WHERE p.""PublisherId"" = @Id;";
+            using var connection = _dbHelper.GetConnection();
+            return await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
+        }
+
+        public async Task<int> SecondaryUsageCountAsync(int id)
+        {
+            const string sql = @"
+                SELECT COUNT(DISTINCT CASE WHEN b.""IsActive"" THEN b.""BookId"" END)
+                FROM ""Publishers"" p
+                LEFT JOIN ""Books"" b ON b.""PublisherId"" = p.""PublisherId""
+                WHERE p.""PublisherId"" = @Id;";
+            using var connection = _dbHelper.GetConnection();
+            return await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
+        }
+
     }
 }

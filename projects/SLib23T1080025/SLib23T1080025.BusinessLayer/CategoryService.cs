@@ -1,4 +1,5 @@
 using SLib23T1080025.DataLayer.Interfaces;
+using SLib23T1080025.Models.DTOs;
 using SLib23T1080025.Models.Entities;
 
 namespace SLib23T1080025.BusinessLayer;
@@ -6,6 +7,10 @@ namespace SLib23T1080025.BusinessLayer;
 public class CategoryService(ICategoryRepository repository)
 {
     public Task<IEnumerable<Category>> ListAsync() => repository.ListAsync();
+    public Task<IEnumerable<CategoryDTO>> SearchAsync(string? search, string? sort) =>
+        repository.SearchAsync(search?.Trim(), CatalogText.NormalizeSort(sort));
+    public async Task<int> UsageCountAsync(int id) { await GetAsync(id); return await repository.UsageCountAsync(id); }
+    public async Task<int> SecondaryUsageCountAsync(int id) { await GetAsync(id); return await repository.SecondaryUsageCountAsync(id); }
 
     public async Task<Category> GetAsync(int id) =>
         id > 0
@@ -35,9 +40,12 @@ public class CategoryService(ICategoryRepository repository)
     {
         await GetAsync(id);
 
-        if (await repository.InUsedAsync(id))
+        var usage = await repository.UsageCountAsync(id);
+        var children = await repository.SecondaryUsageCountAsync(id);
+        if (usage > 0 || children > 0)
         {
-            throw new InvalidOperationException("Không thể xóa dữ liệu đang được sử dụng.");
+            throw new CatalogValidationException(nameof(Category.CategoryName),
+                $"Không thể xóa thể loại đang có {usage} đầu sách và {children} thể loại con. Hãy chuyển sách/thể loại con sang mục khác hoặc ngừng hoạt động thay vì xóa.");
         }
 
         return await repository.DeleteAsync(id);
@@ -49,7 +57,7 @@ public class CategoryService(ICategoryRepository repository)
 
         if (string.IsNullOrWhiteSpace(data.CategoryName))
         {
-            throw new ArgumentException("Tên không được để trống.");
+            throw new CatalogValidationException(nameof(Category.CategoryName), "Tên thể loại không được để trống.");
         }
 
         data.CategoryName = data.CategoryName.Trim();
@@ -67,14 +75,18 @@ public class CategoryService(ICategoryRepository repository)
         {
             if (!visited.Add(parent.Value))
             {
-                throw new ArgumentException("Thể loại cha tạo vòng lặp.");
+                throw new CatalogValidationException(nameof(Category.ParentCategoryId), "Thể loại cha tạo vòng lặp. Hãy chọn thể loại cha khác.");
             }
 
             var item = await repository.GetAsync(parent.Value)
-                ?? throw new ArgumentException("Thể loại cha không tồn tại.");
+                ?? throw new CatalogValidationException(nameof(Category.ParentCategoryId), "Thể loại cha không tồn tại.");
             parent = item.ParentCategoryId;
         }
 
+        if ((await repository.ListAsync()).Any(x => x.CategoryId != data.CategoryId
+                && x.ParentCategoryId == data.ParentCategoryId
+                && CatalogText.Same(x.CategoryName, data.CategoryName)))
+            throw new CatalogValidationException(nameof(Category.CategoryName), "Tên thể loại đã tồn tại trong cùng thể loại cha. Hãy đổi tên hoặc chọn thể loại cha khác.");
         System.ComponentModel.DataAnnotations.Validator.ValidateObject(
             data,
             new System.ComponentModel.DataAnnotations.ValidationContext(data),

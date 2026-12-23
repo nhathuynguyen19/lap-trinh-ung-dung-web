@@ -16,6 +16,12 @@
 /* Toolbar ------------------------------------------------------------------ */
 .au-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .au-toolbar-spacer { flex: 1 1 auto; }
+.au-sort { display: inline-flex; align-items: center; gap: 8px; color: var(--au-ink-2); font-size: 13px; font-weight: 600; }
+.au-sort select { min-height: 44px; padding: 0 34px 0 10px; border: 1px solid var(--au-line-2); border-radius: 6px; background: var(--au-bg); color: var(--au-ink); font-size: 13.5px; }
+.au-sort select:focus { outline: none; border-color: var(--au-ink); box-shadow: 0 0 0 3px rgba(25, 27, 32, 0.08); }
+.au-usage { display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 1.25; }
+.au-usage strong { font-size: 15px; }
+.au-usage small { color: var(--au-ink-3); font-size: 11.5px; white-space: nowrap; }
 .au-search { position: relative; flex: 1 1 280px; max-width: 420px; }
 .au-search > .bi {
   position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
@@ -43,7 +49,7 @@
 .au-btn--ghost:hover { background: var(--au-bg-2); color: var(--au-ink); }
 .au-btn--danger { background: var(--au-danger); color: #fff; }
 .au-btn--danger:hover { background: #8c2323; color: #fff; }
-.au-page a:focus-visible, .au-page button:focus-visible {
+.au-page a:focus-visible, .au-page button:focus-visible, .au-page select:focus-visible {
   outline: 2px solid var(--au-ink); outline-offset: 2px;
 }
 

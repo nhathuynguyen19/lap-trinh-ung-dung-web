@@ -1,4 +1,5 @@
 using SLib23T1080025.DataLayer.Interfaces;
+using SLib23T1080025.Models.DTOs;
 using SLib23T1080025.Models.Entities;
 
 namespace SLib23T1080025.BusinessLayer;
@@ -6,6 +7,10 @@ namespace SLib23T1080025.BusinessLayer;
 public class MemberTypeService(IMemberTypeRepository repository)
 {
     public Task<IEnumerable<MemberType>> ListAsync() => repository.ListAsync();
+    public Task<IEnumerable<MemberTypeDTO>> SearchAsync(string? search, string? sort) =>
+        repository.SearchAsync(search?.Trim(), CatalogText.NormalizeSort(sort));
+    public async Task<int> UsageCountAsync(int id) { await GetAsync(id); return await repository.UsageCountAsync(id); }
+    public async Task<int> SecondaryUsageCountAsync(int id) { await GetAsync(id); return await repository.SecondaryUsageCountAsync(id); }
 
     public async Task<MemberType> GetAsync(int id) =>
         id > 0
@@ -35,9 +40,11 @@ public class MemberTypeService(IMemberTypeRepository repository)
     {
         await GetAsync(id);
 
-        if (await repository.InUsedAsync(id))
+        var usage = await repository.UsageCountAsync(id);
+        if (usage > 0)
         {
-            throw new InvalidOperationException("Không thể xóa dữ liệu đang được sử dụng.");
+            throw new CatalogValidationException(nameof(MemberType.TypeName),
+                $"Không thể xóa loại độc giả đang được {usage} độc giả sử dụng. Hãy chuyển các mục liên quan sang danh mục khác hoặc ngừng hoạt động thay vì xóa.");
         }
 
         return await repository.DeleteAsync(id);
@@ -49,26 +56,25 @@ public class MemberTypeService(IMemberTypeRepository repository)
 
         if (string.IsNullOrWhiteSpace(data.TypeName))
         {
-            throw new ArgumentException("Tên không được để trống.");
+            throw new CatalogValidationException(nameof(MemberType.TypeName), "Tên loại độc giả không được để trống.");
         }
 
         data.TypeName = data.TypeName.Trim();
         data.TypeName = data.TypeName?.Trim() ?? string.Empty;
         if (string.IsNullOrWhiteSpace(data.TypeName))
         {
-            throw new ArgumentException("Mã hoặc tên không được trống.");
+            throw new CatalogValidationException(nameof(MemberType.TypeName), "Tên loại độc giả không được để trống.");
         }
 
-        if ((await repository.ListAsync()).Any(x =>
-            x.MemberTypeId != data.MemberTypeId && x.TypeName == data.TypeName))
-        {
-            throw new ArgumentException("Mã hoặc tên đã tồn tại.");
-        }
+        if ((await repository.ListAsync()).Any(x => x.MemberTypeId != data.MemberTypeId && CatalogText.Same(x.TypeName, data.TypeName)))
+            throw new CatalogValidationException(nameof(MemberType.TypeName), "Tên loại độc giả đã tồn tại. Hãy chọn bản ghi hiện có hoặc đổi tên phân biệt.");
 
-        if (data.MaxActiveLoans < 0 || data.MaxRenewals < 0 || data.LoanPeriodDays <= 0)
-        {
-            throw new ArgumentException("Chính sách mượn không hợp lệ.");
-        }
+        if (data.MaxActiveLoans < 0)
+            throw new CatalogValidationException(nameof(MemberType.MaxActiveLoans), "Số sách mượn tối đa không được âm.");
+        if (data.LoanPeriodDays <= 0)
+            throw new CatalogValidationException(nameof(MemberType.LoanPeriodDays), "Thời hạn mượn phải lớn hơn 0 ngày.");
+        if (data.MaxRenewals < 0)
+            throw new CatalogValidationException(nameof(MemberType.MaxRenewals), "Số lần gia hạn tối đa không được âm.");
 
         System.ComponentModel.DataAnnotations.Validator.ValidateObject(
             data,

@@ -1,10 +1,11 @@
-@model IEnumerable<SLib23T1080025.Models.Entities.Language>
+@model IEnumerable<SLib23T1080025.Models.DTOs.LanguageDTO>
 
 @{
     ViewData["Title"] = "Danh sách ngôn ngữ";
     var languages = Model.ToList();
     var total = languages.Count;
     var search = ViewData["Search"] as string ?? string.Empty;
+    var sort = ViewData["Sort"] as string ?? "name";
 }
 
 @section Styles {
@@ -19,6 +20,17 @@
             <input id="au-search" name="search" type="search" value="@search"
                    placeholder="Tìm theo mã hoặc tên ngôn ngữ" autocomplete="off" />
         </div>
+        <button type="submit" class="au-btn au-btn--ghost">Tìm kiếm</button>
+        <label class="au-sort">
+            <span>Sắp xếp</span>
+            <select name="sort" aria-label="Sắp xếp ngôn ngữ" onchange="this.form.requestSubmit()">
+                <option value="name" selected="@(sort == "name")">Tên A–Z</option>
+                <option value="name-desc" selected="@(sort == "name-desc")">Tên Z–A</option>
+                <option value="usage" selected="@(sort == "usage")">Được sử dụng nhiều nhất</option>
+                <option value="status" selected="@(sort == "status")">Đang hoạt động trước</option>
+                <option value="newest" selected="@(sort == "newest")">Mới nhất</option>
+            </select>
+        </label>
         <button type="submit" class="au-btn au-btn--ghost">Tìm kiếm</button>
         <span class="au-toolbar-spacer"></span>
         <a asp-controller="Language" asp-action="Create" class="au-btn au-btn--primary">
@@ -67,6 +79,7 @@
                     <tr>
                         <th scope="col">Ngôn ngữ</th>
                         <th scope="col">Mã ngôn ngữ</th>
+                        <th scope="col" class="au-num">Đầu sách</th>
                         <th scope="col">Trạng thái</th>
                         <th scope="col" class="au-actions-col"><span class="visually-hidden">Thao tác</span></th>
                     </tr>
@@ -86,6 +99,9 @@
                                 </span>
                             </td>
                             <td data-label="Mã ngôn ngữ">@item.LanguageCode</td>
+                            <td data-label="Đầu sách" class="au-num">
+                                <span class="au-usage"><strong>@item.UsageCount</strong><small>@item.SecondaryUsageCount đang hoạt động</small></span>
+                            </td>
                             <td data-label="Trạng thái">
                                 @if (item.IsActive)
                                 {

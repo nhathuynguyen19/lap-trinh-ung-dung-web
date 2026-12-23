@@ -10,26 +10,15 @@ public class LocationController(
     LocationService service,
     ILogger<LocationController> logger) : Controller
 {
-    public async Task<IActionResult> Index(string? search)
+    public async Task<IActionResult> Index(string? search, string? sort)
     {
         search = search?.Trim();
+        sort = CatalogText.NormalizeSort(sort);
         ViewData["Search"] = search;
+        ViewData["Sort"] = sort;
 
-        var locations = await service.ListAsync();
+        var locations = await service.SearchAsync(search, sort);
 
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            locations = locations.Where(item => string.Join(" ",
-                item.LocationId,
-                item.LocationCode,
-                item.LocationName,
-                item.Floor,
-                item.Room,
-                item.Shelf,
-                item.Description,
-                item.IsActive ? "Hoạt động" : "Ngừng hoạt động")
-                .Contains(search, StringComparison.OrdinalIgnoreCase));
-        }
 
         return View(locations.ToList());
     }
@@ -38,6 +27,8 @@ public class LocationController(
     {
         try
         {
+            ViewData["UsageCount"] = await service.UsageCountAsync(id);
+            ViewData["SecondaryUsageCount"] = await service.SecondaryUsageCountAsync(id);
             return View(await service.GetAsync(id));
         }
         catch (KeyNotFoundException)
@@ -64,6 +55,8 @@ public class LocationController(
     {
         try
         {
+            ViewData["UsageCount"] = await service.UsageCountAsync(id);
+            ViewData["SecondaryUsageCount"] = await service.SecondaryUsageCountAsync(id);
             return View(await service.GetAsync(id));
         }
         catch (KeyNotFoundException)
@@ -84,13 +77,18 @@ public class LocationController(
         try
         {
             await service.AddAsync(data);
-            TempData["Success"] = "Đã thêm dữ liệu.";
+            TempData["Success"] = $"Đã thêm vị trí lưu trữ '{data.LocationName}'.";
             return RedirectToAction(nameof(Index));
+        }
+        catch (CatalogValidationException ex)
+        {
+            ModelState.AddModelError(ex.FieldName, ex.Message);
+            return View(data);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Thao tác danh mục thất bại");
-            ModelState.AddModelError("", "Không thể lưu. Kiểm tra dữ liệu và mã trùng.");
+            ModelState.AddModelError("", "Không thể lưu do lỗi hệ thống. Dữ liệu đã nhập được giữ nguyên, hãy thử lại.");
             return View(data);
         }
     }
@@ -113,12 +111,18 @@ public class LocationController(
         try
         {
             await service.UpdateAsync(data);
+            TempData["Success"] = $"Đã cập nhật vị trí lưu trữ '{data.LocationName}'."; 
             return RedirectToAction(nameof(Index));
+        }
+        catch (CatalogValidationException ex)
+        {
+            ModelState.AddModelError(ex.FieldName, ex.Message);
+            return View(data);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Thao tác danh mục thất bại");
-            ModelState.AddModelError("", "Không thể cập nhật. Kiểm tra dữ liệu.");
+            ModelState.AddModelError("", "Không thể cập nhật do lỗi hệ thống. Dữ liệu đã nhập được giữ nguyên, hãy thử lại.");
             return View(data);
         }
     }
@@ -128,15 +132,19 @@ public class LocationController(
     {
         try
         {
+            var item = await service.GetAsync(id);
             await service.DeleteAsync(id);
+            TempData["Success"] = $"Đã xóa vị trí lưu trữ '{item.LocationName}'."; 
             return RedirectToAction(nameof(Index));
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Thao tác danh mục thất bại");
-            ModelState.AddModelError("", "Không thể xóa dữ liệu đang được sử dụng hoặc không còn tồn tại.");
+            ModelState.AddModelError("", ex is CatalogValidationException ? ex.Message : "Không thể xóa do lỗi hệ thống hoặc dữ liệu không còn tồn tại.");
             try
             {
+                ViewData["UsageCount"] = await service.UsageCountAsync(id);
+                ViewData["SecondaryUsageCount"] = await service.SecondaryUsageCountAsync(id);
                 return View("Delete", await service.GetAsync(id));
             }
             catch (KeyNotFoundException)

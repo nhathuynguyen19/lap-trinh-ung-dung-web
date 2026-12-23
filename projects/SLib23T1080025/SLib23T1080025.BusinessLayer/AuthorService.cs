@@ -1,4 +1,5 @@
 using SLib23T1080025.DataLayer.Interfaces;
+using SLib23T1080025.Models.DTOs;
 using SLib23T1080025.Models.Entities;
 
 namespace SLib23T1080025.BusinessLayer
@@ -26,6 +27,10 @@ namespace SLib23T1080025.BusinessLayer
         {
             return _authorRepository.ListAsync();
         }
+        public Task<IEnumerable<AuthorDTO>> SearchAsync(string? search, string? sort) =>
+            _authorRepository.SearchAsync(search?.Trim(), CatalogText.NormalizeSort(sort));
+        public async Task<int> UsageCountAsync(int id) { await GetAsync(id); return await _authorRepository.UsageCountAsync(id); }
+        public async Task<int> SecondaryUsageCountAsync(int id) { await GetAsync(id); return await _authorRepository.SecondaryUsageCountAsync(id); }
 
         /// <summary>
         /// Lấy tác giả theo ID; ném ngoại lệ nếu ID không hợp lệ hoặc tác giả không tồn tại.
@@ -43,6 +48,7 @@ namespace SLib23T1080025.BusinessLayer
         public async Task<int> AddAsync(Author data)
         {
             ValidateAuthor(data);
+            await ValidateDuplicateAsync(data);
             int id = await _authorRepository.AddAsync(data);
             if (id <= 0)
                 throw new Exception("Không thể thêm tác giả.");
@@ -57,6 +63,7 @@ namespace SLib23T1080025.BusinessLayer
         {
             ValidateAuthor(data);
             await GetAsync(data.AuthorId);
+            await ValidateDuplicateAsync(data);
 
             if (!await _authorRepository.UpdateAsync(data))
                 throw new Exception("Không thể cập nhật tác giả.");
@@ -70,8 +77,10 @@ namespace SLib23T1080025.BusinessLayer
         public async Task<bool> DeleteAsync(int id)
         {
             await GetAsync(id);
-            if (await _authorRepository.InUsedAsync(id))
-                throw new Exception("Không thể xóa tác giả vì đang được sách tham chiếu.");
+            var usage = await _authorRepository.UsageCountAsync(id);
+            if (usage > 0)
+                throw new CatalogValidationException(nameof(Author.AuthorName),
+                    $"Không thể xóa tác giả đang được {usage} đầu sách tham chiếu. Hãy gỡ/chuyển liên kết tác giả hoặc ngừng hoạt động thay vì xóa.");
 
             if (!await _authorRepository.DeleteAsync(id))
                 throw new Exception("Không thể xóa tác giả.");
@@ -88,6 +97,17 @@ namespace SLib23T1080025.BusinessLayer
             return await _authorRepository.InUsedAsync(id);
         }
 
+        private async Task ValidateDuplicateAsync(Author data)
+        {
+            var duplicate = (await _authorRepository.ListAsync()).Any(x =>
+                x.AuthorId != data.AuthorId
+                && CatalogText.Same(x.AuthorName, data.AuthorName)
+                && x.BirthDate == data.BirthDate);
+            if (duplicate)
+                throw new CatalogValidationException(nameof(Author.AuthorName),
+                    "Đã có tác giả cùng tên và ngày sinh. Hãy kiểm tra lại để tránh tạo trùng; nếu là người khác, bổ sung ngày sinh phân biệt.");
+        }
+
         private static void ValidateId(int id)
         {
             if (id <= 0)
@@ -100,15 +120,15 @@ namespace SLib23T1080025.BusinessLayer
                 throw new Exception("Dữ liệu tác giả không được null.");
 
             if (string.IsNullOrWhiteSpace(data.AuthorName))
-                throw new Exception("Tên tác giả không được để trống.");
+                throw new CatalogValidationException(nameof(Author.AuthorName), "Tên tác giả không được để trống.");
 
             string authorName = data.AuthorName.Trim();
             if (authorName.Length > 200)
-                throw new Exception("Tên tác giả không được vượt quá 200 ký tự.");
+                throw new CatalogValidationException(nameof(Author.AuthorName), "Tên tác giả không được vượt quá 200 ký tự.");
 
             if (data.BirthDate.HasValue && data.DeathDate.HasValue
                 && data.DeathDate.Value < data.BirthDate.Value)
-                throw new Exception("Ngày mất không được trước ngày sinh.");
+                throw new CatalogValidationException(nameof(Author.DeathDate), "Ngày mất không được trước ngày sinh.");
 
             data.AuthorName = authorName;
         }

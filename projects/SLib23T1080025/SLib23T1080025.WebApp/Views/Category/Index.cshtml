@@ -1,4 +1,4 @@
-@model IEnumerable<SLib23T1080025.Models.Entities.Category>
+@model IEnumerable<SLib23T1080025.Models.DTOs.CategoryDTO>
 
 @{
     ViewData["Title"] = "Danh sách thể loại";
@@ -6,6 +6,7 @@
     var total = categories.Count;
     var activeCount = categories.Count(item => item.IsActive);
     var search = ViewData["Search"] as string ?? string.Empty;
+    var sort = ViewData["Sort"] as string ?? "name";
     var categoryNames = ViewData["CategoryNames"] as IReadOnlyDictionary<int, string>
         ?? new Dictionary<int, string>();
 }
@@ -22,6 +23,17 @@
             <input id="au-search" name="search" type="search" value="@search"
                    placeholder="Tìm theo mã, tên, thể loại cha hoặc mô tả" autocomplete="off" />
         </div>
+        <label class="au-sort">
+            <span>Sắp xếp</span>
+            <select name="sort" aria-label="Sắp xếp thể loại" onchange="this.form.requestSubmit()">
+                <option value="name" selected="@(sort == "name")">Tên A–Z</option>
+                <option value="name-desc" selected="@(sort == "name-desc")">Tên Z–A</option>
+                <option value="usage" selected="@(sort == "usage")">Được sử dụng nhiều nhất</option>
+                <option value="status" selected="@(sort == "status")">Đang hoạt động trước</option>
+                <option value="newest" selected="@(sort == "newest")">Mới nhất</option>
+            </select>
+        </label>
+        <button type="submit" class="au-btn au-btn--ghost">Tìm kiếm</button>
         <span class="au-toolbar-spacer"></span>
         <a asp-controller="Category" asp-action="Create" class="au-btn au-btn--primary">
             <i class="bi bi-plus-lg" aria-hidden="true"></i>
@@ -63,6 +75,7 @@
                         <th scope="col">Thể loại</th>
                         <th scope="col">Thể loại cha</th>
                         <th scope="col">Mô tả</th>
+                        <th scope="col" class="au-num">Đầu sách</th>
                         <th scope="col">Trạng thái</th>
                         <th scope="col" class="au-actions-col"><span class="visually-hidden">Thao tác</span></th>
                     </tr>
@@ -99,6 +112,9 @@
                                 </span>
                             </td>
                             <td data-label="Mô tả" class="@bioClass"><span class="au-bio-text">@description</span></td>
+                            <td data-label="Đầu sách" class="au-num">
+                                <span class="au-usage"><strong>@item.UsageCount</strong><small>@item.SecondaryUsageCount thể loại con</small></span>
+                            </td>
                             <td data-label="Trạng thái">
                                 @if (item.IsActive)
                                 {

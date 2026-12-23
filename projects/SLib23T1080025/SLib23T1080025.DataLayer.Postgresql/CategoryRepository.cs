@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Dapper;
 using SLib23T1080025.DataLayer.Interfaces;
+using SLib23T1080025.Models.DTOs;
 using SLib23T1080025.Models.Entities;
 
 namespace SLib23T1080025.DataLayer.Postgresql
@@ -88,5 +89,51 @@ namespace SLib23T1080025.DataLayer.Postgresql
             var totalCount = await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
             return totalCount > 0;
         }
+        public async Task<IEnumerable<CategoryDTO>> SearchAsync(string? search, string? sort)
+        {
+            var orderBy = sort switch
+            {
+                "usage" => "\"UsageCount\" DESC, c.\"CategoryName\" ASC",
+                "status" => "c.\"IsActive\" DESC, c.\"CategoryName\" ASC",
+                "newest" => "c.\"CategoryId\" DESC",
+                "name-desc" => "c.\"CategoryName\" DESC",
+                _ => "c.\"CategoryName\" ASC"
+            };
+            var sql = $@"
+                SELECT c.""CategoryId"", c.""CategoryName"", c.""ParentCategoryId"", c.""Description"", c.""IsActive"", parent.""CategoryName"" AS ""ParentCategoryName"",
+                       COUNT(DISTINCT bc.""BookId"") AS ""UsageCount"",
+                       COUNT(DISTINCT child.""CategoryId"") AS ""SecondaryUsageCount""
+                FROM ""Categories"" c
+                LEFT JOIN ""Categories"" parent ON parent.""CategoryId"" = c.""ParentCategoryId"" LEFT JOIN ""BookCategories"" bc ON bc.""CategoryId"" = c.""CategoryId"" LEFT JOIN ""Categories"" child ON child.""ParentCategoryId"" = c.""CategoryId""
+                WHERE (@Search = '' OR c.""CategoryName"" ILIKE @Pattern OR c.""Description"" ILIKE @Pattern OR parent.""CategoryName"" ILIKE @Pattern OR CAST(c.""CategoryId"" AS text) = @Search)
+                GROUP BY c.""CategoryId"", c.""CategoryName"", c.""ParentCategoryId"", c.""Description"", c.""IsActive"", parent.""CategoryName""
+                ORDER BY {orderBy};";
+            using var connection = _dbHelper.GetConnection();
+            var keyword = search?.Trim() ?? string.Empty;
+            return await connection.QueryAsync<CategoryDTO>(sql, new { Search = keyword, Pattern = "%" + keyword + "%" });
+        }
+
+        public async Task<int> UsageCountAsync(int id)
+        {
+            const string sql = @"
+                SELECT COUNT(DISTINCT bc.""BookId"")
+                FROM ""Categories"" c
+                LEFT JOIN ""Categories"" parent ON parent.""CategoryId"" = c.""ParentCategoryId"" LEFT JOIN ""BookCategories"" bc ON bc.""CategoryId"" = c.""CategoryId"" LEFT JOIN ""Categories"" child ON child.""ParentCategoryId"" = c.""CategoryId""
+                WHERE c.""CategoryId"" = @Id;";
+            using var connection = _dbHelper.GetConnection();
+            return await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
+        }
+
+        public async Task<int> SecondaryUsageCountAsync(int id)
+        {
+            const string sql = @"
+                SELECT COUNT(DISTINCT child.""CategoryId"")
+                FROM ""Categories"" c
+                LEFT JOIN ""Categories"" parent ON parent.""CategoryId"" = c.""ParentCategoryId"" LEFT JOIN ""BookCategories"" bc ON bc.""CategoryId"" = c.""CategoryId"" LEFT JOIN ""Categories"" child ON child.""ParentCategoryId"" = c.""CategoryId""
+                WHERE c.""CategoryId"" = @Id;";
+            using var connection = _dbHelper.GetConnection();
+            return await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
+        }
+
     }
 }

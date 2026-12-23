@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Dapper;
 using SLib23T1080025.DataLayer.Interfaces;
+using SLib23T1080025.Models.DTOs;
 using SLib23T1080025.Models.Entities;
 
 namespace SLib23T1080025.DataLayer.Postgresql
@@ -89,5 +90,51 @@ namespace SLib23T1080025.DataLayer.Postgresql
             var count = await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
             return count > 0;
         }
+        public async Task<IEnumerable<AuthorDTO>> SearchAsync(string? search, string? sort)
+        {
+            var orderBy = sort switch
+            {
+                "usage" => "\"UsageCount\" DESC, a.\"AuthorName\" ASC",
+                "status" => "a.\"IsActive\" DESC, a.\"AuthorName\" ASC",
+                "newest" => "a.\"AuthorId\" DESC",
+                "name-desc" => "a.\"AuthorName\" DESC",
+                _ => "a.\"AuthorName\" ASC"
+            };
+            var sql = $@"
+                SELECT a.""AuthorId"", a.""AuthorName"", a.""Biography"", a.""BirthDate"", a.""DeathDate"", a.""IsActive"",
+                       COUNT(DISTINCT ba.""BookId"") AS ""UsageCount"",
+                       COUNT(DISTINCT CASE WHEN bk.""IsActive"" THEN ba.""BookId"" END) AS ""SecondaryUsageCount""
+                FROM ""Authors"" a
+                LEFT JOIN ""BookAuthors"" ba ON ba.""AuthorId"" = a.""AuthorId"" LEFT JOIN ""Books"" bk ON bk.""BookId"" = ba.""BookId""
+                WHERE (@Search = '' OR a.""AuthorName"" ILIKE @Pattern OR a.""Biography"" ILIKE @Pattern OR CAST(a.""AuthorId"" AS text) = @Search)
+                GROUP BY a.""AuthorId"", a.""AuthorName"", a.""Biography"", a.""BirthDate"", a.""DeathDate"", a.""IsActive""
+                ORDER BY {orderBy};";
+            using var connection = _dbHelper.GetConnection();
+            var keyword = search?.Trim() ?? string.Empty;
+            return await connection.QueryAsync<AuthorDTO>(sql, new { Search = keyword, Pattern = "%" + keyword + "%" });
+        }
+
+        public async Task<int> UsageCountAsync(int id)
+        {
+            const string sql = @"
+                SELECT COUNT(DISTINCT ba.""BookId"")
+                FROM ""Authors"" a
+                LEFT JOIN ""BookAuthors"" ba ON ba.""AuthorId"" = a.""AuthorId"" LEFT JOIN ""Books"" bk ON bk.""BookId"" = ba.""BookId""
+                WHERE a.""AuthorId"" = @Id;";
+            using var connection = _dbHelper.GetConnection();
+            return await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
+        }
+
+        public async Task<int> SecondaryUsageCountAsync(int id)
+        {
+            const string sql = @"
+                SELECT COUNT(DISTINCT CASE WHEN bk.""IsActive"" THEN ba.""BookId"" END)
+                FROM ""Authors"" a
+                LEFT JOIN ""BookAuthors"" ba ON ba.""AuthorId"" = a.""AuthorId"" LEFT JOIN ""Books"" bk ON bk.""BookId"" = ba.""BookId""
+                WHERE a.""AuthorId"" = @Id;";
+            using var connection = _dbHelper.GetConnection();
+            return await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
+        }
+
     }
 }
