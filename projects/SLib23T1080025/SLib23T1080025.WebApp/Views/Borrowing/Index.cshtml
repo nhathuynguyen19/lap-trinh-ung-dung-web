@@ -1,3 +1,7 @@
 @{
     ViewData["Title"] = "Mượn sách";
 }
+
+@if(TempData["Success"]!=null){<div class="alert alert-success" role="status">@TempData["Success"]</div>}
+@if(TempData["Error"]!=null){<div class="alert alert-danger" role="alert">@TempData["Error"]</div>}
+<form asp-controller="Borrowing" asp-action="Create" method="post" class="card p-3"><label>Mã phiếu mượn</label><input name="loanCode" required maxlength="30" class="form-control"/><label>Mã thành viên</label><input name="memberId" type="number" required min="1" class="form-control"/><button class="btn btn-primary mt-2" type="submit">Tạo phiếu mượn</button></form>

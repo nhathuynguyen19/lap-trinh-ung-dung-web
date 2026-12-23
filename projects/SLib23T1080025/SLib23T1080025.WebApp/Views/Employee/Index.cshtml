@@ -1,3 +1,7 @@
 @{
     ViewData["Title"] = "Quản lý người đọc";
 }
+
+@if(TempData["Success"]!=null){<div class="alert alert-success" role="status">@TempData["Success"]</div>}
+@if(TempData["Error"]!=null){<div class="alert alert-danger" role="alert">@TempData["Error"]</div>}
+<form asp-controller="Employee" asp-action="Create" method="post" class="card p-3"><label>Họ</label><input name="firstName" required class="form-control"/><label>Tên</label><input name="lastName" required class="form-control"/><label>Email</label><input name="email" type="email" required class="form-control"/><button class="btn btn-primary mt-2" type="submit">Thêm nhân viên</button></form>
