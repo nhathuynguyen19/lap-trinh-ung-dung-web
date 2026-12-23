@@ -1,8 +1,17 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{ ViewData["Title"] = "Trang chủ"; }
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/operations.css" asp-append-version="true" />
 }
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<div class="au-page">
+<p class="op-intro">Chọn nghiệp vụ cần xử lý. Danh mục dữ liệu dùng để chuẩn bị thông tin; nghiệp vụ thư viện dùng cho sách, nhân viên, mượn và trả.</p>
+<h2 class="op-section">Nghiệp vụ thư viện</h2><div class="op-grid">
+<a class="op-card" href="~/Book"><span class="op-icon"><i class="bi bi-book"></i></span><span><h2>Quản lý sách</h2><p>Đầu sách, tác giả, phân loại và bản sao.</p></span></a>
+<a class="op-card" href="~/Borrowing"><span class="op-icon"><i class="bi bi-box-arrow-up-right"></i></span><span><h2>Mượn sách</h2><p>Tạo phiếu mượn cho độc giả.</p></span></a>
+<a class="op-card" href="~/Returns"><span class="op-icon"><i class="bi bi-box-arrow-in-down-left"></i></span><span><h2>Trả sách</h2><p>Ghi nhận sách được trả theo mã phiếu.</p></span></a>
+<a class="op-card" href="~/Employee"><span class="op-icon"><i class="bi bi-person-badge"></i></span><span><h2>Quản lý nhân viên</h2><p>Bổ sung nhân viên thư viện.</p></span></a></div>
+<h2 class="op-section">Danh mục dữ liệu</h2><div class="op-grid">
+<a class="op-card" href="~/Publisher"><span class="op-icon"><i class="bi bi-building"></i></span><span><h2>Nhà xuất bản</h2><p>Danh mục nhà xuất bản.</p></span></a>
+<a class="op-card" href="~/Author"><span class="op-icon"><i class="bi bi-person"></i></span><span><h2>Tác giả</h2><p>Danh mục tác giả.</p></span></a>
+<a class="op-card" href="~/Member"><span class="op-icon"><i class="bi bi-people"></i></span><span><h2>Quản lý độc giả</h2><p>Hồ sơ và trạng thái độc giả.</p></span></a>
+<a class="op-card" href="~/Location"><span class="op-icon"><i class="bi bi-geo-alt"></i></span><span><h2>Nơi lưu trữ sách</h2><p>Vị trí lưu trữ trong thư viện.</p></span></a></div></div>

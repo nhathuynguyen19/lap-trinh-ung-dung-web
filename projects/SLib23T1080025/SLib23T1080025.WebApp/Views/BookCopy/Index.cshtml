@@ -9,16 +9,8 @@
 
 <section class="au-page">
     <section class="au-panel" aria-label="Danh sách bản sao cuốn sách">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <div>
-                <h2 class="h5 mb-1">Bản sao: @bookTitle</h2>
-                <p class="text-muted small mb-0">Mã đầu sách: @bookId</p>
-            <form asp-controller="BookCopy" asp-action="Create" method="post" class="card p-3 mb-3"><input type="hidden" name="bookId" value="@ViewData["BookId"]" /><label for="barcode">Mã vạch bản sao mới</label><input id="barcode" name="barcode" required maxlength="50" class="form-control" placeholder="Nhập mã vạch duy nhất" /><button class="btn btn-primary mt-2" type="submit">Thêm bản sao</button></form></div>
-            <a href="/Book/Index" class="au-btn au-btn--ghost">
-                <i class="bi bi-arrow-left" aria-hidden="true"></i> Về danh sách đầu sách
-            </a>
-        </div>
-
+        <div class="op-copy-head"><div><h2>Bản sao: @bookTitle</h2><p>Mã đầu sách: @bookId</p></div><a href="/Book/Index" class="au-btn au-btn--ghost"><i class="bi bi-arrow-left" aria-hidden="true"></i> Về danh sách đầu sách</a></div>
+        <form asp-controller="BookCopy" asp-action="Create" method="post" class="op-copy-form"><input type="hidden" name="bookId" value="@bookId" /><div class="au-field"><label for="barcode">Mã vạch bản sao mới <span class="au-req">*</span></label><input id="barcode" name="barcode" required maxlength="50" class="au-control" placeholder="Nhập mã vạch duy nhất" autocomplete="off" /></div><button class="au-btn au-btn--primary" type="submit"><i class="bi bi-plus-lg"></i>Thêm bản sao</button></form>
         <div class="au-empty" hidden="@hasCopies">
             <div class="au-empty-mark"><i class="bi bi-book" aria-hidden="true"></i></div>
             <h2>Chưa có bản sao</h2>
@@ -77,6 +69,7 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/operations.css" asp-append-version="true" />
     <style>
         .au-copy-details { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--au-line); }
         .au-copy-details summary { font-size: 12px; font-weight: 600; color: var(--au-ink); cursor: pointer; list-style: none; }

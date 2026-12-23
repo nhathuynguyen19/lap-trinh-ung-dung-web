@@ -1,7 +1,8 @@
-@{
-    ViewData["Title"] = "Mượn sách";
+@{ ViewData["Title"] = "Mượn sách"; }
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/operations.css" asp-append-version="true" />
 }
-
-@if(TempData["Success"]!=null){<div class="alert alert-success" role="status">@TempData["Success"]</div>}
-@if(TempData["Error"]!=null){<div class="alert alert-danger" role="alert">@TempData["Error"]</div>}
-<form asp-controller="Borrowing" asp-action="Create" method="post" class="card p-3"><label>Mã phiếu mượn</label><input name="loanCode" required maxlength="30" class="form-control"/><label>Mã thành viên</label><input name="memberId" type="number" required min="1" class="form-control"/><button class="btn btn-primary mt-2" type="submit">Tạo phiếu mượn</button></form>
+<div class="au-page op-form"><p class="op-intro">Nhập mã phiếu và mã độc giả để tạo phiếu mượn.</p>@if (TempData["Success"] != null) { <div class="op-alert op-alert--ok" role="status">@TempData["Success"]</div> }
+@if (TempData["Error"] != null) { <div class="op-alert op-alert--error" role="alert">@TempData["Error"]</div> }
+<form asp-controller="Borrowing" asp-action="Create" method="post"><fieldset class="au-fieldset"><legend>Thông tin phiếu mượn</legend><div class="au-field"><label for="loanCode">Mã phiếu mượn <span class="au-req">*</span></label><input id="loanCode" name="loanCode" required maxlength="30" class="au-control" autocomplete="off" /></div><div class="au-field"><label for="memberId">Mã độc giả <span class="au-req">*</span></label><input id="memberId" name="memberId" type="number" required min="1" class="au-control" inputmode="numeric" /></div><div class="au-form-actions"><span class="au-form-note">Kiểm tra mã trước khi tạo phiếu.</span><span class="au-form-spacer"></span><button class="au-btn au-btn--primary" type="submit"><i class="bi bi-check-lg"></i>Tạo phiếu mượn</button></div></fieldset></form></div>

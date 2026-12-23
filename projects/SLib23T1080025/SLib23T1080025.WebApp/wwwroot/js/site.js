@@ -3,6 +3,9 @@
 
 // Write your JavaScript code.
 // Live filter for long selectors: type to filter options, empty state shown
-document.querySelectorAll('select').forEach(s=>{if(s.options.length<8)return;const i=document.createElement('input');i.type='search';i.className='form-control mb-1';i.placeholder='Tìm nhanh…';i.setAttribute('aria-label','Tìm nhanh trong danh sách');s.before(i);i.addEventListener('input',()=>{const q=i.value.toLowerCase();let n=0;[...s.options].forEach(o=>{const show=!q||o.text.toLowerCase().includes(q);o.hidden=!show;if(show)n++});i.setCustomValidity(n?'':'Không có kết quả phù hợp');i.reportValidity&&n===0&&i.reportValidity()})});
+document.querySelectorAll('select').forEach(s=>{if(s.options.length<8)return;const i=document.createElement('input');i.type='search';i.className='au-control mb-1';i.placeholder='Tìm nhanh…';i.setAttribute('aria-label','Tìm nhanh trong danh sách');s.before(i);i.addEventListener('input',()=>{const q=i.value.toLowerCase();let n=0;[...s.options].forEach(o=>{const show=!q||o.text.toLowerCase().includes(q);o.hidden=!show;if(show)n++});i.setCustomValidity(n?'':'Không có kết quả phù hợp');i.reportValidity&&n===0&&i.reportValidity()})});
 // Success feedback + destructive confirmation
 document.querySelectorAll('form[action*="Delete"],form[action*="delete"]').forEach(f=>f.addEventListener('submit',e=>{if(!confirm('Bạn chắc chắn muốn xóa? Hành động này không thể hoàn tác.'))e.preventDefault()}));
+
+// One active sidebar item for the current module; parent groups stay open.
+(()=>{const path=location.pathname.replace(/\/+$/,'').toLowerCase()||'/home';document.querySelectorAll('.sidebar-menu a.nav-link[href]').forEach(a=>{const href=new URL(a.href,location.origin).pathname.replace(/\/+$/,'').toLowerCase();const match=href!=='#'&&(path===href||path.startsWith(href+'/')||(href==='/home'&&path==='/'));a.classList.toggle('active',match);if(match)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})})();

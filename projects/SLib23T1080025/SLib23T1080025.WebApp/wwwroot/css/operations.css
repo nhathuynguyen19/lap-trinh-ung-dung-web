@@ -1,0 +1,17 @@
+/* Shared operations/home surface: same ink, hairlines, radius and type as catalog au-* pages. */
+.op-intro{margin:0 0 16px;color:var(--au-ink-2);font-size:13.5px;line-height:1.55}
+.op-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.op-card{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--au-line);border-radius:8px;background:var(--au-bg);color:var(--au-ink);text-decoration:none}
+.op-card:hover{border-color:var(--au-line-2);background:var(--au-bg-2);color:var(--au-ink)}
+.op-card:focus-visible{outline:2px solid var(--au-ink);outline-offset:2px}
+.op-icon{display:grid;flex:0 0 42px;place-items:center;width:42px;height:42px;border:1px solid var(--au-line);border-radius:8px;background:var(--au-bg-2);font-size:18px}
+.op-card h2{margin:0 0 4px;font-size:15px;font-weight:650}.op-card p{margin:0;color:var(--au-ink-3);font-size:13px;line-height:1.5}
+.op-section{margin:22px 0 10px;color:var(--au-ink-3);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.op-form{max-width:760px}.op-alert{margin-bottom:16px;padding:12px 14px;border:1px solid var(--au-line);border-radius:8px;font-size:13.5px}
+.op-alert--ok{border-color:#d5e6dc;background:var(--au-ok-bg);color:var(--au-ok)}
+.op-alert--error{border-color:#edc9c9;background:var(--au-danger-bg);color:var(--au-danger)}
+.op-copy-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--au-line)}
+.op-copy-head h2{margin:0 0 3px;font-size:16px;font-weight:650}.op-copy-head p{margin:0;color:var(--au-ink-3);font-size:12.5px}
+.op-copy-form{display:flex;flex-wrap:wrap;align-items:end;gap:10px;padding:16px 18px;border-bottom:1px solid var(--au-line);background:var(--au-bg-2)}
+.op-copy-form .au-field{flex:1 1 260px;margin:0}
+@media(max-width:767.98px){.op-grid{grid-template-columns:1fr}.op-card{padding:15px}.op-copy-form>.au-btn{width:100%}}

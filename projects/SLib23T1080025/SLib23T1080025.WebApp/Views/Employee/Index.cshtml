@@ -1,7 +1,8 @@
-@{
-    ViewData["Title"] = "Quản lý người đọc";
+@{ ViewData["Title"] = "Quản lý nhân viên"; }
+@section Styles {
+    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/operations.css" asp-append-version="true" />
 }
-
-@if(TempData["Success"]!=null){<div class="alert alert-success" role="status">@TempData["Success"]</div>}
-@if(TempData["Error"]!=null){<div class="alert alert-danger" role="alert">@TempData["Error"]</div>}
-<form asp-controller="Employee" asp-action="Create" method="post" class="card p-3"><label>Họ</label><input name="firstName" required class="form-control"/><label>Tên</label><input name="lastName" required class="form-control"/><label>Email</label><input name="email" type="email" required class="form-control"/><button class="btn btn-primary mt-2" type="submit">Thêm nhân viên</button></form>
+<div class="au-page op-form"><p class="op-intro">Bổ sung nhân viên thư viện mới.</p>@if (TempData["Success"] != null) { <div class="op-alert op-alert--ok" role="status">@TempData["Success"]</div> }
+@if (TempData["Error"] != null) { <div class="op-alert op-alert--error" role="alert">@TempData["Error"]</div> }
+<form asp-controller="Employee" asp-action="Create" method="post"><fieldset class="au-fieldset"><legend>Thông tin nhân viên</legend><div class="au-field-row"><div class="au-field"><label for="firstName">Họ <span class="au-req">*</span></label><input id="firstName" name="firstName" required class="au-control" autocomplete="family-name" /></div><div class="au-field"><label for="lastName">Tên <span class="au-req">*</span></label><input id="lastName" name="lastName" required class="au-control" autocomplete="given-name" /></div></div><div class="au-field"><label for="email">Email <span class="au-req">*</span></label><input id="email" name="email" type="email" required class="au-control" autocomplete="email" /></div><div class="au-form-actions"><span class="au-form-spacer"></span><button class="au-btn au-btn--primary" type="submit"><i class="bi bi-plus-lg"></i>Thêm nhân viên</button></div></fieldset></form></div>
