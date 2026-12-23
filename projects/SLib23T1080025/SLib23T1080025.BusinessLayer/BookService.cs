@@ -30,15 +30,15 @@ namespace SLib23T1080025.BusinessLayer
             ILanguageRepository languageRepository)
         {
             _bookRepository = bookRepository
-                ?? throw new Exception("Repository đầu sách không được null.");
+                ?? throw new ArgumentException("Repository đầu sách không được null.");
             _authorRepository = authorRepository
-                ?? throw new Exception("Repository tác giả không được null.");
+                ?? throw new ArgumentException("Repository tác giả không được null.");
             _categoryRepository = categoryRepository
-                ?? throw new Exception("Repository phân loại không được null.");
+                ?? throw new ArgumentException("Repository phân loại không được null.");
             _publisherRepository = publisherRepository
-                ?? throw new Exception("Repository nhà xuất bản không được null.");
+                ?? throw new ArgumentException("Repository nhà xuất bản không được null.");
             _languageRepository = languageRepository
-                ?? throw new Exception("Repository ngôn ngữ không được null.");
+                ?? throw new ArgumentException("Repository ngôn ngữ không được null.");
         }
 
         /// <summary>
@@ -169,7 +169,7 @@ namespace SLib23T1080025.BusinessLayer
 
             int id = await _bookRepository.AddAsync(data);
             if (id <= 0)
-                throw new Exception("Không thể thêm đầu sách.");
+                throw new ArgumentException("Không thể thêm đầu sách.");
 
             return id;
         }
@@ -222,14 +222,14 @@ namespace SLib23T1080025.BusinessLayer
                 var author = await _authorRepository.GetAsync(authorId)
                     ?? throw new KeyNotFoundException("Tác giả đã chọn không tồn tại.");
                 if (!author.IsActive)
-                    throw new Exception($"Tác giả '{author.AuthorName}' đang ngừng hoạt động.");
+                    throw new ArgumentException($"Tác giả '{author.AuthorName}' đang ngừng hoạt động.");
             }
             foreach (int categoryId in categoryIds)
             {
                 var category = await _categoryRepository.GetAsync(categoryId)
                     ?? throw new KeyNotFoundException("Phân loại đã chọn không tồn tại.");
                 if (!category.IsActive)
-                    throw new Exception($"Phân loại '{category.CategoryName}' đang ngừng hoạt động.");
+                    throw new ArgumentException($"Phân loại '{category.CategoryName}' đang ngừng hoạt động.");
             }
         }
 
@@ -239,14 +239,14 @@ namespace SLib23T1080025.BusinessLayer
         /// </summary>
         public async Task<bool> UpdateAsync(Book data, IEnumerable<int> authorIds, IEnumerable<int> categoryIds)
         {
-            await ValidateBookAsync(data);
+            await ValidateBookAsync(data, data.BookId);
             Book existing = await GetAsync(data.BookId);
 
             data.CreatedAt = existing.CreatedAt;
             data.UpdatedAt = DateTime.UtcNow;
 
             if (!await _bookRepository.UpdateAsync(data))
-                throw new Exception("Không thể cập nhật đầu sách.");
+                throw new ArgumentException("Không thể cập nhật đầu sách.");
 
             await SyncAuthorsAsync(data.BookId, authorIds ?? Enumerable.Empty<int>());
             await SyncCategoriesAsync(data.BookId, categoryIds ?? Enumerable.Empty<int>());
@@ -261,24 +261,24 @@ namespace SLib23T1080025.BusinessLayer
         public async Task<int> QuickAddAuthorAsync(string authorName)
         {
             if (string.IsNullOrWhiteSpace(authorName))
-                throw new Exception("Tên tác giả không được để trống.");
+                throw new ArgumentException("Tên tác giả không được để trống.");
 
             string name = authorName.Trim();
             if (name.Length > 200)
-                throw new Exception("Tên tác giả không được vượt quá 200 ký tự.");
+                throw new ArgumentException("Tên tác giả không được vượt quá 200 ký tự.");
 
             var existing = (await _authorRepository.ListAsync())
                 .FirstOrDefault(a => string.Equals(a.AuthorName?.Trim(), name, StringComparison.OrdinalIgnoreCase));
             if (existing is not null)
             {
                 if (!existing.IsActive)
-                    throw new Exception($"Tác giả '{existing.AuthorName}' đã tồn tại nhưng đang ngừng hoạt động.");
+                    throw new ArgumentException($"Tác giả '{existing.AuthorName}' đã tồn tại nhưng đang ngừng hoạt động.");
                 return existing.AuthorId;
             }
 
             int id = await _authorRepository.AddAsync(new Author { AuthorName = name, IsActive = true });
             if (id <= 0)
-                throw new Exception("Không thể thêm tác giả.");
+                throw new ArgumentException("Không thể thêm tác giả.");
 
             return id;
         }
@@ -295,10 +295,10 @@ namespace SLib23T1080025.BusinessLayer
             var assigned = (await _bookRepository.ListAuthorsAsync(bookId))
                 .Select(a => a.AuthorId).ToHashSet();
             if (assigned.Contains(authorId))
-                throw new Exception("Tác giả đã được gán cho đầu sách này.");
+                throw new ArgumentException("Tác giả đã được gán cho đầu sách này.");
 
             if (!await _bookRepository.AddAuthorAsync(bookId, authorId))
-                throw new Exception("Không thể gán tác giả.");
+                throw new ArgumentException("Không thể gán tác giả.");
 
             return true;
         }
@@ -311,7 +311,7 @@ namespace SLib23T1080025.BusinessLayer
             await GetAsync(bookId);
 
             if (!await _bookRepository.RemoveAuthorAsync(bookId, authorId))
-                throw new Exception("Không thể gỡ tác giả.");
+                throw new ArgumentException("Không thể gỡ tác giả.");
 
             return true;
         }
@@ -328,10 +328,10 @@ namespace SLib23T1080025.BusinessLayer
             var assigned = (await _bookRepository.ListCategoriesAsync(bookId))
                 .Select(c => c.CategoryId).ToHashSet();
             if (assigned.Contains(categoryId))
-                throw new Exception("Phân loại đã được gán cho đầu sách này.");
+                throw new ArgumentException("Phân loại đã được gán cho đầu sách này.");
 
             if (!await _bookRepository.AddCategoryAsync(bookId, categoryId))
-                throw new Exception("Không thể gán phân loại.");
+                throw new ArgumentException("Không thể gán phân loại.");
 
             return true;
         }
@@ -344,7 +344,7 @@ namespace SLib23T1080025.BusinessLayer
             await GetAsync(bookId);
 
             if (!await _bookRepository.RemoveCategoryAsync(bookId, categoryId))
-                throw new Exception("Không thể gỡ phân loại.");
+                throw new ArgumentException("Không thể gỡ phân loại.");
 
             return true;
         }
@@ -360,7 +360,7 @@ namespace SLib23T1080025.BusinessLayer
             book.UpdatedAt = DateTime.UtcNow;
 
             if (!await _bookRepository.UpdateAsync(book))
-                throw new Exception("Không thể xóa đầu sách.");
+                throw new ArgumentException("Không thể xóa đầu sách.");
 
             return true;
         }
@@ -416,33 +416,33 @@ namespace SLib23T1080025.BusinessLayer
         private static void ValidateBook(Book data)
         {
             if (data is null)
-                throw new Exception("Dữ liệu đầu sách không được null.");
+                throw new ArgumentException("Dữ liệu đầu sách không được null.");
 
             if (string.IsNullOrWhiteSpace(data.Title))
-                throw new Exception("Tiêu đề sách không được để trống.");
+                throw new ArgumentException("Tiêu đề sách không được để trống.");
 
             string title = data.Title.Trim();
             if (title.Length > 300)
-                throw new Exception("Tiêu đề sách không được vượt quá 300 ký tự.");
+                throw new ArgumentException("Tiêu đề sách không được vượt quá 300 ký tự.");
 
             if (data.Subtitle is not null && data.Subtitle.Length > 300)
-                throw new Exception("Phụ đề sách không được vượt quá 300 ký tự.");
+                throw new ArgumentException("Phụ đề sách không được vượt quá 300 ký tự.");
 
             if (data.ISBN is not null && data.ISBN.Length > 20)
-                throw new Exception("ISBN không được vượt quá 20 ký tự.");
+                throw new ArgumentException("ISBN không được vượt quá 20 ký tự.");
 
             if (data.Edition is not null && data.Edition.Length > 50)
-                throw new Exception("Phiên bản không được vượt quá 50 ký tự.");
+                throw new ArgumentException("Phiên bản không được vượt quá 50 ký tự.");
 
             if (data.CoverImagePath is not null && data.CoverImagePath.Length > 500)
-                throw new Exception("Đường dẫn ảnh bìa không được vượt quá 500 ký tự.");
+                throw new ArgumentException("Đường dẫn ảnh bìa không được vượt quá 500 ký tự.");
 
             if (data.PublicationYear.HasValue
                 && (data.PublicationYear.Value < 1000 || data.PublicationYear.Value > DateTime.Now.Year + 1))
-                throw new Exception("Năm xuất bản phải từ 1000 đến 9999.");
+                throw new ArgumentException($"Năm xuất bản phải từ 1000 đến {DateTime.Now.Year + 1}.");
 
             if (data.PageCount.HasValue && data.PageCount.Value <= 0)
-                throw new Exception("Số trang phải lớn hơn 0.");
+                throw new ArgumentException("Số trang phải lớn hơn 0.");
 
             data.Title = title;
             data.Subtitle = string.IsNullOrWhiteSpace(data.Subtitle) ? null : data.Subtitle.Trim();
@@ -452,9 +452,12 @@ namespace SLib23T1080025.BusinessLayer
             data.Description = string.IsNullOrWhiteSpace(data.Description) ? null : data.Description.Trim();
         }
 
-        private async Task ValidateBookAsync(Book data)
+        private async Task ValidateBookAsync(Book data, int excludeBookId = 0)
         {
             ValidateBook(data);
+
+            if (data.ISBN is not null && await _bookRepository.IsbnExistsAsync(data.ISBN, excludeBookId))
+                throw new ArgumentException("Mã ISBN đã tồn tại trong hệ thống.");
 
             if (data.PublisherId.HasValue)
             {

@@ -11,7 +11,7 @@ public class ReturnsController(LoanService loans) : Controller
     {
         var vm = new ReturnsViewModel { Keyword = keyword };
         try { vm.Loans = await loans.FindActiveLoansAsync(keyword); }
-        catch (Exception ex) { vm.Error = ex.Message; }
+        catch (Exception ex) { vm.Error = FriendlyError.Message(ex); }
         return View(vm);
     }
 
@@ -25,7 +25,7 @@ public class ReturnsController(LoanService loans) : Controller
             var rest = r.LoanCompleted ? " Phiếu đã hoàn tất." : $" Còn {r.RemainingCount} cuốn chưa trả.";
             TempData["Success"] = $"Đã ghi nhận trả {r.ReturnedCount} cuốn của phiếu {r.LoanCode}.{fine}{rest}";
         }
-        catch (Exception ex) { TempData["Error"] = ex.Message; }
+        catch (Exception ex) { TempData["Error"] = FriendlyError.Message(ex); }
         return RedirectToAction(nameof(Index), new { keyword });
     }
 }

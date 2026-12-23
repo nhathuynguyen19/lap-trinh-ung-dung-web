@@ -55,7 +55,7 @@ public class BookCopyController(
         }
         catch (ArgumentException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = FriendlyError.Message(ex);
         }
         catch (Exception ex)
         {
@@ -104,7 +104,7 @@ public class BookCopyController(
         }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, FriendlyError.Message(ex));
         }
         catch (Exception ex)
         {
@@ -153,7 +153,7 @@ public class BookCopyController(
         }
         catch (InvalidOperationException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = FriendlyError.Message(ex);
             return RedirectToAction(nameof(Delete), new { id });
         }
         catch (Exception ex)
