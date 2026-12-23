@@ -140,9 +140,10 @@
   border: 1px solid var(--au-line); border-radius: 8px; background: var(--au-bg);
 }
 .au-fieldset > legend {
-  float: none; width: auto; margin: 0 0 12px; padding: 0;
+  float: left; width: 100%; margin: 0 0 12px; padding: 0;
   color: var(--au-ink-3); font-size: 12px; font-weight: 600;
 }
+.au-fieldset > legend + * { clear: both; }
 .au-field { margin-bottom: 16px; }
 .au-field:last-child { margin-bottom: 0; }
 .au-field > label { display: block; margin-bottom: 6px; color: var(--au-ink); font-size: 12.5px; font-weight: 600; }
