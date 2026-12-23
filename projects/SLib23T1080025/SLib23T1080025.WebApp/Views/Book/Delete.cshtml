@@ -4,8 +4,8 @@
     ViewData["Title"] = "Xác nhận xóa mềm đầu sách";
 }
 
-<section class="au-page au-narrow">
-    <div class="au-alert au-alert--warn">
+<section class="bk-page bk-narrow">
+    <div class="bk-alert bk-alert--warn">
         <i class="bi bi-info-circle" aria-hidden="true"></i>
         <div>
             <strong>Xác nhận ngừng hoạt động đầu sách.</strong>
@@ -13,42 +13,40 @@
         </div>
     </div>
 
-    <h2>Xóa mềm đầu sách?</h2>
-    <p>Tên đầu sách: <strong>@Model.Title</strong> (mã #@Model.BookId)</p>
+    <div class="bk-form-card" style="margin-top: 0;">
+        <h2>Xóa mềm đầu sách?</h2>
+        <p class="desc">Tên đầu sách: <strong>@Model.Title</strong> (mã #@Model.BookId)</p>
 
-    <form id="book-delete-form" asp-action="Delete" method="post">
-        @Html.AntiForgeryToken()
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-        <input type="hidden" name="id" value="@Model.BookId" />
+        <form id="book-delete-form" asp-action="Delete" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert" aria-live="polite"></div>
+            <input type="hidden" name="id" value="@Model.BookId" />
 
-        <div class="au-form">
-            <dl class="au-record-list">
+            <dl class="bk-record-list">
                 <dt>Mã đầu sách</dt><dd>#@Model.BookId</dd>
                 <dt>Tiêu đề</dt><dd>@Model.Title</dd>
                 <dt>Tác giả</dt><dd>@(Model.Authors ?? "—")</dd>
                 <dt>Trạng thái hiện tại</dt><dd>@(Model.IsActive ? "Đang hoạt động" : "Không hoạt động")</dd>
             </dl>
 
-            <details>
+            <details class="mt-3">
                 <summary>Thông tin bổ sung (mở khi cần)</summary>
-                <div class="au-panel-body mt-2">
-                    <dl class="au-record-list">
-                        <dt>Phụ đề</dt><dd>@(Model.Subtitle ?? "—")</dd>
-                        <dt>ISBN</dt><dd>@(Model.ISBN ?? "—")</dd>
-                        <dt>Nhà xuất bản</dt><dd>@(Model.PublisherName ?? "—")</dd>
-                        <dt>Ngôn ngữ</dt><dd>@(Model.LanguageName ?? "—")</dd>
-                        <dt>Năm xuất bản</dt><dd>@(Model.PublicationYear?.ToString() ?? "—")</dd>
-                        <dt>Phiên bản</dt><dd>@(Model.Edition ?? "—")</dd>
-                        <dt>Số trang</dt><dd>@(Model.PageCount?.ToString() ?? "—")</dd>
-                        <dt>Mô tả</dt><dd>@(Model.Description ?? "—")</dd>
-                        <dt>Ảnh bìa</dt><dd>@(Model.CoverImagePath ?? "—")</dd>
-                        <dt>Ngày tạo</dt><dd>@Model.CreatedAt.ToString("dd/MM/yyyy")</dd>
-                        <dt>Cập nhật gần nhất</dt><dd>@(Model.UpdatedAt?.ToString("dd/MM/yyyy") ?? "—")</dd>
-                    </dl>
-                </div>
+                <dl class="bk-record-list mt-2">
+                    <dt>Phụ đề</dt><dd>@(Model.Subtitle ?? "—")</dd>
+                    <dt>ISBN</dt><dd>@(Model.ISBN ?? "—")</dd>
+                    <dt>Nhà xuất bản</dt><dd>@(Model.PublisherName ?? "—")</dd>
+                    <dt>Ngôn ngữ</dt><dd>@(Model.LanguageName ?? "—")</dd>
+                    <dt>Năm xuất bản</dt><dd>@(Model.PublicationYear?.ToString() ?? "—")</dd>
+                    <dt>Phiên bản</dt><dd>@(Model.Edition ?? "—")</dd>
+                    <dt>Số trang</dt><dd>@(Model.PageCount?.ToString() ?? "—")</dd>
+                    <dt>Mô tả</dt><dd>@(Model.Description ?? "—")</dd>
+                    <dt>Ảnh bìa</dt><dd>@(Model.CoverImagePath ?? "—")</dd>
+                    <dt>Ngày tạo</dt><dd>@Model.CreatedAt.ToString("dd/MM/yyyy")</dd>
+                    <dt>Cập nhật gần nhất</dt><dd>@(Model.UpdatedAt?.ToString("dd/MM/yyyy") ?? "—")</dd>
+                </dl>
             </details>
 
-            <div class="au-alert au-alert--info">
+            <div class="bk-alert bk-alert--info" style="margin-top: 20px; margin-bottom: 0;">
                 <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
                 <div>
                     <strong>Lưu ý:</strong>
@@ -56,17 +54,17 @@
                 </div>
             </div>
 
-            <div class="au-form-actions">
-                <span class="au-form-note">Kiểm tra thông tin trước khi xác nhận.</span>
-                <span class="au-form-spacer"></span>
-                <a href="/Book" class="au-btn au-btn--ghost">Hủy / Về danh sách</a>
-                <a href="/Book/Edit/@Model.BookId" class="au-btn au-btn--ghost">Sửa sách</a>
-                <button type="submit" class="au-btn au-btn--danger">Xác nhận xóa mềm</button>
+            <div class="bk-form-actions">
+                <span class="bk-form-note">Kiểm tra thông tin trước khi xác nhận.</span>
+                <span class="bk-form-spacer"></span>
+                <a href="/Book" class="bk-btn bk-btn--ghost">Hủy / Về danh sách</a>
+                <a href="/Book/Edit/@Model.BookId" class="bk-btn bk-btn--ghost">Sửa sách</a>
+                <button type="submit" class="bk-btn bk-btn--danger">Xác nhận xóa mềm</button>
             </div>
-        </div>
-    </form>
+        </form>
+    </div>
 </section>
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/book.css" asp-append-version="true" />
 }

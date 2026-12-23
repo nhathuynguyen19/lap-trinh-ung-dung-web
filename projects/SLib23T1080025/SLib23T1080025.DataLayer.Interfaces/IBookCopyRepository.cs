@@ -16,5 +16,6 @@ namespace SLib23T1080025.DataLayer.Interfaces
         /// <param name="bookId">Mã đầu sách (Books.BookId).</param>
         /// <returns>Tập hợp bản sao; rỗng nếu đầu sách không có bản sao.</returns>
         Task<IEnumerable<BookCopyDTO>> ListByBookAsync(int bookId);
+        Task<int> AddAsync(int bookId, string barcode);
     }
 }

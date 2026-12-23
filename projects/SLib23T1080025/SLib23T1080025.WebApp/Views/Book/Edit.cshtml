@@ -4,8 +4,8 @@
     ViewData["Title"] = "Cập nhật đầu sách";
 }
 
-<section class="au-page">
-    <div class="au-alert au-alert--info">
+<section class="bk-page bk-narrow">
+    <div class="bk-alert bk-alert--info">
         <i class="bi bi-info-circle" aria-hidden="true"></i>
         <div>
             <strong>Cập nhật đầu sách.</strong>
@@ -15,138 +15,115 @@
 
     <form id="book-edit-form" asp-action="Edit" method="post">
         <input type="hidden" name="BookId" value="@Model.BookId" />
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert" aria-live="polite"></div>
 
-        <fieldset class="au-fieldset">
+        <fieldset class="bk-fieldset">
             <legend>Thông tin đầu sách</legend>
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <div class="au-field">
-                        <label for="edit-book-title">Tiêu đề <span class="au-req" aria-hidden="true">*</span></label>
-                        <input id="edit-book-title" name="Title" type="text" class="au-control" maxlength="300" required value="@Model.Title" />
-                        <span asp-validation-for="Title" class="text-danger"></span>
-                        <p class="au-hint">Bắt buộc. Tối đa 300 ký tự.</p>
-                    </div>
+            <div class="bk-grid">
+                <div class="bk-field">
+                    <label for="edit-book-title">Tiêu đề <span class="req" aria-hidden="true">*</span></label>
+                    <input id="edit-book-title" name="Title" type="text" class="bk-control" maxlength="300" required value="@Model.Title" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                    <p class="bk-hint">Bắt buộc. Tối đa 300 ký tự.</p>
                 </div>
-                <div class="col-md-6">
-                    <div class="au-field">
-                        <label for="edit-book-publisher">Nhà xuất bản</label>
-                        <select id="edit-book-publisher" name="PublisherId" class="au-control">
-                            <option value="" selected="@(Model.PublisherId == null ? "selected" : null)">Chưa xác định</option>
-                            @foreach (var p in ViewBag.Publishers)
-                            {
-                                <option value="@p.PublisherId" selected="@(Model.PublisherId == p.PublisherId ? "selected" : null)">@p.PublisherName</option>
-                            }
-                        </select>
-                        <span asp-validation-for="PublisherId" class="text-danger"></span>
-                        <p class="au-hint">Tùy chọn.</p>
-                    </div>
+                <div class="bk-field">
+                    <label for="edit-book-publisher">Nhà xuất bản</label>
+                    <select id="edit-book-publisher" name="PublisherId" class="bk-control">
+                        <option value="" selected="@(Model.PublisherId == null ? "selected" : null)">Chưa xác định</option>
+                        @foreach (var p in ViewBag.Publishers)
+                        {
+                            <option value="@p.PublisherId" selected="@(Model.PublisherId == p.PublisherId ? "selected" : null)">@p.PublisherName</option>
+                        }
+                    </select>
+                    <span asp-validation-for="PublisherId" class="text-danger"></span>
+                    <p class="bk-hint">Tùy chọn.</p>
                 </div>
-                <div class="col-md-6">
-                    <div class="au-field">
-                        <label for="edit-book-language">Ngôn ngữ</label>
-                        <select id="edit-book-language" name="LanguageId" class="au-control">
-                            <option value="" selected="@(Model.LanguageId == null ? "selected" : null)">Chưa xác định</option>
-                            @foreach (var l in ViewBag.Languages)
-                            {
-                                <option value="@l.LanguageId" selected="@(Model.LanguageId == l.LanguageId ? "selected" : null)">@l.LanguageName</option>
-                            }
-                        </select>
-                        <span asp-validation-for="LanguageId" class="text-danger"></span>
-                        <p class="au-hint">Tùy chọn.</p>
-                    </div>
+                <div class="bk-field">
+                    <label for="edit-book-language">Ngôn ngữ</label>
+                    <select id="edit-book-language" name="LanguageId" class="bk-control">
+                        <option value="" selected="@(Model.LanguageId == null ? "selected" : null)">Chưa xác định</option>
+                        @foreach (var l in ViewBag.Languages)
+                        {
+                            <option value="@l.LanguageId" selected="@(Model.LanguageId == l.LanguageId ? "selected" : null)">@l.LanguageName</option>
+                        }
+                    </select>
+                    <span asp-validation-for="LanguageId" class="text-danger"></span>
+                    <p class="bk-hint">Tùy chọn.</p>
                 </div>
-                <div class="col-md-12">
-                    <div class="au-field">
-                        <fieldset class="au-fieldset" style="border:none;padding:0;margin:0;">
-                            <legend>Trạng thái</legend>
-                            <div class="au-switch">
-                                <div class="form-check form-switch">
-                                    <input id="edit-book-is-active" name="IsActive" type="checkbox" value="true" class="form-check-input" @(Model.IsActive ? "checked" : null) />
-                                    <input type="hidden" name="IsActive" value="false" />
-                                    <label for="edit-book-is-active" class="form-check-label">Đang hoạt động</label>
-                                </div>
-                                <p class="au-hint">Đầu sách ngừng hoạt động vẫn được giữ trong hệ thống.</p>
-                            </div>
-                        </fieldset>
+                <div class="bk-field">
+                    <div class="bk-switch">
+                        <div class="form-check form-switch">
+                            <input id="edit-book-is-active" name="IsActive" type="checkbox" value="true" class="form-check-input" @(Model.IsActive ? "checked" : null) />
+                            <input type="hidden" name="IsActive" value="false" />
+                            <label for="edit-book-is-active" class="form-check-label">Đang hoạt động</label>
+                        </div>
+                        <p class="bk-hint">Đầu sách ngừng hoạt động vẫn được giữ trong hệ thống.</p>
                     </div>
                 </div>
             </div>
         </fieldset>
 
-        <details @(ViewData.ModelState.ErrorCount > 0 ? "open" : null)>
-            <summary>Thông tin bổ sung</summary>
-            <div class="au-panel-body mt-2">
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <div class="au-field">
-                            <label for="edit-book-subtitle">Phụ đề</label>
-                            <input id="edit-book-subtitle" name="Subtitle" type="text" class="au-control" maxlength="300" value="@Model.Subtitle" />
-                            <span asp-validation-for="Subtitle" class="text-danger"></span>
-                            <p class="au-hint">Tùy chọn. Tối đa 300 ký tự.</p>
-                        </div>
+        <fieldset class="bk-fieldset">
+            <details @(ViewData.ModelState.ErrorCount > 0 ? "open" : null)>
+                <summary>Thông tin bổ sung</summary>
+                <div class="bk-grid mt-3">
+                    <div class="bk-field">
+                        <label for="edit-book-subtitle">Phụ đề</label>
+                        <input id="edit-book-subtitle" name="Subtitle" type="text" class="bk-control" maxlength="300" value="@Model.Subtitle" />
+                        <span asp-validation-for="Subtitle" class="text-danger"></span>
+                        <p class="bk-hint">Tùy chọn. Tối đa 300 ký tự.</p>
                     </div>
-                    <div class="col-md-6">
-                        <div class="au-field">
-                            <label for="edit-book-isbn">ISBN</label>
-                            <input id="edit-book-isbn" name="ISBN" type="text" class="au-control" maxlength="20" value="@Model.ISBN" />
-                            <span asp-validation-for="ISBN" class="text-danger"></span>
-                            <p class="au-hint">Tùy chọn. Tối đa 20 ký tự.</p>
-                        </div>
+                    <div class="bk-field">
+                        <label for="edit-book-isbn">ISBN</label>
+                        <input id="edit-book-isbn" name="ISBN" type="text" class="bk-control" maxlength="20" value="@Model.ISBN" />
+                        <span asp-validation-for="ISBN" class="text-danger"></span>
+                        <p class="bk-hint">Tùy chọn. Tối đa 20 ký tự.</p>
                     </div>
-                    <div class="col-md-6">
-                        <div class="au-field">
-                            <label for="edit-book-edition">Phiên bản / lần tái bản</label>
-                            <input id="edit-book-edition" name="Edition" type="text" class="au-control" maxlength="50" value="@Model.Edition" />
-                            <span asp-validation-for="Edition" class="text-danger"></span>
-                            <p class="au-hint">Tùy chọn. Tối đa 50 ký tự.</p>
-                        </div>
+                    <div class="bk-field">
+                        <label for="edit-book-edition">Phiên bản / lần tái bản</label>
+                        <input id="edit-book-edition" name="Edition" type="text" class="bk-control" maxlength="50" value="@Model.Edition" />
+                        <span asp-validation-for="Edition" class="text-danger"></span>
+                        <p class="bk-hint">Tùy chọn. Tối đa 50 ký tự.</p>
                     </div>
-                    <div class="col-md-6">
-                        <div class="au-field">
-                            <label for="edit-book-year">Năm xuất bản</label>
-                            <input id="edit-book-year" name="PublicationYear" type="number" class="au-control" min="1000" max="9999" value="@Model.PublicationYear" />
-                            <span asp-validation-for="PublicationYear" class="text-danger"></span>
-                            <p class="au-hint">Tùy chọn. Từ 1000 đến 9999.</p>
-                        </div>
+                    <div class="bk-field">
+                        <label for="edit-book-year">Năm xuất bản</label>
+                        <input id="edit-book-year" name="PublicationYear" type="number" class="bk-control" min="1000" max="9999" value="@Model.PublicationYear" />
+                        <span asp-validation-for="PublicationYear" class="text-danger"></span>
+                        <p class="bk-hint">Tùy chọn. Từ 1000 đến 9999.</p>
                     </div>
-                    <div class="col-md-6">
-                        <div class="au-field">
-                            <label for="edit-book-pages">Số trang</label>
-                            <input id="edit-book-pages" name="PageCount" type="number" class="au-control" min="1" value="@Model.PageCount" />
-                            <span asp-validation-for="PageCount" class="text-danger"></span>
-                            <p class="au-hint">Tùy chọn. Phải lớn hơn 0.</p>
-                        </div>
+                    <div class="bk-field">
+                        <label for="edit-book-pages">Số trang</label>
+                        <input id="edit-book-pages" name="PageCount" type="number" class="bk-control" min="1" value="@Model.PageCount" />
+                        <span asp-validation-for="PageCount" class="text-danger"></span>
+                        <p class="bk-hint">Tùy chọn. Phải lớn hơn 0.</p>
                     </div>
-                    <div class="col-md-6">
-                        <div class="au-field">
-                            <label for="edit-book-cover">Đường dẫn ảnh bìa</label>
-                            <input id="edit-book-cover" name="CoverImagePath" type="text" class="au-control" maxlength="500" value="@Model.CoverImagePath" />
-                            <span asp-validation-for="CoverImagePath" class="text-danger"></span>
-                            <p class="au-hint">Tùy chọn. Tối đa 500 ký tự.</p>
-                        </div>
+                    <div class="bk-field">
+                        <label for="edit-book-cover">Đường dẫn ảnh bìa</label>
+                        <input id="edit-book-cover" name="CoverImagePath" type="text" class="bk-control" maxlength="500" value="@Model.CoverImagePath" />
+                        <span asp-validation-for="CoverImagePath" class="text-danger"></span>
+                        <p class="bk-hint">Tùy chọn. Tối đa 500 ký tự.</p>
                     </div>
-                    <div class="col-12">
-                        <div class="au-field">
+                    <div class="bk-span-2">
+                        <div class="bk-field">
                             <label for="edit-book-description">Mô tả / tóm tắt</label>
-                            <textarea id="edit-book-description" name="Description" rows="4" class="au-control">@Model.Description</textarea>
+                            <textarea id="edit-book-description" name="Description" rows="4" class="bk-control">@Model.Description</textarea>
                             <span asp-validation-for="Description" class="text-danger"></span>
-                            <p class="au-hint">Tùy chọn.</p>
+                            <p class="bk-hint">Tùy chọn.</p>
                         </div>
                     </div>
                 </div>
-            </div>
-        </details>
+            </details>
+        </fieldset>
 
         <!-- Danh sách tác giả -->
-        <div class="au-panel mt-4" aria-label="Tác giả">
-            <div class="au-panel-body">
+        <div class="bk-panel bk-dual" aria-label="Tác giả">
+            <div class="bk-panel-body">
                 <div class="row g-3">
                     <div class="col-12 col-lg-5">
-                        <div class="au-field">
+                        <div class="bk-field">
                             <label for="edit-authors-assigned" class="form-label fw-semibold">Tác giả đã gán cho đầu sách</label>
                         </div>
-                        <div class="au-field">
+                        <div class="bk-field">
                             <label for="edit-author-assigned-search" class="visually-hidden">Lọc nhanh tên tác giả đã gán</label>
                             <input id="edit-author-assigned-search" type="search" class="form-control form-control-sm mb-2" placeholder="Lọc tên tác giả đã gán" aria-describedby="edit-author-assigned-search-hint" />
                         </div>
@@ -156,19 +133,19 @@
                                 <option value="@a.AuthorId">@a.AuthorName</option>
                             }
                         </select>
-                        <p class="au-hint mt-1">Chọn nhiều bằng phím giữ (Ctrl/Cmd + nhấp) hoặc kéo chọn.</p>
+                        <p class="bk-hint mt-1">Chọn nhiều bằng phím giữ (Ctrl/Cmd + nhấp) hoặc kéo chọn.</p>
                     </div>
 
                     <div class="col-12 col-lg-2 d-flex flex-column align-items-center justify-content-center gap-2">
-                        <button type="button" class="au-btn au-btn--primary w-100" id="btn-author-add">Thêm vào đầu sách</button>
-                        <button type="button" class="au-btn au-btn--ghost w-100" id="btn-author-remove">Bỏ khỏi đầu sách</button>
+                        <button type="button" class="bk-btn bk-btn--primary w-100" id="btn-author-add">Thêm vào đầu sách</button>
+                        <button type="button" class="bk-btn bk-btn--ghost w-100" id="btn-author-remove">Bỏ khỏi đầu sách</button>
                     </div>
 
                     <div class="col-12 col-lg-5">
-                        <div class="au-field">
+                        <div class="bk-field">
                             <label for="edit-authors-available" class="form-label fw-semibold">Tác giả chưa gán (có sẵn)</label>
                         </div>
-                        <div class="au-field">
+                        <div class="bk-field">
                             <label for="edit-author-available-search" class="visually-hidden">Lọc nhanh tên tác giả chưa gán</label>
                             <input id="edit-author-available-search" type="search" class="form-control form-control-sm mb-2" placeholder="Lọc tên tác giả chưa gán" aria-describedby="edit-author-available-search-hint" />
                         </div>
@@ -178,13 +155,13 @@
                                 <option value="@a.AuthorId">@a.AuthorName</option>
                             }
                         </select>
-                        <p class="au-hint mt-1">Chọn nhiều bằng phím giữ (Ctrl/Cmd + nhấp) hoặc kéo chọn.</p>
+                        <p class="bk-hint mt-1">Chọn nhiều bằng phím giữ (Ctrl/Cmd + nhấp) hoặc kéo chọn.</p>
 
-                        <div class="au-field mt-3">
+                        <div class="bk-field mt-3">
                             <label for="edit-new-author-name">Tên tác giả mới</label>
-                            <input id="edit-new-author-name" name="NewAuthorName" type="text" class="au-control" maxlength="200" value="@ViewBag.NewAuthorName" placeholder="Nhập tên tác giả mới" />
-                            <button type="submit" name="action" value="quickAdd" class="au-btn au-btn--primary mt-2">Thêm tác giả</button>
-                            <p class="au-hint">Chỉ tên tác giả, tối đa 200 ký tự.</p>
+                            <input id="edit-new-author-name" name="NewAuthorName" type="text" class="bk-control" maxlength="200" value="@ViewBag.NewAuthorName" placeholder="Nhập tên tác giả mới" />
+                            <button type="submit" name="action" value="quickAdd" class="bk-btn bk-btn--primary mt-2">Thêm tác giả</button>
+                            <p class="bk-hint">Chỉ tên tác giả, tối đa 200 ký tự.</p>
                         </div>
                     </div>
                 </div>
@@ -192,14 +169,14 @@
         </div>
 
         <!-- Danh sách phân loại -->
-        <div class="au-panel mt-4" aria-label="Phân loại">
-            <div class="au-panel-body">
+        <div class="bk-panel bk-dual" aria-label="Phân loại">
+            <div class="bk-panel-body">
                 <div class="row g-3">
                     <div class="col-12 col-lg-5">
-                        <div class="au-field">
+                        <div class="bk-field">
                             <label for="edit-categories-assigned" class="form-label fw-semibold">Phân loại đã gán cho đầu sách</label>
                         </div>
-                        <div class="au-field">
+                        <div class="bk-field">
                             <label for="edit-category-assigned-search" class="visually-hidden">Lọc nhanh tên phân loại đã gán</label>
                             <input id="edit-category-assigned-search" type="search" class="form-control form-control-sm mb-2" placeholder="Lọc tên phân loại đã gán" aria-describedby="edit-category-assigned-search-hint" />
                         </div>
@@ -209,19 +186,19 @@
                                 <option value="@c.CategoryId">@c.CategoryName</option>
                             }
                         </select>
-                        <p class="au-hint mt-1">Không trùng danh mục ở hai danh sách.</p>
+                        <p class="bk-hint mt-1">Không trùng danh mục ở hai danh sách.</p>
                     </div>
 
                     <div class="col-12 col-lg-2 d-flex flex-column align-items-center justify-content-center gap-2">
-                        <button type="button" class="au-btn au-btn--primary w-100" id="btn-category-add">Thêm vào đầu sách</button>
-                        <button type="button" class="au-btn au-btn--ghost w-100" id="btn-category-remove">Bỏ khỏi đầu sách</button>
+                        <button type="button" class="bk-btn bk-btn--primary w-100" id="btn-category-add">Thêm vào đầu sách</button>
+                        <button type="button" class="bk-btn bk-btn--ghost w-100" id="btn-category-remove">Bỏ khỏi đầu sách</button>
                     </div>
 
                     <div class="col-12 col-lg-5">
-                        <div class="au-field">
+                        <div class="bk-field">
                             <label for="edit-categories-available" class="form-label fw-semibold">Phân loại chưa gán (chưa có)</label>
                         </div>
-                        <div class="au-field">
+                        <div class="bk-field">
                             <label for="edit-category-available-search" class="visually-hidden">Lọc nhanh tên phân loại chưa gán</label>
                             <input id="edit-category-available-search" type="search" class="form-control form-control-sm mb-2" placeholder="Lọc tên phân loại chưa gán" aria-describedby="edit-category-available-search-hint" />
                         </div>
@@ -231,17 +208,17 @@
                                 <option value="@c.CategoryId">@c.CategoryName</option>
                             }
                         </select>
-                        <p class="au-hint mt-1">Không trùng danh mục ở hai danh sách.</p>
+                        <p class="bk-hint mt-1">Không trùng danh mục ở hai danh sách.</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="au-form-actions">
-            <span class="au-form-note">Trường có dấu <span class="au-req">*</span> là bắt buộc.</span>
-            <span class="au-form-spacer"></span>
-            <a href="/Book" class="au-btn au-btn--ghost">Về danh sách</a>
-            <button type="submit" name="action" value="save" class="au-btn au-btn--primary">Cập nhật</button>
+        <div class="bk-form-actions">
+            <span class="bk-form-note">Trường có dấu <span class="req">*</span> là bắt buộc.</span>
+            <span class="bk-form-spacer"></span>
+            <a href="/Book" class="bk-btn bk-btn--ghost">Về danh sách</a>
+            <button type="submit" name="action" value="save" class="bk-btn bk-btn--primary">Cập nhật</button>
         </div>
     </form>
 
@@ -291,5 +268,5 @@
 </section>
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/book.css" asp-append-version="true" />
 }

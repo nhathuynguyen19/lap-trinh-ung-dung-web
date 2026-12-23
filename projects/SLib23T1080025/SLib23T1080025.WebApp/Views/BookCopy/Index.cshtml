@@ -13,7 +13,7 @@
             <div>
                 <h2 class="h5 mb-1">Bản sao: @bookTitle</h2>
                 <p class="text-muted small mb-0">Mã đầu sách: @bookId</p>
-            </div>
+            <form asp-controller="BookCopy" asp-action="Create" method="post" class="card p-3 mb-3"><input type="hidden" name="bookId" value="@ViewData["BookId"]" /><label for="barcode">Mã vạch bản sao mới</label><input id="barcode" name="barcode" required maxlength="50" class="form-control" placeholder="Nhập mã vạch duy nhất" /><button class="btn btn-primary mt-2" type="submit">Thêm bản sao</button></form></div>
             <a href="/Book/Index" class="au-btn au-btn--ghost">
                 <i class="bi bi-arrow-left" aria-hidden="true"></i> Về danh sách đầu sách
             </a>

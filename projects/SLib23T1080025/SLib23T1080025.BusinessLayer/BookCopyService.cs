@@ -47,5 +47,13 @@ namespace SLib23T1080025.BusinessLayer
                 Copies = new List<BookCopyDTO>(copies)
             };
         }
+
+        public async Task<int> AddAsync(int bookId, string barcode)
+        {
+            if (bookId <= 0) throw new KeyNotFoundException("Mã đầu sách phải lớn hơn 0.");
+            if (string.IsNullOrWhiteSpace(barcode)) throw new ArgumentException("Mã vạch không được để trống.");
+            var book = await _bookRepository.GetAsync(bookId) ?? throw new KeyNotFoundException("Đầu sách không tồn tại.");
+            return await _bookCopyRepository.AddAsync(bookId, barcode.Trim());
+        }
     }
 }

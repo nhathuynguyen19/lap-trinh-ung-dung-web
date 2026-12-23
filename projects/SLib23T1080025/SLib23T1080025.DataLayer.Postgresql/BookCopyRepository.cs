@@ -35,5 +35,11 @@ namespace SLib23T1080025.DataLayer.Postgresql
             using var connection = _dbHelper.GetConnection();
             return await connection.QueryAsync<BookCopyDTO>(sql, new { BookId = bookId });
         }
+        public async Task<int> AddAsync(int bookId, string barcode)
+        {
+            const string sql = @"INSERT INTO ""BookCopies"" (""BookId"", ""Barcode"") VALUES (@BookId, @Barcode) RETURNING ""BookCopyId"";";
+            using var connection = _dbHelper.GetConnection();
+            return await connection.ExecuteScalarAsync<int>(sql, new { BookId = bookId, Barcode = barcode });
+        }
     }
 }

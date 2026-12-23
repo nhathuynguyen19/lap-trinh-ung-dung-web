@@ -21,6 +21,14 @@ public class AuthorController : Controller
     /// Hiển thị giao diện bổ sung tác giả, chưa xử lý lưu dữ liệu.
     /// </summary>
     /// <returns>View Edit dùng chung với tiêu đề bổ sung tác giả.</returns>
+
+    public async Task<IActionResult> Details(int id)
+    {
+        if (id <= 0) return NotFound();
+        try { var model = await _authorService.GetAsync(id); return model is null ? NotFound() : View(model); }
+        catch (KeyNotFoundException) { return NotFound(); }
+    }
+
     public IActionResult Create()
     {
         ViewData["Title"] = "Bổ sung tác giả";

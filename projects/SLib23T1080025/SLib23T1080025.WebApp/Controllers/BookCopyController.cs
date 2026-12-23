@@ -38,4 +38,13 @@ public class BookCopyController : Controller
             return NotFound();
         }
     }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(int bookId, string barcode)
+    {
+        try { await _bookCopyService.AddAsync(bookId, barcode); TempData["Success"] = "Đã thêm bản sao sách."; }
+        catch (Exception ex) { TempData["Error"] = ex.Message; }
+        return RedirectToAction(nameof(Index), new { bookId });
+    }
 }
