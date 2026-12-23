@@ -19,6 +19,24 @@
 
     <form asp-controller="Category" asp-action="Delete" asp-route-id="@Model.CategoryId" method="post">
         <div asp-validation-summary="All" class="au-validation" role="alert"></div>
+    @{
+        var usageCount = ViewData["UsageCount"] as int? ?? 0;
+        var secondaryUsageCount = ViewData["SecondaryUsageCount"] as int? ?? 0;
+        var deleteBlocked = (usageCount > 0 || secondaryUsageCount > 0);
+    }
+    @if (deleteBlocked)
+    {
+        <div class="au-validation" role="alert">
+            Không thể xóa thể loại này vì đang có <strong>@usageCount đầu sách</strong>
+            @if (secondaryUsageCount > 0) { <span>và <strong>@secondaryUsageCount thể loại con</strong></span> }.
+            Hãy chuyển các mục liên quan sang danh mục khác hoặc ngừng hoạt động thay vì xóa.
+        </div>
+    }
+    else
+    {
+        <div class="au-alert" role="status"><p>Thể loại này chưa được sử dụng nên có thể xóa.</p></div>
+    }
+
 
         <dl class="au-record-list">
             <dt>Mã thể loại</dt>
@@ -46,7 +64,7 @@
             <span class="au-form-note">Kiểm tra thông tin trước khi xác nhận.</span>
             <span class="au-form-spacer"></span>
             <a asp-action="Index" class="au-btn au-btn--ghost">Trở lại</a>
-            <button type="submit" class="au-btn au-btn--danger">Xác nhận xóa</button>
+            <button type="submit" class="au-btn au-btn--danger" disabled="@deleteBlocked">Xác nhận xóa</button>
         </div>
     </form>
 </div>

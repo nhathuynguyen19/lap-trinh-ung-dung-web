@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Dapper;
 using SLib23T1080025.DataLayer.Interfaces;
+using SLib23T1080025.Models.DTOs;
 using SLib23T1080025.Models.Entities;
 
 namespace SLib23T1080025.DataLayer.Postgresql
@@ -91,5 +92,51 @@ namespace SLib23T1080025.DataLayer.Postgresql
             var count = await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
             return count > 0;
         }
+        public async Task<IEnumerable<LocationDTO>> SearchAsync(string? search, string? sort)
+        {
+            var orderBy = sort switch
+            {
+                "usage" => "\"UsageCount\" DESC, loc.\"LocationName\" ASC",
+                "status" => "loc.\"IsActive\" DESC, loc.\"LocationName\" ASC",
+                "newest" => "loc.\"LocationId\" DESC",
+                "name-desc" => "loc.\"LocationName\" DESC",
+                _ => "loc.\"LocationName\" ASC"
+            };
+            var sql = $@"
+                SELECT loc.""LocationId"", loc.""LocationCode"", loc.""LocationName"", loc.""Floor"", loc.""Room"", loc.""Shelf"", loc.""Description"", loc.""IsActive"",
+                       COUNT(DISTINCT bc.""BookCopyId"") AS ""UsageCount"",
+                       COUNT(DISTINCT CASE WHEN bc.""CopyStatus"" = 'Available' THEN bc.""BookCopyId"" END) AS ""SecondaryUsageCount""
+                FROM ""Locations"" loc
+                LEFT JOIN ""BookCopies"" bc ON bc.""LocationId"" = loc.""LocationId""
+                WHERE (@Search = '' OR loc.""LocationCode"" ILIKE @Pattern OR loc.""LocationName"" ILIKE @Pattern OR loc.""Floor"" ILIKE @Pattern OR loc.""Room"" ILIKE @Pattern OR loc.""Shelf"" ILIKE @Pattern OR loc.""Description"" ILIKE @Pattern OR CAST(loc.""LocationId"" AS text) = @Search)
+                GROUP BY loc.""LocationId"", loc.""LocationCode"", loc.""LocationName"", loc.""Floor"", loc.""Room"", loc.""Shelf"", loc.""Description"", loc.""IsActive""
+                ORDER BY {orderBy};";
+            using var connection = _dbHelper.GetConnection();
+            var keyword = search?.Trim() ?? string.Empty;
+            return await connection.QueryAsync<LocationDTO>(sql, new { Search = keyword, Pattern = "%" + keyword + "%" });
+        }
+
+        public async Task<int> UsageCountAsync(int id)
+        {
+            const string sql = @"
+                SELECT COUNT(DISTINCT bc.""BookCopyId"")
+                FROM ""Locations"" loc
+                LEFT JOIN ""BookCopies"" bc ON bc.""LocationId"" = loc.""LocationId""
+                WHERE loc.""LocationId"" = @Id;";
+            using var connection = _dbHelper.GetConnection();
+            return await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
+        }
+
+        public async Task<int> SecondaryUsageCountAsync(int id)
+        {
+            const string sql = @"
+                SELECT COUNT(DISTINCT CASE WHEN bc.""CopyStatus"" = 'Available' THEN bc.""BookCopyId"" END)
+                FROM ""Locations"" loc
+                LEFT JOIN ""BookCopies"" bc ON bc.""LocationId"" = loc.""LocationId""
+                WHERE loc.""LocationId"" = @Id;";
+            using var connection = _dbHelper.GetConnection();
+            return await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
+        }
+
     }
 }

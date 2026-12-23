@@ -1,4 +1,4 @@
-@model IEnumerable<SLib23T1080025.Models.Entities.MemberType>
+@model IEnumerable<SLib23T1080025.Models.DTOs.MemberTypeDTO>
 
 @{
     ViewData["Title"] = "Danh sách loại độc giả";
@@ -7,6 +7,7 @@
     var activeCount = memberTypes.Count(item => item.IsActive);
     var inactiveCount = total - activeCount;
     var search = ViewData["Search"] as string ?? string.Empty;
+    var sort = ViewData["Sort"] as string ?? "name";
 }
 
 @section Styles {
@@ -21,6 +22,17 @@
             <input id="au-search" name="search" type="search" value="@search"
                    placeholder="Tìm theo mã, tên hoặc chính sách mượn" autocomplete="off" />
         </div>
+        <label class="au-sort">
+            <span>Sắp xếp</span>
+            <select name="sort" aria-label="Sắp xếp loại độc giả" onchange="this.form.requestSubmit()">
+                <option value="name" selected="@(sort == "name")">Tên A–Z</option>
+                <option value="name-desc" selected="@(sort == "name-desc")">Tên Z–A</option>
+                <option value="usage" selected="@(sort == "usage")">Được sử dụng nhiều nhất</option>
+                <option value="status" selected="@(sort == "status")">Đang hoạt động trước</option>
+                <option value="newest" selected="@(sort == "newest")">Mới nhất</option>
+            </select>
+        </label>
+        <button type="submit" class="au-btn au-btn--ghost">Tìm kiếm</button>
         <span class="au-toolbar-spacer"></span>
         <a asp-controller="MemberType" asp-action="Create" class="au-btn au-btn--primary">
             <i class="bi bi-plus-lg" aria-hidden="true"></i>
@@ -68,7 +80,7 @@
             <div class="au-empty-mark"><i class="bi bi-funnel" aria-hidden="true"></i></div>
             <h2>Không có kết quả</h2>
             <p>Không có loại độc giả khớp từ khóa hoặc bộ lọc trạng thái.</p>
-            <button type="button" class="au-btn au-btn--ghost" data-au-reset>Xóa bộ lọc</button>
+            <a asp-controller="MemberType" asp-action="Index" class="au-btn au-btn--ghost">Xóa bộ lọc</a>
         </div>
 
         <div class="au-table-wrap">
@@ -80,6 +92,7 @@
                         <th scope="col" class="au-num">Số sách mượn tối đa</th>
                         <th scope="col" class="au-num">Thời hạn mượn (ngày)</th>
                         <th scope="col" class="au-num">Gia hạn tối đa</th>
+                        <th scope="col" class="au-num">Độc giả</th>
                         <th scope="col">Trạng thái</th>
                         <th scope="col" class="au-actions-col" style="width: 132px">
                             <span class="visually-hidden">Thao tác</span>
@@ -105,6 +118,9 @@
                             <td data-label="Số sách mượn tối đa" class="au-num">@item.MaxActiveLoans</td>
                             <td data-label="Thời hạn mượn (ngày)" class="au-num">@item.LoanPeriodDays</td>
                             <td data-label="Gia hạn tối đa" class="au-num">@item.MaxRenewals</td>
+                            <td data-label="Độc giả" class="au-num">
+                                <span class="au-usage"><strong>@item.UsageCount</strong><small>@item.SecondaryUsageCount đang hoạt động</small></span>
+                            </td>
                             <td data-label="Trạng thái">
                                 @if (item.IsActive)
                                 {
@@ -196,10 +212,7 @@
             if (input) {
                 input.addEventListener('input', apply);
                 if (input.form) {
-                    input.form.addEventListener('submit', event => {
-                        event.preventDefault();
-                        apply();
-                    });
+                    // Submit goes to server so search + sort stay in URL and survive reload.
                 }
             }
 

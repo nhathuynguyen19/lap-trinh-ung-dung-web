@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Dapper;
 using SLib23T1080025.DataLayer.Interfaces;
+using SLib23T1080025.Models.DTOs;
 using SLib23T1080025.Models.Entities;
 
 namespace SLib23T1080025.DataLayer.Postgresql
@@ -87,5 +88,51 @@ namespace SLib23T1080025.DataLayer.Postgresql
             var count = await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
             return count > 0;
         }
+        public async Task<IEnumerable<LanguageDTO>> SearchAsync(string? search, string? sort)
+        {
+            var orderBy = sort switch
+            {
+                "usage" => "\"UsageCount\" DESC, l.\"LanguageName\" ASC",
+                "status" => "l.\"IsActive\" DESC, l.\"LanguageName\" ASC",
+                "newest" => "l.\"LanguageId\" DESC",
+                "name-desc" => "l.\"LanguageName\" DESC",
+                _ => "l.\"LanguageName\" ASC"
+            };
+            var sql = $@"
+                SELECT l.""LanguageId"", l.""LanguageCode"", l.""LanguageName"", l.""IsActive"",
+                       COUNT(DISTINCT b.""BookId"") AS ""UsageCount"",
+                       COUNT(DISTINCT CASE WHEN b.""IsActive"" THEN b.""BookId"" END) AS ""SecondaryUsageCount""
+                FROM ""Languages"" l
+                LEFT JOIN ""Books"" b ON b.""LanguageId"" = l.""LanguageId""
+                WHERE (@Search = '' OR l.""LanguageCode"" ILIKE @Pattern OR l.""LanguageName"" ILIKE @Pattern OR CAST(l.""LanguageId"" AS text) = @Search)
+                GROUP BY l.""LanguageId"", l.""LanguageCode"", l.""LanguageName"", l.""IsActive""
+                ORDER BY {orderBy};";
+            using var connection = _dbHelper.GetConnection();
+            var keyword = search?.Trim() ?? string.Empty;
+            return await connection.QueryAsync<LanguageDTO>(sql, new { Search = keyword, Pattern = "%" + keyword + "%" });
+        }
+
+        public async Task<int> UsageCountAsync(int id)
+        {
+            const string sql = @"
+                SELECT COUNT(DISTINCT b.""BookId"")
+                FROM ""Languages"" l
+                LEFT JOIN ""Books"" b ON b.""LanguageId"" = l.""LanguageId""
+                WHERE l.""LanguageId"" = @Id;";
+            using var connection = _dbHelper.GetConnection();
+            return await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
+        }
+
+        public async Task<int> SecondaryUsageCountAsync(int id)
+        {
+            const string sql = @"
+                SELECT COUNT(DISTINCT CASE WHEN b.""IsActive"" THEN b.""BookId"" END)
+                FROM ""Languages"" l
+                LEFT JOIN ""Books"" b ON b.""LanguageId"" = l.""LanguageId""
+                WHERE l.""LanguageId"" = @Id;";
+            using var connection = _dbHelper.GetConnection();
+            return await connection.ExecuteScalarAsync<int>(sql, new { Id = id });
+        }
+
     }
 }

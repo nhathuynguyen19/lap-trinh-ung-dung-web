@@ -25,7 +25,7 @@ public class AuthorController : Controller
     public async Task<IActionResult> Details(int id)
     {
         if (id <= 0) return NotFound();
-        try { var model = await _authorService.GetAsync(id); return model is null ? NotFound() : View(model); }
+        try { var model = await _authorService.GetAsync(id); ViewData["UsageCount"] = await _authorService.UsageCountAsync(id); ViewData["SecondaryUsageCount"] = await _authorService.SecondaryUsageCountAsync(id); return model is null ? NotFound() : View(model); }
         catch (KeyNotFoundException) { return NotFound(); }
     }
 
@@ -114,10 +114,12 @@ public class AuthorController : Controller
             if (data.AuthorId == 0)
             {
                 await _authorService.AddAsync(data);
+                TempData["Success"] = $"Đã thêm tác giả '{data.AuthorName}'.";
             }
             else
             {
                 await _authorService.UpdateAsync(data);
+                TempData["Success"] = $"Đã cập nhật tác giả '{data.AuthorName}'.";
             }
 
             return RedirectToAction(nameof(Index));
@@ -126,10 +128,15 @@ public class AuthorController : Controller
         {
             return NotFound();
         }
+        catch (CatalogValidationException ex)
+        {
+            ModelState.AddModelError(ex.FieldName, ex.Message);
+            return View("Edit", data);
+        }
         catch (Exception ex)
         {
             logger.LogError(ex, "Không thể lưu tác giả {AuthorId}", data.AuthorId);
-            ModelState.AddModelError("Error", "Không thể lưu thông tin tác giả. Vui lòng thử lại.");
+            ModelState.AddModelError("", "Không thể lưu thông tin tác giả do lỗi hệ thống. Dữ liệu đã nhập được giữ nguyên.");
             return View("Edit", data);
         }
     }
@@ -154,7 +161,8 @@ public class AuthorController : Controller
             {
                 return NotFound();
             }
-
+            ViewData["UsageCount"] = await _authorService.UsageCountAsync(id);
+            ViewData["SecondaryUsageCount"] = await _authorService.SecondaryUsageCountAsync(id);
             return View(model);
         }
         catch (KeyNotFoundException)
@@ -193,6 +201,7 @@ public class AuthorController : Controller
             }
 
             await _authorService.DeleteAsync(id);
+            TempData["Success"] = $"Đã xóa tác giả '{model.AuthorName}'.";
             return RedirectToAction(nameof(Index));
         }
         catch (KeyNotFoundException)
@@ -208,7 +217,9 @@ public class AuthorController : Controller
                     "Không thể tải thông tin tác giả.");
             }
 
-            ModelState.AddModelError("", "Không thể xóa tác giả. Tác giả có thể đang được sách sử dụng hoặc hệ thống gặp lỗi.");
+            ModelState.AddModelError("", ex is CatalogValidationException ? ex.Message : "Không thể xóa tác giả do lỗi hệ thống.");
+            ViewData["UsageCount"] = await _authorService.UsageCountAsync(id);
+            ViewData["SecondaryUsageCount"] = await _authorService.SecondaryUsageCountAsync(id);
             return View("Delete", model);
         }
     }
@@ -220,26 +231,19 @@ public class AuthorController : Controller
     /// <returns>
     /// Tác vụ trả về view chứa danh sách tác giả; nếu có lỗi, trả danh sách rỗng kèm lỗi ModelState.
     /// </returns>
-    public async Task<IActionResult> Index(string? search)
+    public async Task<IActionResult> Index(string? search, string? sort)
     {
         try {
             search = search?.Trim();
+            sort = CatalogText.NormalizeSort(sort);
             ViewData["Search"] = search;
-
-            var model = await _authorService.ListAsync();
-            if (!string.IsNullOrWhiteSpace(search))
-            {
-                model = model.Where(author =>
-                    author.AuthorName.Contains(search, StringComparison.CurrentCultureIgnoreCase)
-                    || (author.Biography?.Contains(search, StringComparison.CurrentCultureIgnoreCase) ?? false));
-            }
-
-            return View(model);
+            ViewData["Sort"] = sort;
+            return View(await _authorService.SearchAsync(search, sort));
         } catch (Exception ex)
         {
             logger.LogError(ex, "Thao tác danh mục thất bại");
             ModelState.AddModelError("", "Không thể tải danh sách tác giả.");
-            return View(new List<Author>());
+            return View(new List<SLib23T1080025.Models.DTOs.AuthorDTO>());
         }
     }
 }
