@@ -1,8 +1,79 @@
+@model SLib23T1080025.WebApp.Controllers.BorrowingViewModel
 @{ ViewData["Title"] = "Mượn sách"; }
 @section Styles {
     <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/operations.css" asp-append-version="true" />
 }
-<div class="au-page op-form"><p class="op-intro">Nhập mã phiếu và mã độc giả để tạo phiếu mượn.</p>@if (TempData["Success"] != null) { <div class="op-alert op-alert--ok" role="status">@TempData["Success"]</div> }
+<div class="au-page op-form">
+<p class="op-intro">Bước 1: tìm độc giả. Bước 2: quét mã vạch từng bản sao vào hàng đợi. Bước 3: kiểm tra hạn trả rồi xác nhận.</p>
+@if (TempData["Success"] != null) { <div class="op-alert op-alert--ok" role="status">@TempData["Success"]</div> }
 @if (TempData["Error"] != null) { <div class="op-alert op-alert--error" role="alert">@TempData["Error"]</div> }
-<form asp-controller="Borrowing" asp-action="Create" method="post"><fieldset class="au-fieldset"><legend>Thông tin phiếu mượn</legend><div class="au-field"><label for="loanCode">Mã phiếu mượn <span class="au-req">*</span></label><input id="loanCode" name="loanCode" required maxlength="30" class="au-control" autocomplete="off" /></div><div class="au-field"><label for="memberId">Mã độc giả <span class="au-req">*</span></label><input id="memberId" name="memberId" type="number" required min="1" class="au-control" inputmode="numeric" /></div><div class="au-field"><label for="barcode">Mã vạch bản sao</label><input id="barcode" name="barcode" maxlength="50" class="au-control" autocomplete="off" placeholder="Quét hoặc nhập mã vạch" /></div><div class="au-form-actions"><span class="au-form-note">Kiểm tra mã trước khi tạo phiếu.</span><span class="au-form-spacer"></span><button class="au-btn au-btn--primary" type="submit"><i class="bi bi-check-lg"></i>Tạo phiếu mượn</button></div></fieldset></form></div>
+@if (Model.Error != null) { <div class="op-alert op-alert--error" role="alert">@Model.Error</div> }
+
+<form method="get" asp-controller="Borrowing" asp-action="Index" role="search">
+  <fieldset class="au-fieldset"><legend>1. Tìm độc giả</legend>
+  <div class="au-field"><label for="memberKeyword">Tên, mã độc giả, điện thoại hoặc email</label>
+  <input id="memberKeyword" name="memberKeyword" value="@Model.MemberKeyword" class="au-control" autocomplete="off" placeholder="Ví dụ: Nguyễn Văn A hoặc DG001" /></div>
+  <div class="au-form-actions"><span class="au-form-spacer"></span><button class="au-btn au-btn--primary" type="submit"><i class="bi bi-search"></i>Tìm độc giả</button></div>
+  @if (!string.IsNullOrWhiteSpace(Model.MemberKeyword) && Model.Members.Count == 0)
+  { <p class="au-empty">Không tìm thấy độc giả khớp “@Model.MemberKeyword”. Kiểm tra lại từ khóa hoặc thêm độc giả ở mục Quản lý độc giả.</p> }
+  @foreach (var m in Model.Members)
+  {
+    <div class="op-card">
+      <strong>@m.FullName</strong> <span class="au-pill">@m.MemberCode</span> <span>@m.MemberTypeName</span>
+      <span>Đang mượn @m.ActiveItemCount/@m.MaxActiveLoans cuốn · Hạn mượn @m.LoanPeriodDays ngày</span>
+      @if (m.BlockedReason != null) { <span class="au-error">@m.BlockedReason</span> }
+      <a class="au-btn" asp-controller="Borrowing" asp-action="Index" asp-route-memberKeyword="@Model.MemberKeyword" asp-route-memberId="@m.MemberId">Chọn độc giả này</a>
+    </div>
+  }
+  </fieldset>
+</form>
+
+@if (Model.Member != null)
+{
+  var m = Model.Member;
+  <section class="op-card" aria-label="Thẻ độc giả đã chọn">
+    <h2>@m.FullName (@m.MemberCode)</h2>
+    <p>@m.MemberTypeName · Trạng thái @m.MemberStatus@(m.ExpiredAt != null ? $" · Hết hạn {m.ExpiredAt:dd/MM/yyyy}" : "")</p>
+    <p>Đang mượn <strong>@m.ActiveItemCount/@m.MaxActiveLoans</strong> cuốn · Quá hạn <strong>@m.OverdueItemCount</strong> cuốn · Còn mượn được <strong>@m.RemainingQuota</strong> cuốn · Hạn trả dự kiến <strong>@DateTime.Today.AddDays(m.LoanPeriodDays).ToString("dd/MM/yyyy")</strong></p>
+    @if (m.BlockedReason != null) { <div class="op-alert op-alert--error" role="alert">@m.BlockedReason</div> }
+  </section>
+
+  <form method="get" asp-controller="Borrowing" asp-action="Index">
+    <input type="hidden" name="memberKeyword" value="@Model.MemberKeyword" />
+    <input type="hidden" name="memberId" value="@m.MemberId" />
+    @foreach (var q in Model.Queue) { <input type="hidden" name="queue" value="@q.Barcode" /> }
+    <fieldset class="au-fieldset"><legend>2. Thêm bản sao vào hàng đợi</legend>
+    <div class="au-field"><label for="barcode">Mã vạch bản sao</label>
+    <input id="barcode" name="barcode" class="au-control" autocomplete="off" placeholder="Quét hoặc nhập mã vạch rồi bấm Thêm" autofocus /></div>
+    <div class="au-form-actions"><span class="au-form-spacer"></span><button class="au-btn au-btn--primary" type="submit"><i class="bi bi-plus-lg"></i>Thêm vào hàng đợi</button></div>
+    </fieldset>
+  </form>
+
+  <section aria-label="Hàng đợi bản sao">
+    <h2>Hàng đợi (@Model.Queue.Count cuốn)</h2>
+    @if (Model.Queue.Count == 0) { <p class="au-empty">Hàng đợi trống. Quét mã vạch bản sao ở bước 2.</p> }
+    @foreach (var q in Model.Queue)
+    {
+      <div class="op-card">
+        <strong>@q.Title</strong> <span class="au-pill">@q.Barcode</span>
+        <span>@q.StatusText@(q.LocationName != null ? $" · {q.LocationName}" : "") · Tình trạng @q.CopyCondition</span>
+        <a class="au-btn au-btn--ghost" asp-controller="Borrowing" asp-action="Index" asp-route-memberKeyword="@Model.MemberKeyword" asp-route-memberId="@m.MemberId"
+           >Bỏ khỏi hàng đợi</a>
+      </div>
+    }
+    @if (Model.Queue.Count > m.RemainingQuota) { <div class="op-alert op-alert--error" role="alert">Hàng đợi vượt hạn mức: chỉ còn mượn được @m.RemainingQuota cuốn.</div> }
+  </section>
+
+  <form method="post" asp-controller="Borrowing" asp-action="Create">
+    <input type="hidden" name="memberId" value="@m.MemberId" />
+    @foreach (var q in Model.Queue) { <input type="hidden" name="queue" value="@q.Barcode" /> }
+    <fieldset class="au-fieldset"><legend>3. Xác nhận mượn</legend>
+    <p>Độc giả <strong>@m.FullName</strong> mượn <strong>@Model.Queue.Count</strong> cuốn, hạn trả <strong>@DateTime.Today.AddDays(m.LoanPeriodDays).ToString("dd/MM/yyyy")</strong>.</p>
+    <div class="au-field"><label for="notes">Ghi chú phiếu</label><input id="notes" name="notes" maxlength="500" class="au-control" /></div>
+    <div class="au-form-actions"><span class="au-form-note">Chỉ xác nhận khi mọi cuốn đều “Sẵn sàng mượn”.</span><span class="au-form-spacer"></span>
+    <button class="au-btn au-btn--primary" type="submit" disabled="@(!Model.CanConfirm)"><i class="bi bi-check-lg"></i>Xác nhận tạo phiếu mượn</button></div>
+    </fieldset>
+  </form>
+}
+</div>

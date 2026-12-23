@@ -1,8 +1,55 @@
+@model SLib23T1080025.WebApp.Controllers.ReturnsViewModel
 @{ ViewData["Title"] = "Trả sách"; }
 @section Styles {
     <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/operations.css" asp-append-version="true" />
 }
-<div class="au-page op-form"><p class="op-intro">Nhập mã phiếu mượn để ghi nhận trả sách.</p>@if (TempData["Success"] != null) { <div class="op-alert op-alert--ok" role="status">@TempData["Success"]</div> }
+<div class="au-page op-form">
+<p class="op-intro">Tra cứu theo mã phiếu, mã vạch bản sao, mã hoặc tên độc giả. Chọn các cuốn trả lần này, kiểm tra quá hạn/phí rồi xác nhận. Phí quá hạn 2.000đ/ngày/cuốn.</p>
+@if (TempData["Success"] != null) { <div class="op-alert op-alert--ok" role="status">@TempData["Success"]</div> }
 @if (TempData["Error"] != null) { <div class="op-alert op-alert--error" role="alert">@TempData["Error"]</div> }
-<form asp-controller="Returns" asp-action="Complete" method="post"><fieldset class="au-fieldset"><legend>Thông tin trả sách</legend><div class="au-field"><label for="loanCode">Mã phiếu mượn <span class="au-req">*</span></label><input id="loanCode" name="loanCode" required maxlength="30" class="au-control" autocomplete="off" /></div><div class="au-form-actions"><span class="au-form-note">Đối chiếu mã trên phiếu trước khi ghi nhận.</span><span class="au-form-spacer"></span><button class="au-btn au-btn--primary" type="submit"><i class="bi bi-check-lg"></i>Ghi nhận trả sách</button></div></fieldset></form></div>
+@if (Model.Error != null) { <div class="op-alert op-alert--error" role="alert">@Model.Error</div> }
+
+<form method="get" asp-controller="Returns" asp-action="Index" role="search">
+  <fieldset class="au-fieldset"><legend>Tra cứu phiếu đang mượn</legend>
+  <div class="au-field"><label for="keyword">Mã phiếu / mã vạch / mã độc giả / tên độc giả</label>
+  <input id="keyword" name="keyword" value="@Model.Keyword" class="au-control" autocomplete="off" placeholder="Để trống để xem phiếu đang mượn gần đây" autofocus /></div>
+  <div class="au-form-actions"><span class="au-form-spacer"></span><button class="au-btn au-btn--primary" type="submit"><i class="bi bi-search"></i>Tra cứu</button></div>
+  </fieldset>
+</form>
+
+@if (Model.Loans.Count == 0)
+{ <p class="au-empty">Không tìm thấy phiếu mượn đang hoạt động khớp “@Model.Keyword”. Kiểm tra lại mã phiếu/mã vạch, hoặc phiếu có thể đã trả hết.</p> }
+
+@foreach (var loan in Model.Loans)
+{
+  <form method="post" asp-controller="Returns" asp-action="Complete">
+    <input type="hidden" name="loanId" value="@loan.LoanId" />
+    <input type="hidden" name="keyword" value="@Model.Keyword" />
+    <fieldset class="au-fieldset">
+      <legend>Phiếu @loan.LoanCode — @loan.MemberName (@loan.MemberCode), mượn @loan.BorrowedAt.ToString("dd/MM/yyyy")</legend>
+      @foreach (var item in loan.Items)
+      {
+        <div class="op-card">
+          <label>
+            <input type="checkbox" name="itemIds" value="@item.LoanItemId" checked />
+            <strong>@item.Title</strong> <span class="au-pill">@item.Barcode</span>
+          </label>
+          <span>Hạn trả @item.DueAt.ToString("dd/MM/yyyy")</span>
+          @if (item.OverdueDays > 0) { <span class="au-error">Quá hạn @item.OverdueDays ngày · Phí @item.Fine.ToString("N0")đ</span> }
+          else { <span>Chưa quá hạn · Phí 0đ</span> }
+        </div>
+      }
+      <p>Tổng phí nếu trả tất cả: <strong>@loan.Items.Sum(i => i.Fine).ToString("N0")đ</strong>. Bỏ chọn cuốn chưa trả để trả một phần; phiếu chỉ hoàn tất khi trả hết.</p>
+      <div class="au-field"><label for="condition-@loan.LoanId">Tình trạng sách khi trả</label>
+      <select id="condition-@loan.LoanId" name="condition" class="au-control">
+        <option value="">Giữ nguyên tình trạng hiện tại</option>
+        <option value="New">Mới</option><option value="Good">Tốt</option>
+        <option value="Fair">Khá</option><option value="Damaged">Hư hỏng</option>
+      </select></div>
+      <div class="au-form-actions"><span class="au-form-spacer"></span>
+      <button class="au-btn au-btn--primary" type="submit"><i class="bi bi-check-lg"></i>Xác nhận trả các cuốn đã chọn</button></div>
+    </fieldset>
+  </form>
+}
+</div>

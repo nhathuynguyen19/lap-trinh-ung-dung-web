@@ -62,6 +62,9 @@ builder.Services.AddScoped<BookService>();
 builder.Services.AddScoped<IBookCopyRepository, BookCopyRepository>();
 builder.Services.AddScoped<BookCopyService>();
 
+builder.Services.AddScoped<ILoanRepository, LoanRepository>();
+builder.Services.AddScoped<LoanService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

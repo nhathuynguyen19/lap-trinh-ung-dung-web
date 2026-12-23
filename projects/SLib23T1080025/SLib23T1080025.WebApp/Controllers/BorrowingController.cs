@@ -1,19 +1,52 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Dapper;
-using SLib23T1080025.DataLayer.Postgresql;
+using SLib23T1080025.BusinessLayer;
+using SLib23T1080025.Models.DTOs;
 namespace SLib23T1080025.WebApp.Controllers;
+
 [Authorize(Roles = WebUserRoles.Admin + "," + WebUserRoles.Employee)]
-public class BorrowingController : Controller
+public class BorrowingController(LoanService loans) : Controller
 {
-    private readonly DbHelper _db;
-    public BorrowingController(DbHelper db) => _db = db;
-    public IActionResult Index() => View();
-    [HttpPost][ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(string loanCode, int memberId, string? barcode)
+    public async Task<IActionResult> Index(string? memberKeyword, int? memberId, string? barcode, string[]? queue)
     {
-        try { using var c=_db.GetConnection(); await c.ExecuteAsync(@"INSERT INTO ""Loans"" (""LoanCode"",""MemberId"") VALUES (@loanCode,@memberId)", new { loanCode, memberId }); if(!string.IsNullOrWhiteSpace(barcode)){ var loanId=await c.ExecuteScalarAsync<int>(@"SELECT ""LoanId"" FROM ""Loans"" WHERE ""LoanCode""=@loanCode",new{loanCode}); var copyId=await c.ExecuteScalarAsync<int?>(@"SELECT ""BookCopyId"" FROM ""BookCopies"" WHERE ""Barcode""=@barcode AND ""Status""='Available'",new{barcode}); if(copyId==null) throw new Exception("Bản sao không sẵn sàng."); await c.ExecuteAsync(@"INSERT INTO ""LoanItems"" (""LoanId"",""BookCopyId"",""DueAt"") VALUES (@loanId,@copyId,LOCALTIMESTAMP+INTERVAL '14 days')",new{loanId,copyId}); await c.ExecuteAsync(@"UPDATE ""BookCopies"" SET ""Status""='OnLoan' WHERE ""BookCopyId""=@copyId",new{copyId}); } TempData["Success"]="Đã tạo phiếu mượn, hạn 14 ngày."; }
-        catch(Exception ex){ TempData["Error"]=ex.Message; }
-        return RedirectToAction(nameof(Index));
+        var vm = new BorrowingViewModel { MemberKeyword = memberKeyword };
+        try
+        {
+            vm.Members = await loans.SearchMembersAsync(memberKeyword);
+            var codes = (queue ?? []).ToList();
+            if (!string.IsNullOrWhiteSpace(barcode) && !codes.Contains(barcode.Trim(), StringComparer.OrdinalIgnoreCase))
+                codes.Add(barcode.Trim());
+            vm.Queue = await loans.BuildQueueAsync(codes);
+            if (memberId is > 0) vm.Member = await loans.GetMemberCardAsync(memberId.Value);
+        }
+        catch (Exception ex) { vm.Error = ex.Message; }
+        return View(vm);
     }
+
+    [HttpPost][ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(int memberId, string[]? queue, string? notes)
+    {
+        try
+        {
+            var r = await loans.BorrowAsync(memberId, queue, notes);
+            TempData["Success"] = $"Đã tạo phiếu {r.LoanCode} cho {r.MemberName}: {r.ItemCount} cuốn, hạn trả {r.DueAt:dd/MM/yyyy}.";
+            return RedirectToAction(nameof(Index));
+        }
+        catch (Exception ex)
+        {
+            TempData["Error"] = ex.Message;
+            return RedirectToAction(nameof(Index), new { memberId, queue });
+        }
+    }
+}
+
+public class BorrowingViewModel
+{
+    public string? MemberKeyword { get; set; }
+    public List<MemberLoanCardDTO> Members { get; set; } = new();
+    public MemberLoanCardDTO? Member { get; set; }
+    public List<CopyQueueItemDTO> Queue { get; set; } = new();
+    public string? Error { get; set; }
+    public bool CanConfirm => Member != null && Member.BlockedReason == null && Queue.Count > 0
+        && Queue.All(q => q.IsReady) && Queue.Count <= Member.RemainingQuota;
 }

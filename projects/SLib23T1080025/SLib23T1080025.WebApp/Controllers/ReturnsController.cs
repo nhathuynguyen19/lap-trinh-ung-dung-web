@@ -1,19 +1,38 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Dapper;
-using SLib23T1080025.DataLayer.Postgresql;
+using SLib23T1080025.BusinessLayer;
+using SLib23T1080025.Models.DTOs;
 namespace SLib23T1080025.WebApp.Controllers;
+
 [Authorize(Roles = WebUserRoles.Admin + "," + WebUserRoles.Employee)]
-public class ReturnsController : Controller
+public class ReturnsController(LoanService loans) : Controller
 {
-    private readonly DbHelper _db;
-    public ReturnsController(DbHelper db) => _db = db;
-    public IActionResult Index() => View();
-    [HttpPost][ValidateAntiForgeryToken]
-    public async Task<IActionResult> Complete(string loanCode)
+    public async Task<IActionResult> Index(string? keyword)
     {
-        try { using var c=_db.GetConnection(); var n=await c.ExecuteAsync(@"UPDATE ""Loans"" SET ""LoanStatus""='Completed' WHERE ""LoanCode""=@loanCode AND ""LoanStatus""='Active'", new { loanCode }); if(n==0) throw new Exception("Không tìm thấy phiếu mượn đang hoạt động."); await c.ExecuteAsync(@"UPDATE ""LoanItems"" SET ""ItemStatus""='Returned',""ReturnedAt""=LOCALTIMESTAMP WHERE ""LoanId"" IN (SELECT ""LoanId"" FROM ""Loans"" WHERE ""LoanCode""=@loanCode) AND ""ReturnedAt"" IS NULL",new{loanCode}); await c.ExecuteAsync(@"UPDATE ""BookCopies"" SET ""Status""='Available' WHERE ""BookCopyId"" IN (SELECT ""BookCopyId"" FROM ""LoanItems"" WHERE ""LoanId"" IN (SELECT ""LoanId"" FROM ""Loans"" WHERE ""LoanCode""=@loanCode))",new{loanCode}); TempData["Success"]="Đã ghi nhận trả sách."; }
-        catch(Exception ex){ TempData["Error"]=ex.Message; }
-        return RedirectToAction(nameof(Index));
+        var vm = new ReturnsViewModel { Keyword = keyword };
+        try { vm.Loans = await loans.FindActiveLoansAsync(keyword); }
+        catch (Exception ex) { vm.Error = ex.Message; }
+        return View(vm);
     }
+
+    [HttpPost][ValidateAntiForgeryToken]
+    public async Task<IActionResult> Complete(int loanId, int[]? itemIds, string? condition, string? keyword)
+    {
+        try
+        {
+            var r = await loans.ReturnAsync(loanId, itemIds, condition);
+            var fine = r.TotalFine > 0 ? $" Phí quá hạn: {r.TotalFine:N0}đ." : " Không có phí quá hạn.";
+            var rest = r.LoanCompleted ? " Phiếu đã hoàn tất." : $" Còn {r.RemainingCount} cuốn chưa trả.";
+            TempData["Success"] = $"Đã ghi nhận trả {r.ReturnedCount} cuốn của phiếu {r.LoanCode}.{fine}{rest}";
+        }
+        catch (Exception ex) { TempData["Error"] = ex.Message; }
+        return RedirectToAction(nameof(Index), new { keyword });
+    }
+}
+
+public class ReturnsViewModel
+{
+    public string? Keyword { get; set; }
+    public List<ActiveLoanDTO> Loans { get; set; } = new();
+    public string? Error { get; set; }
 }
