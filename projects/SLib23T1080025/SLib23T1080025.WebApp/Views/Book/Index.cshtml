@@ -195,7 +195,7 @@
                         @for (int i = 1; i <= Model.TotalPages; i++)
                         {
                             <li class="page-item @(i == Model.Page ? "active" : null)">
-                                <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-publisher="@ViewBag.SelectedPublisher" asp-route-language="@ViewBag.SelectedLanguage" asp-route-category="@ViewBag.SelectedCategory" asp-route-search="@ViewBag.SearchKeyword" asp-route-pageSize="@Model.PageSize" aria-current="@(i == Model.Page ? "page" : null)">@i</a>
+                                <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-publisher="@ViewBag.SelectedPublisher" asp-route-language="@ViewBag.SelectedLanguage" asp-route-category="@ViewBag.SelectedCategory" asp-route-search="@ViewBag.SearchKeyword" asp-route-pageSize="@Model.PageSize"page" : null)">@i</a>
                             </li>
                         }
                         <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : null)">

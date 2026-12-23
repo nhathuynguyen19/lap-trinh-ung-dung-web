@@ -8,7 +8,7 @@ document.querySelectorAll('select').forEach(s=>{if(s.options.length<8)return;con
 document.querySelectorAll('form[action*="Delete"],form[action*="delete"]').forEach(f=>f.addEventListener('submit',e=>{if(!confirm('Bạn chắc chắn muốn xóa? Hành động này không thể hoàn tác.'))e.preventDefault()}));
 
 // One active sidebar item for the current module; parent groups stay open.
-(()=>{const path=location.pathname.replace(/\/+$/,'').toLowerCase()||'/home';document.querySelectorAll('.sidebar-menu a.nav-link[href]').forEach(a=>{const href=new URL(a.href,location.origin).pathname.replace(/\/+$/,'').toLowerCase();const match=href!=='#'&&(path===href||path.startsWith(href+'/')||(href==='/home'&&path==='/'));a.classList.toggle('active',match);if(match)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})})();
+(()=>{const path=location.pathname.replace(/\/+$/,'').toLowerCase()||'/home';document.querySelectorAll('.sidebar-menu a.nav-link[href]').forEach(a=>{const raw=a.getAttribute('href');if(!raw||raw==='#'){a.classList.remove('active');a.removeAttribute('aria-current');return}const href=new URL(a.href,location.origin).pathname.replace(/\/+$/,'').toLowerCase();const match=href!=='#'&&(path===href||path.startsWith(href+'/')||(href==='/home'&&path==='/'));a.classList.toggle('active',match);if(match)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})})();
 
 // Deterministic sidebar toggle for desktop/mobile.
 document.querySelectorAll('[data-slib-toggle="sidebar"]').forEach(btn=>btn.addEventListener('click',e=>{e.preventDefault();const open=document.body.classList.toggle('sidebar-open');document.body.classList.toggle('sidebar-collapse',!open);btn.setAttribute('aria-expanded',open)}));

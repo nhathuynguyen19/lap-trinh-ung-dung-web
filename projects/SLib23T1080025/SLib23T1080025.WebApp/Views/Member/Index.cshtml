@@ -147,7 +147,7 @@
                     }
                     @for (var pageNumber = startPage; pageNumber <= endPage; pageNumber++)
                     {
-                        <a asp-action="Index" asp-route-name="@name" asp-route-memberTypeId="@selectedType" asp-route-status="@selectedStatus" asp-route-page="@pageNumber" class="au-btn @(pageNumber == Model.Page ? "au-btn--primary" : "au-btn--ghost")" aria-current="@(pageNumber == Model.Page ? "page" : null)">@pageNumber</a>
+                        <a asp-action="Index" asp-route-name="@name" asp-route-memberTypeId="@selectedType" asp-route-status="@selectedStatus" asp-route-page="@pageNumber" class="au-btn @(pageNumber == Model.Page ? "au-btn--primary" : "au-btn--ghost")"page" : null)">@pageNumber</a>
                     }
                     @if (Model.Page < Model.TotalPages)
                     {
