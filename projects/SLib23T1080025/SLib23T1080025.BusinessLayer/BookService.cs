@@ -446,7 +446,7 @@ namespace SLib23T1080025.BusinessLayer
 
             data.Title = title;
             data.Subtitle = string.IsNullOrWhiteSpace(data.Subtitle) ? null : data.Subtitle.Trim();
-            data.ISBN = string.IsNullOrWhiteSpace(data.ISBN) ? null : data.ISBN.Trim();
+            data.ISBN = string.IsNullOrWhiteSpace(data.ISBN) ? null : data.ISBN.Trim().Replace("-","").Replace(" ","").ToUpperInvariant();
             data.Edition = string.IsNullOrWhiteSpace(data.Edition) ? null : data.Edition.Trim();
             data.CoverImagePath = string.IsNullOrWhiteSpace(data.CoverImagePath) ? null : data.CoverImagePath.Trim();
             data.Description = string.IsNullOrWhiteSpace(data.Description) ? null : data.Description.Trim();
