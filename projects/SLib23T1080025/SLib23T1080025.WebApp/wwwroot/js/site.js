@@ -15,3 +15,6 @@ document.querySelectorAll('[data-slib-toggle="sidebar"]').forEach(btn=>btn.addEv
 
 // live-book-search: filter table rows on typing
 document.querySelectorAll('input[type="search"],input[name="search"],input[name="Search"]').forEach(inp=>inp.addEventListener('input',()=>{const q=inp.value.toLowerCase();document.querySelectorAll('tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q)?'':'none')}));
+
+// child-active sidebar
+document.querySelectorAll('.sidebar-menu .nav-link').forEach(a=>{const h=a.getAttribute('href')||'';if(h.startsWith('/')&&location.pathname.toLowerCase().startsWith(h.toLowerCase())&&h.length>1){a.classList.add('active');a.closest('.nav-item')?.parentElement?.closest('.nav-item')?.classList.add('menu-open')}});
