@@ -16,4 +16,11 @@ public class EmployeeController : Controller
         catch(Exception ex){ TempData["Error"]=ex.Message; }
         return RedirectToAction(nameof(Index));
     }
+    [HttpPost][ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(int employeeId)
+    {
+        try { using var c=_db.GetConnection(); var n=await c.ExecuteAsync(@"UPDATE ""Employees"" SET ""IsWorking""=false WHERE ""EmployeeId""=@employeeId", new { employeeId }); if(n==0) throw new Exception("Không tìm thấy nhân viên."); TempData["Success"]="Đã ngừng làm việc nhân viên."; }
+        catch(Exception ex){ TempData["Error"]=ex.Message; }
+        return RedirectToAction(nameof(Index));
+    }
 }
