@@ -40,28 +40,34 @@ public class BookController : Controller
     [HttpGet]
     public async Task<IActionResult> Create()
     {
-        ViewBag.Publishers = await _bookService.ListPublishersAsync();
-        ViewBag.Languages = await _bookService.ListLanguagesAsync();
+        await SetCreateViewBagAsync(Array.Empty<int>(), Array.Empty<int>(), null);
         return View(new Book());
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Book data, string saveAction)
+    public async Task<IActionResult> Create(
+        Book data,
+        int[]? assignedAuthors,
+        int[]? assignedCategories,
+        string? newAuthorName,
+        string saveAction)
     {
+        assignedAuthors ??= Array.Empty<int>();
+        assignedCategories ??= Array.Empty<int>();
+
         if (!ModelState.IsValid)
         {
-            ViewBag.Publishers = await _bookService.ListPublishersAsync();
-            ViewBag.Languages = await _bookService.ListLanguagesAsync();
+            await SetCreateViewBagAsync(assignedAuthors, assignedCategories, newAuthorName);
             return View(data);
         }
 
         try
         {
-            int id = await _bookService.AddAsync(data);
+            int id = await _bookService.AddWithAssignmentsAsync(
+                data, assignedAuthors, assignedCategories, newAuthorName);
+            TempData["Success"] = $"Đã thêm đầu sách '{data.Title}' cùng tác giả/phân loại đã chọn.";
 
-            // 2 thao tác lưu ở màn hình thêm mới: "Lưu và nhập sách mới" quay lại
-            // màn hình nhập tiếp; "Lưu và tiếp tục cập nhật" sang trang cập nhật.
             if (saveAction == "continue")
                 return RedirectToAction(nameof(Edit), new { id });
             if (saveAction == "new")
@@ -69,14 +75,32 @@ public class BookController : Controller
 
             return RedirectToAction(nameof(Index));
         }
-        catch (Exception)
+        catch (Exception ex) when (ex is KeyNotFoundException || ex.Message.Contains("ngừng hoạt động"))
         {
-            // Không đưa ex.Message ra giao diện (có thể lộ chi tiết kỹ thuật).
-            ModelState.AddModelError(string.Empty, "Không thể lưu đầu sách. Vui lòng kiểm tra lại thông tin đã nhập.");
-            ViewBag.Publishers = await _bookService.ListPublishersAsync();
-            ViewBag.Languages = await _bookService.ListLanguagesAsync();
+            ModelState.AddModelError(string.Empty, ex.Message);
+            await SetCreateViewBagAsync(assignedAuthors, assignedCategories, newAuthorName);
             return View(data);
         }
+        catch (Exception)
+        {
+            ModelState.AddModelError(string.Empty, "Không thể lưu đầu sách. Vui lòng kiểm tra lại thông tin đã nhập.");
+            await SetCreateViewBagAsync(assignedAuthors, assignedCategories, newAuthorName);
+            return View(data);
+        }
+    }
+
+    private async Task SetCreateViewBagAsync(
+        IEnumerable<int> selectedAuthorIds,
+        IEnumerable<int> selectedCategoryIds,
+        string? newAuthorName)
+    {
+        ViewBag.Publishers = await _bookService.ListPublishersAsync();
+        ViewBag.Languages = await _bookService.ListLanguagesAsync();
+        ViewBag.Authors = await _bookService.ListAuthorsAsync();
+        ViewBag.Categories = await _bookService.ListCategoriesAsync();
+        ViewBag.SelectedAuthorIds = selectedAuthorIds.Distinct().ToHashSet();
+        ViewBag.SelectedCategoryIds = selectedCategoryIds.Distinct().ToHashSet();
+        ViewBag.NewAuthorName = newAuthorName;
     }
 
     [HttpGet]

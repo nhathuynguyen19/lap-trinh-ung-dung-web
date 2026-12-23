@@ -1,121 +1,112 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+    bool IsCurrent(string controller) => string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase);
+    var catalogControllers = new[] { "Publisher", "Author", "Category", "Language", "MemberType", "Member", "Location" };
+    var operationControllers = new[] { "Book", "BookCopy", "Employee", "Borrowing", "Returns" };
+    var catalogOpen = catalogControllers.Contains(currentController, StringComparer.OrdinalIgnoreCase);
+    var operationsOpen = operationControllers.Contains(currentController, StringComparer.OrdinalIgnoreCase);
+}
 <!--begin::Sidebar-->
 <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
-    <!--begin::Sidebar Brand-->
     <div class="sidebar-brand">
-        <a href="~/Home" class="brand-link">
-            <img src="~/favicon.svg" alt="Logo" class="brand-image opacity-75 shadow" />
+        <a href="~/Home" class="brand-link" aria-label="Slib23T1080025 - Trang chủ">
+            <img src="~/favicon.svg" alt="" class="brand-image opacity-75 shadow" />
             <span class="brand-text fw-light">Slib23T1080025</span>
         </a>
     </div>
-    <!--end::Sidebar Brand-->
-    <!--begin::Sidebar Wrapper-->
     <div class="sidebar-wrapper">
-        <nav class="mt-2">
-            <!--begin::Sidebar Menu-->
-            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="navigation"
-                aria-label="Main navigation" data-accordion="false" id="navigation">
-
+        <nav class="mt-2" aria-label="Điều hướng chính">
+            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation">
                 <li class="nav-item">
-                    <a href="~/Home" class="nav-link">
-                        <i class="nav-icon bi bi-speedometer2"></i>
+                    <a href="~/Home" class="nav-link @(IsCurrent("Home") ? "active" : null)" aria-current="@(IsCurrent("Home") ? "page" : null)">
+                        <i class="nav-icon bi bi-speedometer2" aria-hidden="true"></i>
                         <p>Trang chủ</p>
                     </a>
                 </li>
-
-                <li class="nav-item menu-open">
-                    <a href="#" class="nav-link active">
-                        <i class="nav-icon bi bi-archive"></i>
-                        <p>
-                            Danh mục dữ liệu
-                            <i class="nav-arrow bi bi-chevron-right"></i>
-                        </p>
+                <li class="nav-item @(catalogOpen ? "menu-open" : null)">
+                    <a href="#" class="nav-link" aria-expanded="@catalogOpen.ToString().ToLowerInvariant()" aria-controls="sidebar-catalog-menu">
+                        <i class="nav-icon bi bi-archive" aria-hidden="true"></i>
+                        <p>Danh mục dữ liệu <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i></p>
                     </a>
-                    <ul class="nav nav-treeview">
+                    <ul class="nav nav-treeview" id="sidebar-catalog-menu">
                         <li class="nav-item">
-                            <a href="~/Publisher" class="nav-link">
-                                <i class="nav-icon bi bi-building"></i>
+                            <a href="~/Publisher" class="nav-link @(IsCurrent("Publisher") ? "active" : null)" aria-current="@(IsCurrent("Publisher") ? "page" : null)">
+                                <i class="nav-icon bi bi-building" aria-hidden="true"></i>
                                 <p>Nhà xuất bản</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="~/Author" class="nav-link">
-                                <i class="nav-icon bi bi-pen"></i>
+                            <a href="~/Author" class="nav-link @(IsCurrent("Author") ? "active" : null)" aria-current="@(IsCurrent("Author") ? "page" : null)">
+                                <i class="nav-icon bi bi-pen" aria-hidden="true"></i>
                                 <p>Tác giả</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="~/Category" class="nav-link">
-                                <i class="nav-icon bi bi-tags"></i>
+                            <a href="~/Category" class="nav-link @(IsCurrent("Category") ? "active" : null)" aria-current="@(IsCurrent("Category") ? "page" : null)">
+                                <i class="nav-icon bi bi-tags" aria-hidden="true"></i>
                                 <p>Phân loại sách</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="~/Language" class="nav-link">
-                                <i class="nav-icon bi bi-translate"></i>
+                            <a href="~/Language" class="nav-link @(IsCurrent("Language") ? "active" : null)" aria-current="@(IsCurrent("Language") ? "page" : null)">
+                                <i class="nav-icon bi bi-translate" aria-hidden="true"></i>
                                 <p>Ngôn ngữ</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="~/MemberType" class="nav-link">
-                                <i class="nav-icon bi bi-person-badge"></i>
+                            <a href="~/MemberType" class="nav-link @(IsCurrent("MemberType") ? "active" : null)" aria-current="@(IsCurrent("MemberType") ? "page" : null)">
+                                <i class="nav-icon bi bi-person-badge" aria-hidden="true"></i>
                                 <p>Phân loại độc giả</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="~/Member" class="nav-link">
-                                <i class="nav-icon bi bi-people"></i>
+                            <a href="~/Member" class="nav-link @(IsCurrent("Member") ? "active" : null)" aria-current="@(IsCurrent("Member") ? "page" : null)">
+                                <i class="nav-icon bi bi-people" aria-hidden="true"></i>
                                 <p>Quản lý độc giả</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="~/Location" class="nav-link">
-                                <i class="nav-icon bi bi-geo-alt"></i>
+                            <a href="~/Location" class="nav-link @(IsCurrent("Location") ? "active" : null)" aria-current="@(IsCurrent("Location") ? "page" : null)">
+                                <i class="nav-icon bi bi-geo-alt" aria-hidden="true"></i>
                                 <p>Nơi lưu trữ sách</p>
                             </a>
                         </li>
                     </ul>
                 </li>
-
-                <li class="nav-item menu-open">
-                    <a href="#" class="nav-link active">
-                        <i class="nav-icon bi bi-journal-bookmark"></i>
-                        <p>
-                            Nghiệp vụ thư viện
-                            <i class="nav-arrow bi bi-chevron-right"></i>
-                        </p>
+                <li class="nav-item @(operationsOpen ? "menu-open" : null)">
+                    <a href="#" class="nav-link" aria-expanded="@operationsOpen.ToString().ToLowerInvariant()" aria-controls="sidebar-operations-menu">
+                        <i class="nav-icon bi bi-journal-bookmark" aria-hidden="true"></i>
+                        <p>Nghiệp vụ thư viện <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i></p>
                     </a>
-                    <ul class="nav nav-treeview">
+                    <ul class="nav nav-treeview" id="sidebar-operations-menu">
                         <li class="nav-item">
-                            <a href="~/Book" class="nav-link">
-                                <i class="nav-icon bi bi-book"></i>
+                            <a href="~/Book" class="nav-link @(IsCurrent("Book") ? "active" : null)" aria-current="@(IsCurrent("Book") ? "page" : null)">
+                                <i class="nav-icon bi bi-book" aria-hidden="true"></i>
                                 <p>Quản lý sách</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="~/Employee" class="nav-link">
-                                <i class="nav-icon bi bi-person-workspace"></i>
+                            <a href="~/Employee" class="nav-link @(IsCurrent("Employee") ? "active" : null)" aria-current="@(IsCurrent("Employee") ? "page" : null)">
+                                <i class="nav-icon bi bi-person-workspace" aria-hidden="true"></i>
                                 <p>Quản lý nhân viên</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="~/Borrowing" class="nav-link">
-                                <i class="nav-icon bi bi-box-arrow-right"></i>
+                            <a href="~/Borrowing" class="nav-link @(IsCurrent("Borrowing") ? "active" : null)" aria-current="@(IsCurrent("Borrowing") ? "page" : null)">
+                                <i class="nav-icon bi bi-box-arrow-right" aria-hidden="true"></i>
                                 <p>Mượn sách</p>
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a href="~/Returns" class="nav-link">
-                                <i class="nav-icon bi bi-box-arrow-in-left"></i>
+                            <a href="~/Returns" class="nav-link @(IsCurrent("Returns") ? "active" : null)" aria-current="@(IsCurrent("Returns") ? "page" : null)">
+                                <i class="nav-icon bi bi-box-arrow-in-left" aria-hidden="true"></i>
                                 <p>Trả sách</p>
                             </a>
                         </li>
                     </ul>
                 </li>
-
             </ul>
-            <!--end::Sidebar Menu-->
         </nav>
     </div>
-    <!--end::Sidebar Wrapper-->
 </aside>
 <!--end::Sidebar-->

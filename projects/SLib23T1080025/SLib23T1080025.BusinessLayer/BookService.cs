@@ -148,6 +148,14 @@ namespace SLib23T1080025.BusinessLayer
                 .OrderBy(c => c.CategoryName);
         }
 
+        /// <summary>Lấy tác giả đang hoạt động để gán ngay khi thêm/sửa sách.</summary>
+        public async Task<IEnumerable<Author>> ListAuthorsAsync()
+        {
+            return (await _authorRepository.ListAsync())
+                .Where(a => a.IsActive)
+                .OrderBy(a => a.AuthorName);
+        }
+
         /// <summary>
         /// Kiểm tra dữ liệu, thêm đầu sách (chỉ thông tin cơ bản ở màn hình thêm mới)
         /// và trả về ID được tạo.
@@ -164,6 +172,65 @@ namespace SLib23T1080025.BusinessLayer
                 throw new Exception("Không thể thêm đầu sách.");
 
             return id;
+        }
+
+        /// <summary>
+        /// Thêm đầu sách và gán tác giả/phân loại ngay trong cùng luồng nhập liệu.
+        /// Mọi lựa chọn được kiểm tra trước khi ghi sách để tránh tạo sách dở dang;
+        /// tên tác giả mới (nếu có) được tạo hoặc tái sử dụng nếu đã tồn tại.
+        /// </summary>
+        public async Task<int> AddWithAssignmentsAsync(
+            Book data,
+            IEnumerable<int>? authorIds,
+            IEnumerable<int>? categoryIds,
+            string? newAuthorName = null)
+        {
+            await ValidateBookAsync(data);
+            var authors = (authorIds ?? Enumerable.Empty<int>()).Distinct().ToList();
+            var categories = (categoryIds ?? Enumerable.Empty<int>()).Distinct().ToList();
+            await ValidateAssignmentsAsync(authors, categories);
+
+            if (!string.IsNullOrWhiteSpace(newAuthorName))
+            {
+                int newAuthorId = await QuickAddAuthorAsync(newAuthorName);
+                if (!authors.Contains(newAuthorId))
+                    authors.Add(newAuthorId);
+            }
+
+            int id = await AddAsync(data);
+            try
+            {
+                await SyncAuthorsAsync(id, authors);
+                await SyncCategoriesAsync(id, categories);
+            }
+            catch
+            {
+                // Bù trừ an toàn: không để lại đầu sách hoạt động khi gán liên kết thất bại.
+                data.BookId = id;
+                data.IsActive = false;
+                data.UpdatedAt = DateTime.UtcNow;
+                await _bookRepository.UpdateAsync(data);
+                throw;
+            }
+            return id;
+        }
+
+        private async Task ValidateAssignmentsAsync(IEnumerable<int> authorIds, IEnumerable<int> categoryIds)
+        {
+            foreach (int authorId in authorIds)
+            {
+                var author = await _authorRepository.GetAsync(authorId)
+                    ?? throw new KeyNotFoundException("Tác giả đã chọn không tồn tại.");
+                if (!author.IsActive)
+                    throw new Exception($"Tác giả '{author.AuthorName}' đang ngừng hoạt động.");
+            }
+            foreach (int categoryId in categoryIds)
+            {
+                var category = await _categoryRepository.GetAsync(categoryId)
+                    ?? throw new KeyNotFoundException("Phân loại đã chọn không tồn tại.");
+                if (!category.IsActive)
+                    throw new Exception($"Phân loại '{category.CategoryName}' đang ngừng hoạt động.");
+            }
         }
 
         /// <summary>
@@ -199,6 +266,15 @@ namespace SLib23T1080025.BusinessLayer
             string name = authorName.Trim();
             if (name.Length > 200)
                 throw new Exception("Tên tác giả không được vượt quá 200 ký tự.");
+
+            var existing = (await _authorRepository.ListAsync())
+                .FirstOrDefault(a => string.Equals(a.AuthorName?.Trim(), name, StringComparison.OrdinalIgnoreCase));
+            if (existing is not null)
+            {
+                if (!existing.IsActive)
+                    throw new Exception($"Tác giả '{existing.AuthorName}' đã tồn tại nhưng đang ngừng hoạt động.");
+                return existing.AuthorId;
+            }
 
             int id = await _authorRepository.AddAsync(new Author { AuthorName = name, IsActive = true });
             if (id <= 0)
@@ -292,11 +368,7 @@ namespace SLib23T1080025.BusinessLayer
         private async Task SyncAuthorsAsync(int bookId, IEnumerable<int> authorIds)
         {
             var wanted = authorIds.Distinct().ToList();
-            foreach (int authorId in wanted)
-            {
-                var author = await _authorRepository.GetAsync(authorId)
-                    ?? throw new KeyNotFoundException("Tác giả không tồn tại.");
-            }
+            await ValidateAssignmentsAsync(wanted, Enumerable.Empty<int>());
 
             var current = (await _bookRepository.ListAuthorsAsync(bookId))
                 .Select(a => a.AuthorId).ToHashSet();
@@ -317,11 +389,7 @@ namespace SLib23T1080025.BusinessLayer
         private async Task SyncCategoriesAsync(int bookId, IEnumerable<int> categoryIds)
         {
             var wanted = categoryIds.Distinct().ToList();
-            foreach (int categoryId in wanted)
-            {
-                var category = await _categoryRepository.GetAsync(categoryId)
-                    ?? throw new KeyNotFoundException("Phân loại không tồn tại.");
-            }
+            await ValidateAssignmentsAsync(Enumerable.Empty<int>(), wanted);
 
             var current = (await _bookRepository.ListCategoriesAsync(bookId))
                 .Select(c => c.CategoryId).ToHashSet();
