@@ -6,7 +6,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f4f7fb" />
+    <meta name="theme-color" content="#f7f8f9" />
     <title>Đăng nhập - SLib23T1080025</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
@@ -15,10 +15,10 @@
     <style>
         :root {
             color-scheme: light;
-            --login-ink: #14243a;
-            --login-muted: #64748b;
-            --login-primary: #2563eb;
-            --login-border: #dce5f0;
+            --login-ink: #191b20;
+            --login-muted: #5f6670;
+            --login-primary: #191b20;
+            --login-border: #e3e5e9;
         }
 
         body {
@@ -26,7 +26,7 @@
             min-height: 100vh;
             margin: 0;
             color: var(--login-ink);
-            background: #f4f7fb;
+            background: #f7f8f9;
             font-family: "Source Sans 3", "Segoe UI", sans-serif;
         }
 
@@ -43,8 +43,8 @@
             padding: clamp(2rem, 6vw, 5rem);
             color: #fff;
             background:
-                radial-gradient(ellipse at 15% 85%, rgb(51 113 223 / 30%), transparent 48%),
-                linear-gradient(145deg, #10243d 0%, #183d67 100%);
+                radial-gradient(ellipse at 15% 85%, rgb(255 255 255 / 14%), transparent 48%),
+                linear-gradient(145deg, #141519 0%, #23252c 100%);
         }
 
         .brand-mark {
@@ -74,7 +74,7 @@
         }
 
         .brand-kicker {
-            color: #a9c8ff;
+            color: #cdd1d7;
             font-size: 0.8rem;
             font-weight: 700;
             letter-spacing: 0.16em;
@@ -185,7 +185,7 @@
         }
 
         .home-link:hover {
-            color: #1d4ed8;
+            color: #000000;
             text-decoration: underline;
         }
 
@@ -222,6 +222,8 @@
                 padding: 1.25rem;
             }
         }
+            .login-submit { background: var(--login-primary); border-color: var(--login-primary); min-height: 44px; border-radius: 6px; font-weight: 650; }
+        .login-submit:hover, .login-submit:focus { background: #000; border-color: #000; }
     </style>
 </head>
 <body>

@@ -11,7 +11,7 @@
         displayName = "Người dùng";
     }
 
-    var photoUrl = Url.Content("~/lib/adminlte/assets/img/user2-160x160.jpg");
+    var photoUrl = Url.Content("~/favicon.svg");
     if (!string.IsNullOrWhiteSpace(userData?.Photo))
     {
         photoUrl = userData.Photo;
@@ -34,13 +34,13 @@
         <ul class="navbar-nav ms-auto">
             <!--begin::User Menu Dropdown-->
             <li class="nav-item dropdown user-menu">
-                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="Menu tài khoản">
                     <img src="@photoUrl" class="user-image rounded-circle shadow" alt="Ảnh đại diện của @displayName" />
                     <span class="d-none d-md-inline">@displayName</span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                     <!--begin::User Image-->
-                    <li class="user-header text-bg-primary">
+                    <li class="user-header">
                         <img src="@photoUrl" class="rounded-circle shadow" alt="Ảnh đại diện của @displayName" />
                         <p>
                             @displayName
