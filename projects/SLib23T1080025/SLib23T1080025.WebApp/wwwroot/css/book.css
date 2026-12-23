@@ -620,3 +620,6 @@ textarea.bk-control {
     .bk-table thead th:last-child,
     .bk-table tbody td:last-child { padding-right: 16px; }
 }
+.bk-check-list{max-height:220px;overflow:auto;border:1px solid var(--bk-border,#d7dee8);border-radius:12px;padding:.5rem;display:grid;gap:.25rem;background:#fff}
+.bk-check{display:flex;gap:.6rem;align-items:center;min-height:44px;padding:.45rem .6rem;border-radius:8px;cursor:pointer}
+.bk-check:hover{background:#f1f5f9}.bk-check input{width:20px;height:20px;accent-color:#2563eb}

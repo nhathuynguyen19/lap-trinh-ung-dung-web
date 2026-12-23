@@ -40,25 +40,24 @@ public class BookController : Controller
     [HttpGet]
     public async Task<IActionResult> Create()
     {
-        ViewBag.Publishers = await _bookService.ListPublishersAsync();
-        ViewBag.Languages = await _bookService.ListLanguagesAsync();
+        await SetCreateViewBag();
         return View(new Book());
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Book data, string saveAction)
+    public async Task<IActionResult> Create(Book data, string saveAction, int[]? assignedAuthors, int[]? assignedCategories)
     {
         if (!ModelState.IsValid)
         {
-            ViewBag.Publishers = await _bookService.ListPublishersAsync();
-            ViewBag.Languages = await _bookService.ListLanguagesAsync();
+            await SetCreateViewBag(assignedAuthors, assignedCategories);
             return View(data);
         }
 
         try
         {
-            int id = await _bookService.AddAsync(data);
+            int id = await _bookService.AddWithAssignmentsAsync(data, assignedAuthors, assignedCategories);
+            TempData["Success"] = $"Đã thêm đầu sách “{data.Title}”.";
 
             // 2 thao tác lưu ở màn hình thêm mới: "Lưu và nhập sách mới" quay lại
             // màn hình nhập tiếp; "Lưu và tiếp tục cập nhật" sang trang cập nhật.
@@ -73,8 +72,7 @@ public class BookController : Controller
         {
             // Không đưa ex.Message ra giao diện (có thể lộ chi tiết kỹ thuật).
             ModelState.AddModelError(string.Empty, "Không thể lưu đầu sách. Vui lòng kiểm tra lại thông tin đã nhập.");
-            ViewBag.Publishers = await _bookService.ListPublishersAsync();
-            ViewBag.Languages = await _bookService.ListLanguagesAsync();
+            await SetCreateViewBag(assignedAuthors, assignedCategories);
             return View(data);
         }
     }
@@ -215,6 +213,16 @@ public class BookController : Controller
                 return NotFound();
             }
         }
+    }
+
+    private async Task SetCreateViewBag(int[]? assignedAuthors = null, int[]? assignedCategories = null)
+    {
+        ViewBag.Publishers = await _bookService.ListPublishersAsync();
+        ViewBag.Languages = await _bookService.ListLanguagesAsync();
+        ViewBag.Authors = await _bookService.ListAuthorsAsync();
+        ViewBag.Categories = await _bookService.ListCategoriesAsync();
+        ViewBag.SelectedAuthors = (assignedAuthors ?? []).ToHashSet();
+        ViewBag.SelectedCategories = (assignedCategories ?? []).ToHashSet();
     }
 
     private void SetEditViewBag(BookEditData editData)

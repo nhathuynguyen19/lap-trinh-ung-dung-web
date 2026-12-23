@@ -1,3 +1,4 @@
+@model SLib23T1080025.Models.DTOs.DashboardStatsDTO
 @{ ViewData["Title"] = "Trang chủ"; }
 @section Styles {
     <link rel="stylesheet" href="~/css/author.css" asp-append-version="true" />
@@ -5,6 +6,11 @@
 }
 <div class="au-page">
 <p class="op-intro">Chọn nghiệp vụ cần xử lý. Danh mục dữ liệu dùng để chuẩn bị thông tin; nghiệp vụ thư viện dùng cho sách, nhân viên, mượn và trả.</p>
+<div class="op-grid" aria-label="Thống kê hôm nay">
+<a class="op-card" href="~/Book"><span class="op-icon"><i class="bi bi-book"></i></span><span><h2>@Model.TotalBooks đầu sách</h2><p>@Model.AvailableCopies bản sao sẵn sàng</p></span></a>
+<a class="op-card" href="~/Borrowing"><span class="op-icon"><i class="bi bi-box-arrow-up-right"></i></span><span><h2>@Model.ActiveLoans phiếu đang mượn</h2><p>@Model.DueTodayItems cuốn đến hạn hôm nay</p></span></a>
+<a class="op-card" href="~/Returns"><span class="op-icon"><i class="bi bi-exclamation-triangle"></i></span><span><h2>@Model.OverdueItems cuốn quá hạn</h2><p>@Model.ReturnedTodayItems cuốn đã trả hôm nay</p></span></a>
+<a class="op-card" href="~/Member"><span class="op-icon"><i class="bi bi-people"></i></span><span><h2>@Model.TotalMembers độc giả</h2><p>@Model.WorkingEmployees nhân viên đang làm việc</p></span></a></div>
 <h2 class="op-section">Nghiệp vụ thư viện</h2><div class="op-grid">
 <a class="op-card" href="~/Book"><span class="op-icon"><i class="bi bi-book"></i></span><span><h2>Quản lý sách</h2><p>Đầu sách, tác giả, phân loại và bản sao.</p></span></a>
 <a class="op-card" href="~/Borrowing"><span class="op-icon"><i class="bi bi-box-arrow-up-right"></i></span><span><h2>Mượn sách</h2><p>Tạo phiếu mượn cho độc giả.</p></span></a>
@@ -14,4 +20,6 @@
 <a class="op-card" href="~/Publisher"><span class="op-icon"><i class="bi bi-building"></i></span><span><h2>Nhà xuất bản</h2><p>Danh mục nhà xuất bản.</p></span></a>
 <a class="op-card" href="~/Author"><span class="op-icon"><i class="bi bi-person"></i></span><span><h2>Tác giả</h2><p>Danh mục tác giả.</p></span></a>
 <a class="op-card" href="~/Member"><span class="op-icon"><i class="bi bi-people"></i></span><span><h2>Quản lý độc giả</h2><p>Hồ sơ và trạng thái độc giả.</p></span></a>
-<a class="op-card" href="~/Location"><span class="op-icon"><i class="bi bi-geo-alt"></i></span><span><h2>Nơi lưu trữ sách</h2><p>Vị trí lưu trữ trong thư viện.</p></span></a></div></div>
+<a class="op-card" href="~/Location"><span class="op-icon"><i class="bi bi-geo-alt"></i></span><span><h2>Nơi lưu trữ sách</h2><p>Vị trí lưu trữ trong thư viện.</p></span></a><a class="op-card" href="~/Category"><span class="op-icon"><i class="bi bi-tags"></i></span><span><h2>Phân loại sách</h2><p>Danh mục phân loại.</p></span></a>
+<a class="op-card" href="~/Language"><span class="op-icon"><i class="bi bi-translate"></i></span><span><h2>Ngôn ngữ</h2><p>Danh mục ngôn ngữ.</p></span></a>
+<a class="op-card" href="~/MemberType"><span class="op-icon"><i class="bi bi-person-vcard"></i></span><span><h2>Phân loại độc giả</h2><p>Giới hạn và thời hạn mượn.</p></span></a></div></div>

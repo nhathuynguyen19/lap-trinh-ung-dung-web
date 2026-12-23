@@ -149,4 +149,19 @@ public class LoanRepository(DbHelper db) : ILoanRepository
         }
         catch { tx.Rollback(); throw; }
     }
+
+    public async Task<DashboardStatsDTO> GetDashboardStatsAsync()
+    {
+        using var c = db.GetConnection();
+        return await c.QuerySingleAsync<DashboardStatsDTO>("""
+SELECT (SELECT COUNT(*)::int FROM "Books" WHERE "IsActive") AS "TotalBooks",
+(SELECT COUNT(*)::int FROM "BookCopies" WHERE "CopyStatus"='Available') AS "AvailableCopies",
+(SELECT COUNT(*)::int FROM "Members" WHERE "MemberStatus"='Active') AS "TotalMembers",
+(SELECT COUNT(*)::int FROM "Loans" WHERE "LoanStatus"='Active') AS "ActiveLoans",
+(SELECT COUNT(*)::int FROM "LoanItems" WHERE "ReturnedAt" IS NULL AND "DueAt"<LOCALTIMESTAMP) AS "OverdueItems",
+(SELECT COUNT(*)::int FROM "LoanItems" WHERE "ReturnedAt" IS NULL AND "DueAt"::date=CURRENT_DATE) AS "DueTodayItems",
+(SELECT COUNT(*)::int FROM "LoanItems" WHERE "ReturnedAt"::date=CURRENT_DATE) AS "ReturnedTodayItems",
+(SELECT COUNT(*)::int FROM "Employees" WHERE "IsWorking") AS "WorkingEmployees"
+""");
+    }
 }

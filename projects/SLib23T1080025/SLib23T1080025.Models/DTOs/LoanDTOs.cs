@@ -74,3 +74,5 @@ public class ReturnResultDTO
     public decimal TotalFine { get; set; }
     public bool LoanCompleted { get; set; }
 }
+
+public class DashboardStatsDTO{public int TotalBooks{get;set;}public int AvailableCopies{get;set;}public int TotalMembers{get;set;}public int ActiveLoans{get;set;}public int OverdueItems{get;set;}public int DueTodayItems{get;set;}public int ReturnedTodayItems{get;set;}public int WorkingEmployees{get;set;}}

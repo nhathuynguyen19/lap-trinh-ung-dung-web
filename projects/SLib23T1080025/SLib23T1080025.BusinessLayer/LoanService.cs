@@ -46,4 +46,6 @@ public class LoanService(ILoanRepository repository)
             throw new InvalidOperationException("Tình trạng sách khi trả không hợp lệ.");
         return await repository.CompleteReturnAsync(loanId, ids, string.IsNullOrWhiteSpace(condition) ? null : condition);
     }
+
+    public Task<DashboardStatsDTO> GetDashboardStatsAsync() => repository.GetDashboardStatsAsync();
 }

@@ -1,6 +1,8 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SLib23T1080025.BusinessLayer;
+using SLib23T1080025.Models.DTOs;
 using SLib23T1080025.WebApp.Models;
 
 namespace SLib23T1080025.WebApp.Controllers;
@@ -9,15 +11,12 @@ namespace SLib23T1080025.WebApp.Controllers;
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
-
-    public HomeController(ILogger<HomeController> logger)
+    private readonly LoanService _loans;
+    public HomeController(ILogger<HomeController> logger, LoanService loans) { _logger = logger; _loans = loans; }
+    public async Task<IActionResult> Index()
     {
-        _logger = logger;
-    }
-
-    public IActionResult Index()
-    {
-        return View();
+        try { return View(await _loans.GetDashboardStatsAsync()); }
+        catch (Exception ex) { _logger.LogError(ex, "Không tải được thống kê trang chủ"); return View(new DashboardStatsDTO()); }
     }
 
     public IActionResult Privacy()

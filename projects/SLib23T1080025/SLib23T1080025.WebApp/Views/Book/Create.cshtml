@@ -55,6 +55,15 @@
             </div>
         </fieldset>
 
+        <fieldset class="bk-fieldset"><legend>Tác giả và phân loại</legend><div class="bk-grid">
+            <div class="bk-field"><label for="author-search">Tìm tác giả</label><input id="author-search" type="search" class="bk-control" placeholder="Gõ tên tác giả…" data-filter-target="author-list" autocomplete="off" /><div id="author-list" class="bk-check-list" role="group" aria-label="Chọn tác giả">
+            @foreach (var a in ViewBag.Authors) { <label class="bk-check" data-search="@a.AuthorName"><input type="checkbox" name="assignedAuthors" value="@a.AuthorId" checked="@(ViewBag.SelectedAuthors.Contains(a.AuthorId) ? "checked" : null)" /> @a.AuthorName</label> }
+            </div><p class="bk-hint" data-empty-for="author-list" hidden>Không có tác giả khớp tìm kiếm.</p></div>
+            <div class="bk-field"><label for="category-search">Tìm phân loại</label><input id="category-search" type="search" class="bk-control" placeholder="Gõ tên phân loại…" data-filter-target="category-list" autocomplete="off" /><div id="category-list" class="bk-check-list" role="group" aria-label="Chọn phân loại">
+            @foreach (var c in ViewBag.Categories) { <label class="bk-check" data-search="@c.CategoryName"><input type="checkbox" name="assignedCategories" value="@c.CategoryId" checked="@(ViewBag.SelectedCategories.Contains(c.CategoryId) ? "checked" : null)" /> @c.CategoryName</label> }
+            </div><p class="bk-hint" data-empty-for="category-list" hidden>Không có phân loại khớp tìm kiếm.</p></div>
+        </div></fieldset>
+
         <fieldset class="bk-fieldset">
             <details>
                 <summary>Thông tin bổ sung</summary>
@@ -110,6 +119,7 @@
     </form>
 </section>
 
+@section Scripts {<script>document.querySelectorAll('[data-filter-target]').forEach(i=>i.addEventListener('input',()=>{const q=i.value.trim().toLocaleLowerCase('vi');let n=0;document.querySelectorAll('#'+i.dataset.filterTarget+' [data-search]').forEach(x=>{const ok=x.dataset.search.toLocaleLowerCase('vi').includes(q);x.hidden=!ok;if(ok)n++});document.querySelector('[data-empty-for="'+i.dataset.filterTarget+'"]').hidden=n>0}));</script>}
 @section Styles {
     <link rel="stylesheet" href="~/css/book.css" asp-append-version="true" />
 }

@@ -166,6 +166,22 @@ namespace SLib23T1080025.BusinessLayer
             return id;
         }
 
+        public async Task<IEnumerable<Author>> ListAuthorsAsync() => (await _authorRepository.ListAsync()).Where(a => a.IsActive).OrderBy(a => a.AuthorName);
+
+        public async Task<int> AddWithAssignmentsAsync(Book data, IEnumerable<int>? authorIds, IEnumerable<int>? categoryIds)
+        {
+            var authors = (authorIds ?? []).Where(id => id > 0).Distinct().ToList();
+            var categories = (categoryIds ?? []).Where(id => id > 0).Distinct().ToList();
+            var validAuthors = (await ListAuthorsAsync()).Select(a => a.AuthorId).ToHashSet();
+            var validCategories = (await ListCategoriesAsync()).Select(c => c.CategoryId).ToHashSet();
+            if (authors.Any(id => !validAuthors.Contains(id))) throw new InvalidOperationException("Tác giả đã chọn không tồn tại hoặc đã ngừng hoạt động.");
+            if (categories.Any(id => !validCategories.Contains(id))) throw new InvalidOperationException("Phân loại đã chọn không tồn tại hoặc đã ngừng hoạt động.");
+            int id = await AddAsync(data);
+            foreach (var authorId in authors) await _bookRepository.AddAuthorAsync(id, authorId);
+            foreach (var categoryId in categories) await _bookRepository.AddCategoryAsync(id, categoryId);
+            return id;
+        }
+
         /// <summary>
         /// Kiểm tra dữ liệu và sự tồn tại của đầu sách trước khi cập nhật,
         /// đồng thời đồng bộ 2 danh sách tác giả và phân loại theo lựa chọn mới.
