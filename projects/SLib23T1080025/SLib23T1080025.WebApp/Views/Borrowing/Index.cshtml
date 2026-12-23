@@ -58,8 +58,12 @@
       <div class="op-card">
         <strong>@q.Title</strong> <span class="au-pill">@q.Barcode</span>
         <span>@q.StatusText@(q.LocationName != null ? $" · {q.LocationName}" : "") · Tình trạng @q.CopyCondition</span>
-        <a class="au-btn au-btn--ghost" asp-controller="Borrowing" asp-action="Index" asp-route-memberKeyword="@Model.MemberKeyword" asp-route-memberId="@m.MemberId"
-           >Bỏ khỏi hàng đợi</a>
+        @{
+          var remainingQueue = Model.Queue.Where(item => !string.Equals(item.Barcode, q.Barcode, StringComparison.OrdinalIgnoreCase));
+          var removeUrl = Url.Action("Index", "Borrowing", new { memberKeyword = Model.MemberKeyword, memberId = m.MemberId })
+              + string.Concat(remainingQueue.Select(item => "&queue=" + Uri.EscapeDataString(item.Barcode)));
+        }
+        <a class="au-btn au-btn--ghost" href="@removeUrl">Bỏ khỏi hàng đợi</a>
       </div>
     }
     @if (Model.Queue.Count > m.RemainingQuota) { <div class="op-alert op-alert--error" role="alert">Hàng đợi vượt hạn mức: chỉ còn mượn được @m.RemainingQuota cuốn.</div> }
