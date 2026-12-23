@@ -59,5 +59,8 @@ namespace SLib23T1080025.DataLayer.Interfaces
         /// Đếm số bản sao (BookCopy) thuộc đầu sách.
         /// </summary>
         Task<int> CountCopiesAsync(int bookId);
+
+        /// <summary>Kiểm tra ISBN (đã chuẩn hóa bỏ gạch nối/khoảng trắng) đã tồn tại ở đầu sách khác chưa.</summary>
+        Task<bool> IsbnExistsAsync(string normalizedIsbn, int excludeBookId);
     }
 }

@@ -19,7 +19,7 @@ public class BorrowingController(LoanService loans) : Controller
             vm.Queue = await loans.BuildQueueAsync(codes);
             if (memberId is > 0) vm.Member = await loans.GetMemberCardAsync(memberId.Value);
         }
-        catch (Exception ex) { vm.Error = ex.Message; }
+        catch (Exception ex) { vm.Error = FriendlyError.Message(ex); }
         return View(vm);
     }
 
@@ -34,7 +34,7 @@ public class BorrowingController(LoanService loans) : Controller
         }
         catch (Exception ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = FriendlyError.Message(ex);
             return RedirectToAction(nameof(Index), new { memberId, queue });
         }
     }

@@ -75,7 +75,7 @@ public class BookController : Controller
 
             return RedirectToAction(nameof(Index));
         }
-        catch (Exception ex) when (ex is KeyNotFoundException || ex.Message.Contains("ngừng hoạt động"))
+        catch (Exception ex) when (ex is ArgumentException or KeyNotFoundException)
         {
             ModelState.AddModelError(string.Empty, ex.Message);
             await SetCreateViewBagAsync(assignedAuthors, assignedCategories, newAuthorName);
@@ -151,6 +151,11 @@ public class BookController : Controller
         catch (KeyNotFoundException)
         {
             return NotFound();
+        }
+        catch (ArgumentException ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+            return await RedisplayEdit(data.BookId, assignedAuthors, assignedCategories, data, newAuthorName);
         }
         catch (Exception)
         {

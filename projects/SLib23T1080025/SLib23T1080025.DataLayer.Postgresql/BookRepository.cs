@@ -284,5 +284,17 @@ namespace SLib23T1080025.DataLayer.Postgresql
             using var connection = _dbHelper.GetConnection();
             return await connection.ExecuteScalarAsync<int>(sql, new { BookId = bookId });
         }
+
+        public async Task<bool> IsbnExistsAsync(string normalizedIsbn, int excludeBookId)
+        {
+            const string sql = @"
+                SELECT EXISTS(
+                    SELECT 1 FROM ""Books""
+                    WHERE ""ISBN"" IS NOT NULL
+                      AND UPPER(REPLACE(REPLACE(""ISBN"", '-', ''), ' ', '')) = @Isbn
+                      AND ""BookId"" <> @ExcludeBookId);";
+            using var connection = _dbHelper.GetConnection();
+            return await connection.ExecuteScalarAsync<bool>(sql, new { Isbn = normalizedIsbn, ExcludeBookId = excludeBookId });
+        }
     }
 }
